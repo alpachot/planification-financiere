@@ -1,0 +1,49 @@
+% File: MNGT_30400.tex
+% !TEX program = lualatex
+
+\documentclass{coursnotes}
+
+\CourseSetup
+  {HEC Montréal}
+  {MNGT 30400}
+  {Management}
+  {Hiver 2026}
+  {Jean-Hugues}
+  {Duquette Labrecque}
+  {Nadine}
+  {Vaillant}
+  {Ce cours est une introduction aux réalités du management contemporain. Au terme du cours, les étudiants pourront analyser les dimensions techniques et sociales des organisations et comprendront que le management peut prendre diverses formes et logiques~-- formelle, traditionnelle et charismatique~--, chacune se déclinant dans des pratiques de planification, d'organisation, de direction et de contrôle. Ils seront en mesure de situer les concepts dans des situations de gestion, de les articuler pour en faire l'analyse et de proposer des pistes de recommandation. Les thèmes couverts incluent~: les théories du management, le métier de gestionnaire, l'environnement contemporain du management, l'organisation sous ses perspectives techniques et sociales, ainsi que les logiques de management traditionnel, formel et charismatique.}
+ 
+\CourseMakeTitle
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\begin{abstract}
+  \CoursAbstract
+\end{abstract}
+\tableofcontents
+\input{s01_2026-01-06}%  Introduction et ancrage historique
+\input{s02_2026-01-13}%  Le métier de gestionnaire
+\input{s03_2026-01-20}%  L'environnement contemporain des organisations
+\input{s04_2026-01-27}%  La perspective technique    : le cadre de gouvernance
+\input{s05_2026-02-03}%  La perspective technique    : le cadre stratégique
+\input{s06_2026-02-10}%  La perspective technique    : le cadre structurel
+\input{s07_2026-02-17}%  La perspective technique    : le cadre opérationnel
+\input{synthese_perspective_technique}
+\input{s08a_2026-03-10}% Les perspectives sociales   : la perspective symbolique
+\input{s08b_2026-03-10}% Les perspectives sociales   : la perspective psychologique
+\input{s09_2026-03-17}%  Les perspectives sociales   : la perspective politique
+\input{s10_2026-03-24}%  Les perspectives sociales   : la perspective cognitive
+\input{synthese_perspectives_sociales}
+\input{s11_2026-03-31}%  Les pratiques de management : la complexité du management
+%      s12 2026-04-07    Oral
+\input{synthese_transversale}
+\input{conclusion_generale}
+\appendix
+\input{technique_analyse_de_cas.tex}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Index}
+\printindex
+\end{document}

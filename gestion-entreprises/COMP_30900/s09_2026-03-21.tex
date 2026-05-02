@@ -1,0 +1,185 @@
+% File: s09_2026-03-21.tex
+
+% ---------------------------------------------------------------
+% Largeurs des colonnes des tableaux de ratios (4 col × 2 lignes)
+% Modifier colFR, colForm et colSym ici ; colCom est calculée automatiquement
+% ---------------------------------------------------------------
+\newlength{\colFR}   \setlength{\colFR}{0.33\textwidth}    % col A : nom français
+\newlength{\colForm} \setlength{\colForm}{0.18\textwidth}  % col B : formule
+\newlength{\colSym}  \setlength{\colSym}{0.01\textwidth}   % col C : symbole (%, j)
+% col D : commentaire — prend le reste via tabularx (X)
+% Largeur effective de col D pour \multirow (4 col → 8 × \tabcolsep)
+\newlength{\colCom}
+\setlength{\colCom}{\dimexpr\textwidth - \colFR - \colForm - \colSym - 8\tabcolsep\relax}
+
+\renewcommand{\arraystretch}{1.3}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}  % X colonnes basées sur m{} au lieu de p{}
+
+% Macro uniforme : \ratio{nom FR}{nom EN}{formule}{symbole}{commentaire}
+% Col A : makecell[tl] — nom FR bold + nom EN italic, aligné en haut à gauche
+% Col B : m{} — formule centrée verticalement et horizontalement
+% Col C : m{} — symbole centré
+% Col D : X — commentaire, aligné en haut
+\newcommand{\ratio}[5]{%
+  \raggedright\textbf{#1}\newline\textit{\small #2}
+  & $\displaystyle#3$
+  & #4
+  & #5 \tabularnewline
+}
+
+\newpage
+\setcounter{section}{8}
+
+\section{Analyse des états financiers}
+\index{Analyse des états financiers}
+
+\subsection{Outils d'analyse}
+\index{Analyse des états financiers!outils}
+
+\begin{description}
+  \item[Analyse verticale\index{Analyse verticale}] Chaque poste en \% d'un total de référence : \textbf{actif total} pour le bilan ; \textbf{produits des activités ordinaires} pour le compte de résultat. Permet la comparaison inter-entreprises.
+  \item[Analyse horizontale\index{Analyse horizontale}] $\dfrac{\text{Poste}_{N} - \text{Poste}_{N-1}}{\text{Poste}_{N-1}}$ --- révèle les tendances dans le temps.
+  \item[Ratios financiers\index{Ratios}] Indicateurs calculés à partir des états financiers. \textit{Sans comparaison (inter-entreprises ou intertemporelle), l'appréciation des résultats n'est pas possible.}
+\end{description}
+
+\subsection{Ratios de performance (exploitation)}
+\index{Ratios!de performance}
+
+\noindent
+\begin{tabularx}{\textwidth}{
+	>{\arraybackslash}m{\colFR}
+	>{\centering\arraybackslash}m{\colForm}
+	>{\centering\arraybackslash}m{\colSym}
+	>{\raggedright\arraybackslash}X}
+  \ratio%
+    {Marge brute\index{Ratios!marge brute}}
+    {Gross margin\index{Gross margin}}
+    {\dfrac{\text{Résultat brut}}{\text{Ventes}}}
+    {\%}
+    {L'entreprise contrôle-t-elle son coût des marchandises vendues ? Une hausse peut indiquer un coût d'approvisionnement plus faible ou un prix de vente plus élevé.}
+  \ratio%
+    {Marge d'exploitation\index{Ratios!marge d'exploitation}}
+    {Operating margin\index{Operating margin}}
+    {\dfrac{\text{Résultat d'exploitation}}{\text{Ventes}}}
+    {\%}
+    {L'exploitation normale est-elle profitable ? \textit{Exclut les charges financières, les impôts et les éléments exceptionnels.}}
+  \ratio%
+    {Marge nette\index{Ratios!marge nette}}
+    {Net income margin\index{Net income margin}}
+    {\dfrac{\text{Résultat net}}{\text{Ventes}}}
+    {\%}
+    {Rentabilité après déduction de \textbf{tous} les coûts. Plus le ratio est élevé, plus l'entreprise crée de la valeur.}
+\end{tabularx}
+
+\subsection{Ratios de productivité}
+\index{Ratios!de productivité}
+
+\noindent
+\begin{tabularx}{\textwidth}{
+	>{\arraybackslash}m{\colFR}
+	>{\centering\arraybackslash}m{\colForm}
+	>{\centering\arraybackslash}m{\colSym}
+	>{\raggedright\arraybackslash}X}
+  \ratio%
+    {Rendement de l'actif\index{Ratios!rendement de l'actif (ROA)}\index{ROA}}
+    {Return on assets\index{Return on assets (ROA)}\index{ROA} (ROA)}
+    {\dfrac{\text{Résultat net}}{\text{Actif total}}}
+    {\%}
+    {L'entreprise génère-t-elle suffisamment de bénéfices avec les actifs à sa disposition ? L'idéal : maximum de rentabilité avec minimum d'actifs.}
+  \ratio%
+    {Rotation de l'actif\index{Ratios!rotation de l'actif}}
+    {Total asset turnover\index{Total asset turnover}}
+    {\dfrac{\text{Ventes}}{\text{Actif total}}}
+    {$\times$}
+    {L'entreprise génère-t-elle suffisamment de ventes avec les actifs à sa disposition ?\newline Varie fortement selon l'industrie.}
+\end{tabularx}
+
+\subsection{Ratios de fonds de roulement (solvabilité à court terme)}
+\index{Ratios!de fonds de roulement}
+
+\noindent
+\begin{tabularx}{\textwidth}{
+	>{\arraybackslash}m{\colFR}
+	>{\centering\arraybackslash}m{\colForm}
+	>{\centering\arraybackslash}m{\colSym}
+	>{\raggedright\arraybackslash}X}
+  \ratio%
+    {Ratio de fonds de roulement\index{Ratios!ratio de fonds de roulement}}
+    {Current ratio\index{Current ratio}}
+    {\dfrac{\text{Actif courant}}{\text{Passif courant}}}
+    {$\times$}
+    {L'entreprise peut-elle honorer ses obligations à court terme ? Idéalement $> 1$.\newline Varie fortement selon l'industrie.}
+  \ratio%
+    {Délai de recouvrement des clients\index{Ratios!délai de recouvrement des clients}}
+    {Avg.\ days sales outstanding\index{Days sales outstanding}}
+    {\dfrac{\text{Clients}}{\text{Ventes}} \times 365}
+    {j}
+    {Trop élevé : risque de liquidité.\newline Trop faible : politique de recouvrement trop sévère.}
+  \ratio%
+    {Délai d'écoulement du stock\index{Ratios!délai d'écoulement du stock}}
+    {Avg.\ days inventory outstanding\index{Days inventory outstanding}}
+    {\dfrac{\text{Stock}}{\text{Coût des ventes}} \times 365}
+    {j}
+    {Trop élevé : désuétude et frais d'entreposage.\newline Trop faible : risque de rupture.}
+  \ratio%
+    {Délai de règlement des fournisseurs\index{Ratios!délai de règlement des fournisseurs}}
+    {Avg.\ days payable outstanding\index{Days payable outstanding}}
+    {\dfrac{\text{Fournisseurs}}{\text{Achats}} \times 365}
+    {j}
+    {Trop élevé : risque de perdre le fournisseur.\newline Trop faible : pression sur les liquidités.}
+  \ratio%
+    {Cycle de conversion de l'encaisse\index{Cycle de conversion de l'encaisse}\index{CCC}}
+    {Cash conversion cycle\index{Cash conversion cycle (CCC)}\index{CCC} (CCC)}
+    {\text{Cl} + \text{St} - \text{Fo}}
+    {j}
+    {Délai clients $+$ délai stock $-$ délai fournisseurs. Nombre de jours avant de récupérer les liquidités investies dans le stock. CCC $< 0$ : l'exploitation se finance d'elle-même.}
+\end{tabularx}
+
+\subsection{Ratios de financement}
+\index{Ratios!de financement}
+
+\noindent
+\begin{tabularx}{\textwidth}{
+	>{\arraybackslash}m{\colFR}
+	>{\centering\arraybackslash}m{\colForm}
+	>{\centering\arraybackslash}m{\colSym}
+	>{\raggedright\arraybackslash}X}
+  \ratio%
+    {Rendement des CP\index{Ratios!rendement des capitaux propres (ROE)}\index{ROE}}
+    {Return on equity\index{Return on equity (ROE)}\index{ROE} (ROE)}
+    {\dfrac{\text{Résultat net}}{\text{Capitaux propres}}}
+    {\%}
+    {L'investissement des actionnaires est-il rentable ? Mesure la rentabilité du point de vue des actionnaires.}
+  \ratio%
+    {Ratio d'endettement\index{Ratios!ratio d'endettement}}
+    {Indebtedness ratio\index{Indebtedness ratio}}
+    {\dfrac{\text{Passif total}}{\text{Actif total}}}
+    {\%}
+    {Quelle proportion des actifs est financée par les créanciers ? Les prêteurs préfèrent ne pas assumer un risque supérieur à celui des actionnaires.}
+  \ratio%
+    {Rendement brut de l'actif\index{Ratios!taux de rendement brut de l'actif}}
+    {}
+    {\dfrac{\text{Résultat net} + \text{Intérêts}}{\text{Actif total}}}
+    {\%}
+    {Rendement si l'entreprise n'avait aucune dette. À comparer avec le ROE pour évaluer l'effet de levier.}
+\end{tabularx}
+
+\subsection{Effet de levier financier}
+\index{Effet de levier financier}
+
+La présence de dettes dans la structure de financement a une incidence sur la rentabilité des actionnaires. Pour l'évaluer, on compare deux ratios : le \textbf{ROE}\index{Ratios!rendement des capitaux propres (ROE)} (rentabilité \textit{réelle} avec endettement) et le \textbf{rendement brut de l'actif}\index{Ratios!taux de rendement brut de l'actif} (rentabilité \textit{fictive} sans aucune dette). La formule du rendement brut neutralise l'effet des intérêts en les réintégrant au numérateur :
+
+\[
+  \text{Rendement brut de l'actif} = \frac{\text{Résultat net} + \text{Intérêts}}{\text{Actif total}}
+\]
+
+\textit{Note :} on simplifie volontairement l'impact fiscal — l'absence de dette réduirait les intérêts mais augmenterait les impôts, effet considéré marginal.
+
+\noindent
+\begin{tabularx}{\textwidth}{>{\bfseries}p{0.11\textwidth} >{\raggedright\arraybackslash}X}
+  Levier positif\index{Effet de levier financier!positif} & ROE $>$ Rendement brut de l'actif : la dette \textbf{amplifie} la rentabilité. L'entreprise « fait de l'argent avec celui des autres ». \\[4pt]
+  Levier négatif\index{Effet de levier financier!négatif} & ROE $<$ Rendement brut de l'actif : la dette \textbf{érode} la rentabilité. Survient notamment quand le coût de l'endettement (taux d'intérêt) est élevé. \\
+\end{tabularx}
+
+\medskip
+\textit{L'endettement peut stimuler la croissance et améliorer la rentabilité des actionnaires, mais l'entreprise doit préserver sa solvabilité à long terme. Les ratios varient fortement selon l'industrie : toute interprétation exige une comparaison sectorielle ou intertemporelle.}

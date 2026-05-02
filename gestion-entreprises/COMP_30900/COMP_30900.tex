@@ -1,0 +1,47 @@
+% File: COMP_30900.tex
+% !TEX program = lualatex
+
+\documentclass{coursnotes}
+
+\CourseSetup
+  {HEC Montréal}
+  {COMP 30900}
+  {Comprendre les états financiers}
+  {Hiver 2026}
+  {Thierry}
+  {Pejot-Charrost}
+  {Zoffirath}
+  {Dissou}
+  {Ce cours initie l'étudiant aux concepts fondamentaux sur lesquels repose l'application des principes comptables suivis par les entreprises dans la préparation de leurs états financiers. Il transmet les connaissances de base concernant les normes de présentation des états financiers et apprend à l'étudiant à utiliser l'information comptable dans le cadre d'une analyse par ratios. Les thèmes couverts incluent~: les états financiers, l'identité fondamentale, le fonds de roulement, les immobilisations corporelles et incorporelles, les passifs et capitaux propres, le compte de résultat, le tableau des flux de trésorerie, les investissements et les aspects juridiques.}
+
+\CourseMakeTitle
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\begin{abstract}
+  \CoursAbstract
+\end{abstract}
+\tableofcontents
+\input{s01_2026-01-10}% Entrée en matière\dots{} La comptabilité : le langage des affaires
+\input{s02_2026-01-17}% De l'identité fondamentale aux états financiers	
+\input{s03_2026-01-24}% Les opérations courantes : fonds de roulement, actifs courants et passifs courants
+\input{s04_2026-01-31}% Les investissements: les actifs non courants (immobilisations et placements)
+\input{s05_2026-02-07}% Préparer des états financiers
+\input{s06_2026-02-14}% Le financement : passifs non courants et capitaux propres
+\input{s07_2026-02-21}% Le compte de résultat
+\input{s08_2026-03-14}% Le tableau des flux de trésorerie [TFT]
+\input{s09_2026-03-21}% Analyse des états financiers
+%      s10 2026-03-28   Analyse des états financiers
+\input{s12_2026-04-11}% Notes aux états financiers et sujets divers
+%      s11 2026-04-11   Travail de groupe : vidéo
+\appendix
+\input{modele_etats_financiers}
+\input{modele_compte_resultat}
+\input{modele_variations_cp}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Index}
+\setstretch{0.994}
+\printindex
+\end{document}

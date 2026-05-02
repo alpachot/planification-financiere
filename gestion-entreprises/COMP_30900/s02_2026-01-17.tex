@@ -1,0 +1,71 @@
+% File: s02_2026-01-17.tex
+\newpage
+\setcounter{section}{1}
+
+\section{De l'identité fondamentale aux états financiers}
+
+\subsection{État de la situation financière (bilan)}
+\index{État de la situation financière}
+\medskip
+\begin{description}
+  \item[Actif (ressources)\index{Actif}] Ce que l'entreprise possède, procure des avantages économiques futurs.
+  \item[Passif (financement externe)\index{Passif}] Obligations envers des tiers (emprunts, comptes fournisseurs\dots)
+  \item[Capitaux propres (financement interne)\index{Capitaux propres}] Capital-actions + Résultats non distribués
+  \item[Période vs date] Le bilan est \textbf{à une date donnée} ; les trois autres états couvrent \textbf{une période}.
+\end{description}
+
+\subsection{Compte de résultat (état des résultats)}
+\index{Compte de résultat}
+\medskip
+\begin{description}
+  \item[Produits\index{Produits}] Sources de revenus de l'entreprise : produits des activités ordinaires + autres produits.
+  \item[Charges\index{Charges}] Ressources consommées dans le but de gagner des revenus : coût des ventes + coûts commerciaux et charges administratives + autres charges.
+\end{description}
+
+\subsection{État de la variation des capitaux propres}
+\index{État des variations des capitaux propres}
+\medskip
+\begin{description}
+  \item[\normalfont\textbf{Capital-actions\index{Capital-actions}}] Solde de début $+$ Émission d'actions $-$ Rachat d'actions $=$ Solde de fin.
+  \item[\normalfont\textbf{Résultats non distribués\index{Résultats non distribués}}] Solde de début $+$ Résultat net de l'exercice $-$ Dividendes $=$ Solde de fin.
+\end{description}
+
+\subsection{Méthode d'analyse des opérations}
+
+Pour classer un élément, se poser deux questions : (1)~\textit{Est-ce que cela appartient à l'entreprise et génère des avantages futurs ?} → \textbf{Actif}. (2)~\textit{Est-ce une obligation envers un tiers ?} → \textbf{Passif}. (3)~\textit{Est-ce un revenu tiré des activités ?} → \textbf{Produit}. (4)~\textit{Est-ce une ressource consommée pour gagner des revenus ?} → \textbf{Charge}.
+
+\medskip
+\noindent\textbf{Exemples d'opérations et impact sur l'identité fondamentale :}
+
+\noindent
+\begin{tabularx}{\textwidth}{X c c c c}
+	\toprule
+	\textbf{Opération}                                 & \textbf{Actif} & \textbf{Passif} & \textbf{Produits} & \textbf{Charges} \\ \midrule
+	Achat de stock à crédit (2~000~\$)                 & $\uparrow$     & $\uparrow$      &                   &                  \\
+	Paiement du loyer (3~000~\$)                       & $\downarrow$   &                 &                   & $\uparrow$       \\
+	Vente de services au comptant (5~000~\$)           & $\uparrow$     &                 & $\uparrow$        &                  \\
+	Emprunt bancaire (10~000~\$)                       & $\uparrow$     & $\uparrow$      &                   &                  \\
+	Émission d'actions (8~000~\$)                      & $\uparrow$     &                 &                   &                  \\
+	Paiement d'un fournisseur (2~000~\$)               & $\downarrow$   & $\downarrow$    &                   &                  \\
+	Vente à crédit (4~000~\$)                          & $\uparrow$     &                 & $\uparrow$        &                  \\
+	Charge de salaires à payer (1~500~\$)              &                & $\uparrow$      &                   & $\uparrow$       \\
+	Versement de dividendes\index{Dividendes} (500~\$) & $\downarrow$   &                 &                   &                  \\ \bottomrule
+\end{tabularx}
+
+\medskip
+\noindent\textit{Points à retenir :} (1)~L'émission d'actions et les dividendes affectent les \textbf{capitaux propres} mais n'apparaissent \textbf{pas} au compte de résultat. (2)~Une charge à payer ($\uparrow$~Passif, $\uparrow$~Charges) n'entraîne \textbf{aucun mouvement de trésorerie} immédiat. (3)~Toute opération laisse l'identité fondamentale équilibrée : si un seul élément varie, c'est qu'un autre du même côté varie en sens inverse.
+
+\medskip
+\subsection{L'identité fondamentale}
+\index{Identité fondamentale}
+\vspace{-2em}
+\begin{align*}
+  \text{Actif} &= \text{Passif} + \textcolor{green!60!black}{\text{Capitaux propres}} \\
+  \text{Actif} &= \text{Passif} + \textcolor{green!60!black}{\text{Capital-actions}} + \textcolor{cyan}{\text{Résultats non distribués}} \\
+  \text{Actif} &= \text{Passif} + \textcolor{green!60!black}{\text{Capital-actions}} + \textcolor{cyan}{\text{RND début}} + \textcolor{cyan}{\text{Résultat net de l'exercice}} - \textcolor{cyan}{\text{Dividendes}} \\
+  \text{Actif} &= \text{Passif} + \textcolor{green!60!black}{\text{Capital-actions}} + \textcolor{cyan}{\text{RND début}} + \textcolor{red}{\text{Produits}} - \textcolor{red}{\text{Charges}} - \textcolor{cyan}{\text{Dividendes}}
+\end{align*}
+\vspace{-1em}
+\[
+  \textbf{Actif} + \textcolor{red}{\textbf{Charges}} + \textcolor{cyan}{\textbf{Dividendes}} = \textbf{Passif} + \textcolor{green!60!black}{\textbf{Capital-actions}} + \textcolor{cyan}{\textbf{RND début}} + \textcolor{red}{\textbf{Produits}}
+\]

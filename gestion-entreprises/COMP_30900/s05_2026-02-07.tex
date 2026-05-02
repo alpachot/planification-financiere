@@ -1,0 +1,77 @@
+% File: s05_2026-02-07.tex
+\newpage
+\setcounter{section}{4}
+
+\section{Préparer des états financiers}
+
+\subsection{Ordre de préparation et liens entre les états}
+\index{États financiers!ordre de préparation}
+
+Les quatre états financiers se préparent dans un ordre précis, car chacun alimente le suivant :
+
+\[
+  \boxed{\text{Compte de résultat}}
+  \;\longrightarrow\;
+  \boxed{\text{Variation des CP}}
+  \;\longrightarrow\;
+  \boxed{\text{Bilan}}
+  \;\longrightarrow\;
+  \boxed{\text{Flux de trésorerie}}
+\]
+
+\begin{description}
+  \item[Compte de résultat $\to$ Variation des CP] Le \textbf{résultat net}\index{Résultat net} (RN) de la période est repris dans l'état des variations des capitaux propres : $\text{RND}_\text{fin} = \text{RND}_\text{début} + \text{RN} - \text{Dividendes}$.
+  \item[Variation des CP $\to$ Bilan] Le \textbf{solde final des CP} (capital-actions + RND) est reporté dans la section Capitaux propres du bilan.
+  \item[Bilan $\to$ Flux de trésorerie] La variation de \textbf{trésorerie}\index{Trésorerie} calculée dans l'état des flux doit correspondre à la variation du poste Trésorerie entre les deux bilans : $\text{Trésorerie}_\text{fin} - \text{Trésorerie}_\text{début}$.
+\end{description}
+
+\textbf{Contrôle d'équilibre :} $\text{Actif total} = \text{Passif total} + \text{CP total}$ (identité fondamentale\index{Identité fondamentale} — toujours vraie).
+
+\subsection{Structure de l'état des flux de trésorerie}
+\index{Tableau des flux de trésorerie!structure}
+
+L'état des flux de trésorerie explique la \textbf{variation nette de trésorerie}\index{Tableau des flux de trésorerie!variation nette} sur la période selon trois activités :
+
+\medskip
+\noindent
+\begin{tabularx}{\textwidth}{Xr}
+  \multicolumn{2}{l}{\textbf{Activités d'exploitation}\index{Tableau des flux de trésorerie!flux d'exploitation} \textit{(opérations courantes)}} \\
+  \quad Résultat net                                          & xxx \\
+  \quad Ajustements (amortissements, provisions, \ldots)      & xxx \\
+  \quad Variations du fonds de roulement hors trésorerie      & (xxx) \\
+  \cmidrule{1-2}
+  \quad \textbf{Flux nets d'exploitation}                     & \textbf{xxx} \\[4pt]
+  \multicolumn{2}{l}{\textbf{Activités d'investissement}\index{Tableau des flux de trésorerie!flux d'investissement} \textit{(achats/ventes d'actifs non courants)}} \\
+  \quad Acquisition d'immobilisations                         & (xxx) \\
+  \quad Produit de cession d'immobilisations                  & xxx \\
+  \cmidrule{1-2}
+  \quad \textbf{Flux nets d'investissement}                   & \textbf{(xxx)} \\[4pt]
+  \multicolumn{2}{l}{\textbf{Activités de financement}\index{Tableau des flux de trésorerie!flux de financement} \textit{(dettes et capitaux propres)}} \\
+  \quad Émission d'actions                                    & xxx \\
+  \quad Remboursement d'emprunts                              & (xxx) \\
+  \quad Dividendes versés                                     & (xxx) \\
+  \cmidrule{1-2}
+  \quad \textbf{Flux nets de financement}                     & \textbf{(xxx)} \\[4pt]
+  \cmidrule{1-2}
+  \textbf{Variation nette de trésorerie}                      & \textbf{xxx} \\
+  Trésorerie au début de la période                           & xxx \\
+  \cmidrule{1-2}
+  \textbf{Trésorerie à la fin de la période}                  & \textbf{xxx} \\
+\end{tabularx}
+
+\medskip
+\noindent\textit{Points clés :} (1) L'amortissement\index{Amortissement} est \textbf{rajouté} au RN (charge sans sortie de trésorerie). (2) Une hausse d'un actif courant hors trésorerie \textbf{consomme} des liquidités ; une hausse d'un passif courant \textbf{en génère}.
+
+\medskip
+\subsection{Ajustements de fin de période}
+\index{Ajustements de fin de période}
+
+\begin{description}
+  \item[Charge à payer\index{Charges à payer}] Charge consommée, non encore payée $\Rightarrow$ Passif $\uparrow$ ; Charges $\uparrow$ ; RN $\downarrow$.
+  \item[Produit à recevoir\index{Produits à recevoir}] Produit gagné, non encore encaissé $\Rightarrow$ Actif $\uparrow$ ; Produits $\uparrow$ ; RN $\uparrow$.
+  \item[Charge payée d'avance\index{Charges payées d'avance}] Reste à l'actif jusqu'à consommation, puis Actif $\downarrow$ ; Charges $\uparrow$.
+  \item[Produit différé\index{Produits différés}] Reste au passif jusqu'à livraison, puis Passif $\downarrow$ ; Produits $\uparrow$.
+  \item[Amortissement\index{Amortissement}] Actif $\downarrow$ (amort. cumulé $\uparrow$) ; Charges $\uparrow$ ; \textbf{aucun mouvement de trésorerie}.
+  \item[Provision pour créances douteuses\index{Provision pour créances douteuses}] Actif $\downarrow$ (provision $\uparrow$) ; Charges $\uparrow$ ; \textbf{aucun mouvement de trésorerie}.
+  \item[Provision\index{Provision}\index{Provision!courante}] Estimation d'une charge probable et mesurable (ex. : garanties) $\Rightarrow$ Passif $\uparrow$ ; Charges $\uparrow$ ; aucun mouvement de trésorerie.
+\end{description}
