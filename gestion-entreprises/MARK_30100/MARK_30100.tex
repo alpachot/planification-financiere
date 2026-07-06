@@ -1,0 +1,54 @@
+% File: MARK_30100.tex
+% !TEX program = lualatex
+
+\documentclass{coursnotes2}
+
+\CourseSetup
+  {HEC Montréal}
+  {MARK 30100}
+  {Introduction au marketing}
+  {Été 2026}
+  {Ali}
+  {Tezer}
+  {Manal}
+  {Khales}
+  {Exploration des concepts stratégiques et des outils analytiques et opérationnels de la démarche marketing. Le cours aborde le marketing en tant que discipline, philosophie et fonction organisationnelle, et couvre l'évaluation des opportunités de marché, la segmentation, le ciblage et le positionnement, ainsi que les composantes du mix marketing --- produit, communication, distribution et prix. Une attention particulière est portée au développement d'un plan marketing dans un contexte d'hyperconcurrence et aux réalités du marketing contemporain façonné par les technologies de l'information.}
+
+\CourseMakeTitle
+
+%\ExamenModeOn
+%\ImpressionPapier
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+  \CoursAbstract
+\end{abstract}
+
+\tableofcontents
+
+% LA PLANIFICATION MARKETING
+\input{s01_2026-05-04}% Le marketing et ses grands mythes
+\input{s02_2026-05-07}% La planification marketing
+\input{s03_2026-05-11}% L'analyse des environnements et la recherche marketing
+\input{s04_2026-05-14}% Le comportement du consommateur
+
+% LE MARKETING STRATÉGIQUE
+\input{s05_2026-05-21}% La segmentation
+\input{s06_2026-05-25}% Le ciblage et le positionnement
+\input{s07_2026-05-28}% La gestion de produits
+
+% LE DÉPLOIEMENT TACTIQUE
+\input{s08_2026-06-08}% Le prix et la distribution
+%\input{s09_2026-06-11}% Séance obligatoire de travail en classe
+\input{s10_2026-06-15}% La vente relationnelle et communication marketing
+%\input{s11_2026-06-18}% Présentations orales
+%\input{s12_2026-06-22}% Présentations orales
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Index}
+\printindex
+\end{document}

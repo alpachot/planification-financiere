@@ -1,0 +1,97 @@
+% File: s05_2026-05-16.tex
+\setcounter{section}{4}
+
+\section{La planification détaillée}
+\index{planification détaillée}
+\index{plan directeur de production}
+\index{PDP}
+
+% -----------------------------------------------------------
+\subsection{Du plan global au plan directeur}
+\index{planification détaillée!vs planification globale}
+
+La planification détaillée constitue la deuxième étape du processus de planification hiérarchique. Elle \textbf{désagrège} le plan global de production (PGP) en un \idx{plan directeur de production}{plan directeur de production} (PDP) par produit.
+
+\renewcommand{\tabularxcolumn}[1]{p{#1}}
+\begin{tabularx}{\linewidth}{@{}
+  >{\raggedright\arraybackslash\hsize=0.55\hsize}X
+  >{\raggedright\arraybackslash\hsize=0.725\hsize}X
+  >{\raggedright\arraybackslash\hsize=0.725\hsize}X @{}}
+  \toprule
+   & \textbf{Plan global (PGP)} & \textbf{Plan directeur (PDP)} \\ \midrule
+  Horizon & 12 à 24 mois & Environ 3 mois \\
+  Périodes & Mois & Semaines \\
+  Unité & Unités équivalentes & Unités réelles \\
+  Portée & 1 plan pour tous les produits & 1 plan par produit \\
+  Demande & Indépendante (agrégée) & Indépendante (désagrégée) \\ \bottomrule
+\end{tabularx}
+
+% -----------------------------------------------------------
+\subsection{Intrants du PDP}
+\index{plan directeur de production!intrants}
+
+Six informations sont requises pour élaborer un PDP :
+
+\begin{itemize}
+  \item \textbf{Stocks de début} (SD) — inventaire initial au démarrage de l'horizon.
+  \item \textbf{Prévisions de la demande} pour chaque période couverte.
+  \item \textbf{Commandes clients} — commandes déjà confirmées au moment de la planification.
+  \item \textbf{Capacité de production} disponible en unités équivalentes (UÉ), issue du PGP.
+  \item \textbf{Coefficients de conversion} entre les UÉ et les unités réelles de chaque produit.
+  \item \textbf{Règles de lotissement} applicables à chaque article.
+\end{itemize}
+
+% -----------------------------------------------------------
+\subsection{Règles de lotissement}
+\index{règles de lotissement}
+\index{lotissement}
+
+Les \idx{règles de lotissement}{règles de lotissement} déterminent la taille des lots à fabriquer ou à acheter, en tenant compte des contraintes fournisseurs, des contraintes techniques de fabrication et des coûts de mise en route.
+
+\begin{description}
+  \item[\idx{Lot pour lot (LxL)}{lotissement!lot pour lot}] Fabrication ou achat de la quantité exactement requise. Élimine les stocks excédentaires mais néglige les coûts de commande.
+  \item[\idx{Lot de taille fixe (X)}{lotissement!taille fixe}] Quantité commandée = $X$ ou un multiple de $X$ (ex. : douzaine, caisse, palette). On arrondit toujours au multiple supérieur.
+  \item[\idx{Lot de taille minimale (Min X)}{lotissement!taille minimale}] Quantité commandée $\geq X$. Si le besoin net dépasse $X$, on commande exactement le besoin net ; sinon, on commande $X$.
+  \item[\idx{Lot économique (QÉC)}{lotissement!lot économique}] Application de la formule de la QÉC pour minimiser les coûts de stockage et de commande.
+  \item[\idx{Lot à période fixe (X périodes)}{lotissement!période fixe}] La quantité commandée couvre les besoins nets de $X$ périodes consécutives à partir de la période courante. Une commande n'est déclenchée que s'il existe un besoin net en période courante.
+\end{description}
+
+% -----------------------------------------------------------
+\subsection{Principe de base du PDP}
+\index{plan directeur de production!calcul}
+\index{stock projeté}
+\index{stock projeté!PDP}
+
+Pour chaque période $t$, le \idx{stock projeté}{stock projeté!PDP} est calculé ainsi :
+\[
+  S_t = S_{t-1} + \text{Réception planifiée}_t - \max(\text{Prévisions}_t,\, \text{Commandes acceptées}_t)
+\]
+
+\noindent La demande retenue à chaque période est le \textbf{maximum} entre les prévisions et les commandes acceptées, ce qui garantit la couverture du scénario le plus exigeant. Une \idx{réception planifiée}{réception planifiée} est déclenchée dès que le stock projeté deviendrait négatif, en respectant la règle de lotissement et le \idx{délai de fabrication}{délai de fabrication} (le lancement planifié précède la réception du nombre de périodes correspondant au délai).
+
+% -----------------------------------------------------------
+\subsection{Démarche d'élaboration du PDP}
+\index{plan directeur de production!démarche}
+
+\begin{enumerate}
+  \item \textbf{Identifier} les produits finis à planifier.
+  \item \textbf{Élaborer le plan initial} pour chaque produit en unités réelles (prévisions, commandes, stocks, lotissement, délais).
+  \item \textbf{Sommaire des capacités} : convertir les lancements planifiés de chaque produit en UÉ, puis additionner pour obtenir la capacité totale requise par période.
+  \item \textbf{Vérifier} le respect des contraintes (capacité disponible, niveaux de stocks, pénuries).
+  \item \textbf{Remanier} les plans initiaux en cas de dépassement, en appliquant les priorités définies (ex. : éviter les pénuries sur les produits coûteux, accepter des pénuries sur les produits moins critiques).
+\end{enumerate}
+
+% -----------------------------------------------------------
+\subsection{Sommaire des capacités}
+\index{sommaire des capacités}
+\index{unités équivalentes}
+
+Le \idx{sommaire des capacités}{sommaire des capacités} permet de vérifier que l'ensemble des PDP initiaux respecte la capacité globale disponible (exprimée en UÉ par période). Pour chaque période :
+
+\begin{itemize}
+  \item \textbf{Capacité requise} par produit $=$ Lancement planifié $\times$ Coefficient de conversion en UÉ.
+  \item \textbf{Capacité totale requise} $=$ somme des capacités requises pour tous les produits.
+  \item \textbf{Capacité disponible} $=$ Capacité totale disponible $-$ Capacité totale requise.
+\end{itemize}
+
+Une valeur \textbf{négative} signale un dépassement de capacité : le plan doit être remanié (décalage des lancements, report de production, sous-traitance, etc.) jusqu'à ce que la capacité disponible soit positive ou nulle sur toutes les périodes.

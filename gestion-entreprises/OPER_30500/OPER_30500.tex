@@ -1,0 +1,106 @@
+% File: OPER_30500.tex
+% !TEX program = lualatex
+
+\documentclass{coursnotes2}
+
+\CourseSetup
+  {HEC Montréal}
+  {OPER 3500}
+  {Gestion des opérations}
+  {Été 2026}
+  {Danny}
+  {Sacy}
+  {Martha}
+  {Ruda}
+  {Initiation aux méthodes et principes fondamentaux de la gestion des opérations et de la logistique (GOL), applicable aux entreprises industrielles et de services. Le cours couvre d'abord le rôle stratégique de la GOL et la conception des systèmes opérationnels --- produits, processus, aménagement, organisation du travail, capacité et qualité ---, puis les méthodes de planification et de suivi des opérations : prévisions, gestion des stocks, planification globale et détaillée (PGP, PDP), planification des besoins matières (PBM), ordonnancement et gestion de la chaîne logistique.}
+
+\CourseMakeTitle
+
+\usepackage{tikz}
+\usetikzlibrary{shapes.gates.logic.US}
+\usetikzlibrary{shapes.arrows}
+\usetikzlibrary{shapes.geometric}
+
+\definecolor{couleurDelai}{RGB}{212,150,147}
+\definecolor{couleurTransport}{RGB}{171,160,103}
+\definecolor{couleurDecision}{RGB}{190,205,150}
+\definecolor{couleurStockage}{RGB}{250,245,180}
+\definecolor{couleurControle}{RGB}{245,215,185}
+\definecolor{couleurOperation}{RGB}{195,220,230}
+
+\newlength{\symTaille}
+\setlength{\symTaille}{0.7cm}
+
+\newcommand{\symboleOperation}{%
+  \begin{tikzpicture}[baseline=-0.5ex]
+    \node[draw=black, thick, fill=couleurOperation,
+          circle, minimum size=\symTaille] {};
+  \end{tikzpicture}%
+}
+
+\newcommand{\symboleTransport}{%
+  \begin{tikzpicture}[baseline=-0.5ex]
+    \node[single arrow, draw=black, thick, fill=couleurTransport,
+          minimum width=1mm, minimum height=7.5mm,
+          single arrow head extend=1mm] {};
+  \end{tikzpicture}%
+}
+
+\newcommand{\symboleStockage}{%
+  \begin{tikzpicture}[baseline=-0.5ex]
+    \node[draw=black, thick, fill=couleurStockage,
+          regular polygon, regular polygon sides=3,
+          rotate=180, minimum size=\symTaille] {};
+  \end{tikzpicture}%
+}
+
+\newcommand{\symboleDelai}{%
+  \begin{tikzpicture}[baseline=-0.5ex]
+    \node[and gate US, draw, thick, logic gate inputs=nn,
+          rotate=0, minimum width=\symTaille, minimum height=\symTaille,
+          fill=couleurDelai] {};
+  \end{tikzpicture}%
+}
+
+\newcommand{\symboleControle}{%
+  \begin{tikzpicture}[baseline=-0.5ex]
+    \node[draw=black, thick, fill=couleurControle,
+          minimum size=\symTaille] {};
+  \end{tikzpicture}%
+}
+
+\newcommand{\symboleDecision}{%
+  \begin{tikzpicture}[baseline=-0.5ex]
+    \node[diamond, draw=black, thick, fill=couleurDecision,
+          minimum width=1.15\symTaille, minimum height=0.7\symTaille] {};
+  \end{tikzpicture}%
+}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+  \CoursAbstract
+\end{abstract}
+
+\tableofcontents
+
+\input{s01_2026-05-02}% Introduction à la gestion des opérations et de la logistique
+\input{s02_2026-05-06}% La prévision de la demande
+\input{s03_2026-05-09}% La gestion des stocks
+\input{s04_2026-05-13}% La planification globale de la production
+\input{s05_2026-05-16}% La planification détaillée
+\input{s06_2026-05-20}% La planification des besoins matières 
+\input{s07_2026-05-23}% L'approvisionnement
+\input{s08_2026-06-06}% Le tandem produit-processus et l’aménagement
+\input{s09_2026-06-10}% L’organisation et l’amélioration du travail -- La gestion de la capacité (Partie 1)
+\input{s10_2026-06-13}% L’organisation et l’amélioration du travail -- La gestion de la capacité (Partie 2) 
+\input{s11_2026-06-17}% La gestion de la qualité
+\input{s12_2026-06-20}% La logistique et la gestion de la chaîne 
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Index}
+\printindex
+\end{document}

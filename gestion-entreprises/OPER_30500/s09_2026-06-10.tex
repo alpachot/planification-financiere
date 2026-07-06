@@ -1,0 +1,152 @@
+% File: s09_2026-06-10.tex
+% Paquet requis dans le préambule principal : tikz
+\setcounter{section}{8}
+
+\section{L'organisation et l'amélioration du travail — La gestion de la capacité (partie~1)}
+\index{organisation du travail}
+\index{gestion de la capacité}
+
+% -----------------------------------------------------------
+\subsection{Organisation et analyse du travail}
+\index{organisation du travail!objectifs}
+
+L'\idx{organisation du travail}{organisation du travail} (OT) vise à déterminer le \textbf{contenu} des activités à réaliser (quoi faire) et les \textbf{méthodes} à utiliser (comment faire). Elle tient compte des facteurs suivants : enrichir et élargir les tâches, offrir un environnement sécuritaire, maintenir la flexibilité, assurer la qualité, et réduire les activités sans valeur ajoutée ainsi que les sources de gaspillage.
+
+Quelques définitions :
+
+\begin{description}
+  \item[\idx{Activité ou tâche}{tâche}] Bloc de travail distinct conduisant à un résultat précis et circonscrit.
+  \item[\idx{Processus}{processus}] Ensemble ou suite d'activités ou de tâches distinctes et interreliées visant la réalisation d'un produit.
+  \item[\idx{Méthode}{méthode}] Manière de réaliser une activité ou une tâche.
+\end{description}
+
+% -----------------------------------------------------------
+\subsection{Représentation du travail}
+\index{représentation du travail}
+\index{graphique d'opérations}
+\index{graphique de cheminement}
+\index{graphique de déroulement}
+
+Les outils de représentation visuelle du travail utilisent les \textbf{symboles ASME} (opération, transport, contrôle, délai, stockage). Le tableau~\ref{tab:asme} présente la notation standard proposée par l'ASME :
+
+\begin{table*}[h!]
+\centering
+\caption{La notation utilisée pour la représentation des opérations (symboles ASME)}
+\index{symboles ASME}
+\label{tab:asme}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{1.8cm} X}
+\hline
+\textbf{Symbole} & \textbf{Description} \\
+\hline \addlinespace[4pt]
+\symboleOperation &
+  \textbf{Opération / Activité} — cercle représentant une activité ou une tâche qui contribue à la réalisation du produit ou du service. \\
+\symboleTransport &
+  \textbf{Transport} — flèche représentant un transport, une manutention, un déplacement d'un lieu à l'autre du produit, de l'employé ou du client. \\
+\symboleStockage &
+  \textbf{Stockage} — triangle inversé représentant un point de stockage. \\ [6pt]
+\symboleDelai &
+  \textbf{Délai / Attente} — demi-cercle représentant un délai, un temps d'attente faisant partie du processus. \\ [6pt]
+\symboleControle &
+  \textbf{Contrôle / Inspection} — carré représentant un point de contrôle, une inspection, une vérification. \\
+\symboleDecision &
+  \textbf{Décision / Alternative} — losange représentant une alternative, une décision qui amène le processus à prendre des voies différentes selon le cas. Fréquemment utilisé dans les processus de service. \\
+\hline
+\end{tabularx}
+\end{table*}
+
+Trois principaux outils :
+
+\begin{description}
+  \item[\idx{Graphique d'opérations}{graphique d'opérations}] Représentation d'une suite d'opérations par symboles. Outil de visualisation de l'ensemble des opérations, plus ou moins détaillé. Conventions : entrée des matières premières de gauche à droite ; progression du produit de haut en bas.
+  \item[\idx{Graphique de cheminement}{graphique de cheminement}] Représentation des déplacements physiques des matières, produits ou personnes dans l'espace (plan de l'atelier ou du bâtiment).
+  \item[\idx{Graphique de déroulement}{graphique de déroulement}] Représentation détaillée de toutes les activités (opérations, transports, contrôles, délais, stockages) subies par un produit ou réalisées par un opérateur, permettant de quantifier les activités sans valeur ajoutée.
+\end{description}
+
+L'\idx{amélioration}{amélioration du travail} consiste à réévaluer et remettre en question les processus et méthodes afin d'augmenter l'efficience et la productivité, d'assurer la qualité, et d'améliorer l'ergonomie et la sécurité. Toute amélioration doit faire l'objet d'une évaluation complète de ses impacts.
+
+% -----------------------------------------------------------
+\subsection{Mesure du travail}
+\index{mesure du travail}
+
+La \idx{mesure du travail}{mesure du travail} a pour but de déterminer les temps requis pour traiter les unités de production à chacune des étapes du processus, afin de : planifier la production, déterminer les coûts standards, mesurer la performance, déterminer la capacité de production et équilibrer les tâches.
+
+Trois méthodes de mesure :
+
+\begin{description}
+  \item[\idx{Méthode des temps prédéterminés}{méthode des temps prédéterminés}] Reconstitution des temps nécessaires à l'aide de tables de mouvements élémentaires. Permet de concevoir et d'estimer le temps d'une opération \textbf{avant} qu'elle ne soit réalisée.
+  \item[\idx{Méthode des observations instantanées}{méthode des observations instantanées}] Échantillonnage statistique : observations réalisées à des instants aléatoires ; la proportion des observations par activité permet de déduire la fréquence ou la durée relative de chacune.
+  \item[\idx{Chronométrage}{chronométrage}] Mesure directe des temps par observation continue. Donne le temps observé moyen (TOM), puis le temps normalisé (TN) et le temps standard (TS).
+\end{description}
+
+\subsubsection{Calcul des temps normalisé et standard}
+\index{temps normalisé}
+\index{temps standard}
+\index{facteur d'allure}
+
+Le \idx{facteur d'allure}{facteur d'allure} (FA) corrige le temps observé moyen en fonction de l'allure du travailleur par rapport à la normale ($FA = 100\,\%$) :
+
+\begin{itemize}
+  \item Travailleur rapide : $FA > 100\,\%$ — le temps observé est \textbf{plus court} que la normale.
+  \item Travailleur lent : $FA < 100\,\%$ — le temps observé est \textbf{plus long} que la normale.
+\end{itemize}
+
+\[
+  TN = TOM \times \frac{FA}{100}
+\]
+
+Les \idx{majorations}{majorations} (Maj) compensent les interruptions inévitables (repos, besoins personnels, délais) :
+\[
+  TS = TN \times (1 + Maj)
+\]
+
+% -----------------------------------------------------------
+\subsection{De la mesure du travail au calcul de la capacité}
+\index{capacité}
+\index{capacité!calcul}
+\index{cadence}
+
+\subsubsection{Temps de cycle et cadence d'un poste}
+\index{temps de cycle}
+\index{cadence!poste de travail}
+
+Le \idx{temps de cycle}{temps de cycle} est le temps qui s'écoule entre la fin de fabrication de deux unités consécutives à un poste :
+\[
+  TC = \frac{TS}{\text{Nombre de postes travaillant en parallèle}}
+\]
+
+La \idx{cadence}{cadence!poste de travail} est la réciproque du temps de cycle — nombre d'unités produites par heure :
+\[
+  \text{Cadence} = \frac{60\,\text{min}}{TC\,\text{(en min)}}
+\]
+
+\subsubsection{Goulot d'étranglement}
+\index{goulot d'étranglement}
+
+Le \idx{goulot d'étranglement}{goulot d'étranglement} est le poste dont le temps de cycle est le plus long (cadence la plus faible). Il \textbf{limite la cadence de l'ensemble du processus séquentiel}. Pour augmenter la cadence globale, il faut agir en priorité sur le goulot (ajout de ressources, réduction du TS, équilibrage des tâches).
+
+\subsubsection{Processus séquentiel et processus parallèle}
+\index{processus!séquentiel}
+\index{processus!parallèle}
+
+\begin{description}
+  \item[\idx{Processus séquentiel}{processus!séquentiel}] Le travail est divisé : chaque employé réalise seulement une partie du processus. La cadence du processus est égale à la \textbf{cadence du goulot}.
+  \item[\idx{Processus parallèle}{processus!parallèle}] Chaque employé réalise l'ensemble des tâches indépendamment. La cadence du processus est égale à la \textbf{somme des cadences} de chaque poste. Méthodologie :
+    \begin{enumerate}
+      \item Sommer les temps standards de toutes les étapes.
+      \item Cadence unitaire $= 60\,\text{min} / \sum TS$.
+      \item Cadence totale $=$ Nombre d'employés $\times$ Cadence unitaire.
+    \end{enumerate}
+\end{description}
+
+\subsubsection{Taux d'utilisation d'un poste}
+\index{taux d'utilisation}
+\index{taux d'utilisation!poste de travail}
+
+Dans un processus séquentiel, le \idx{taux d'utilisation}{taux d'utilisation} d'un poste mesure son degré d'occupation par rapport au goulot :
+\[
+  \text{Taux d'utilisation} = \frac{\text{Cadence du goulot}}{\text{Cadence de ce poste}}
+  = \frac{TC_{\text{ce poste}}}{TC_{\text{goulot}}}
+\]
+
+\noindent Un taux inférieur à 100\,\% signale une capacité excédentaire à ce poste ; seul le goulot atteint 100\,\%.

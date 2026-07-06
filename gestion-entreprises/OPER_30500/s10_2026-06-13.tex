@@ -1,0 +1,87 @@
+% File: s10_2026-06-13.tex
+\setcounter{section}{9}
+
+\section{La gestion de la capacité (partie~2)}
+\index{gestion de la capacité}
+
+% -----------------------------------------------------------
+\subsection{Notion de capacité}
+\index{gestion de la capacité!notion}
+\index{capacité de conception}
+\index{capacité réelle}
+\index{production réelle}
+
+La \textbf{gestion de la capacité} est une décision stratégique : la capacité est fixée pour une longue période, avec des conséquences organisationnelles et financières importantes (les frais fixes sont directement proportionnels à la capacité). L'objectif est de trouver l'\textbf{équilibre} entre surcapacité (ressources inutilisées, coûts élevés) et sous-capacité (incapacité à répondre à la demande, perte de clients).
+
+Trois façons de définir la capacité :
+
+\begin{description}
+  \item[\idx{Capacité de conception}{capacité de conception}] Capacité maximale théorique qu'un système opérationnel peut atteindre dans des \textbf{conditions idéales}.
+  \item[\idx{Capacité réelle}{capacité réelle}] Capacité attendue au quotidien, compte tenu des temps de mise en route, des pauses et de l'entretien. C'est la capacité qu'un système peut maintenir \textbf{normalement et de façon continue}. L'écart avec la capacité de conception provient d'arrêts \textbf{prévus et contrôlés}.
+  \item[\idx{Production réelle}{production réelle}] Quantité de biens ou services effectivement produite. L'écart avec la capacité réelle est dû à des causes \textbf{imprévues et incontrôlables} (bris, absentéisme).
+\end{description}
+
+Deux ratios de mesure de la performance :
+\index{taux d'utilisation}
+\index{taux d'utilisation!capacité}
+\index{efficacité}
+\index{efficacité!capacité}
+\[
+  \text{Taux d'utilisation} = \frac{\text{Production réelle}}{\text{Capacité de conception}}
+\]
+
+\[
+  \text{Efficacité} = \frac{\text{Production réelle}}{\text{Capacité réelle}}
+\]
+
+% -----------------------------------------------------------
+\subsection{Facteurs influençant la capacité}
+\index{gestion de la capacité!facteurs}
+\index{ressources}
+\index{processus}
+
+Sept facteurs principaux :
+
+\begin{description}
+  \item[1. \idx{Temps de transformation}{temps de transformation}] Plus le temps de cycle est court, plus la capacité est élevée (ex. : restauration rapide vs gastronomique).
+  \item[2. \idx{Heures travaillées}{heures travaillées}] Nombre d'heures d'ouverture ou de travail par semaine. Doubler les heures double (approximativement) la capacité.
+  \item[3. \idx{Disponibilité et performance des ressources}{ressources!disponibilité}] Équipements (nombre, bris, entretien, fiabilité), personnel (absentéisme, formation, vacances), énergie, espace de transformation et d'entreposage.
+  \item[4. \idx{Gamme de produits et taille des lots}{gamme de produits}] Une faible diversité de produits et des lots de grande taille permettent de produire de plus grands volumes, car les \textbf{temps de mise en route} sont répartis sur davantage d'unités. Le temps unitaire total est :
+    \[
+      t_{\text{unitaire}} = \frac{T_{\text{mise en route}} + (n \times t_{\text{fab}})}{n}
+    \]
+    où $n$ est la taille du lot et $t_{\text{fab}}$ le temps de fabrication unitaire.
+  \item[5. \idx{Paramètres du processus}{processus!paramètres}] Normes de qualité, division du travail, présence d'un goulot d'étranglement. L'\idx{équilibrage des opérations}{équilibrage des opérations} vise à aligner le volume des extrants de chaque étape sur le volume d'intrants requis par l'étape suivante ; tout déséquilibre crée un goulot.
+  \item[6. \idx{Logistique et approvisionnement}{logistique et approvisionnement}] Disponibilité des intrants, capacité et stabilité des fournisseurs, fiabilité des réseaux logistiques, accès à la sous-traitance, délais de transport.
+  \item[7. \textbf{Courbe d'apprentissage}] La capacité d'un système opérationnel évolue dans le temps à mesure que les travailleurs acquièrent de l'expérience.
+\end{description}
+
+% -----------------------------------------------------------
+\subsection{Courbe d'apprentissage}
+\index{coefficient d'apprentissage}
+
+La \idx{courbe d'apprentissage}{courbe d'apprentissage} décrit le phénomène par lequel le temps de main-d'œuvre requis pour produire la dernière unité \textbf{diminue d'un taux constant à chaque doublement du volume de production cumulé}.
+
+Le \idx{coefficient d'apprentissage}{coefficient d'apprentissage} $p$ (exprimé en \%) indique ce taux de réduction. Un coefficient de \textbf{75\,\%} reflète un apprentissage plus rapide qu'un coefficient de \textbf{90\,\%}.
+
+\noindent\textbf{Règle} : lorsque la production cumulée double, le temps requis pour la dernière unité est multiplié par $p$ :
+\[
+  Y_{2n} = p \times Y_n
+\]
+où $Y_n$ est le temps requis pour la $n$-ième unité.
+
+\noindent\textbf{Exemple} (coefficient de 80\,\%) : si la 1\iere{} unité requiert 100 minutes, la 2\ieme{} requiert $0{,}80 \times 100 = 80$ min, la 4\ieme{} requiert $0{,}80 \times 80 = 64$ min, la 8\ieme{} requiert $0{,}80 \times 64 = 51{,}2$ min.
+
+Ce phénomène est particulièrement notable pour les produits \textbf{complexes} (avions, bateaux) et permet d'estimer les coûts de production futurs et la capacité disponible à mesure que l'expérience s'accumule.
+
+% -----------------------------------------------------------
+\subsection{La capacité dans le secteur des services}
+\index{gestion de la capacité!services}
+
+La gestion de la capacité dans les services présente des particularités dues au caractère non stockable des services :
+
+\begin{itemize}
+  \item Les ajustements face aux variations de la demande sont \textbf{limités}.
+  \item La capacité est souvent établie en fonction de la demande \textbf{de pointe} (ex. : restauration aux heures de repas).
+  \item Les services de proximité nécessitent des \textbf{sites multiples} établis là où se trouvent les clients.
+\end{itemize}

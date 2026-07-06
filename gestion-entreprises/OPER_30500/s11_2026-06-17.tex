@@ -1,0 +1,131 @@
+% File: s11_2026-06-17.tex
+\setcounter{section}{10}
+
+\section{La gestion de la qualité}
+\index{gestion de la qualité}
+\index{qualité}
+
+% -----------------------------------------------------------
+\subsection{Notions de base}
+\index{qualité!définition}
+\index{qualité de conception}
+\index{qualité de conformité}
+
+La \idx{qualité}{qualité} est l'aptitude d'un produit ou d'un service à satisfaire l'usage auquel il est destiné. Elle comporte deux volets :
+
+\begin{description}
+  \item[\idx{Qualité de conception}{qualité de conception}] Degré auquel les caractéristiques du produit ou service répondent aux besoins des clients. Pour les \textbf{biens} : performance, fiabilité, durabilité, régularité, apparence, sécurité, service après-vente.
+  % Bien définir les critères
+  Pour les \textbf{services} : compétence des prestataires, constance, empathie, empressement, politesse, apparence des supports physiques.
+  \item[\idx{Qualité de conformité}{qualité de conformité}] Livrer un produit ou service \textbf{selon les spécifications établies}. Les \idx{limites de tolérance}{limites de tolérance} constituent les balises de ces spécifications ; tout écart constitue une \textbf{non-conformité}. Il est primordial d'identifier les spécifications tôt dans le cycle de la qualité pour minimiser les problèmes lors de la production.
+\end{description}
+
+% -----------------------------------------------------------
+\subsection{Coûts de la qualité}
+\index{coûts de la qualité}
+
+Les coûts-qualité se répartissent en quatre catégories :
+
+\begin{description}
+  \item[\idx{Coûts de prévention}{coûts de prévention}] Formation, surveillance, programmes d'amélioration. Investissements pour \textbf{éviter} les défauts.
+  \item[\idx{Coûts de contrôle}{coûts de contrôle}] Inspection, mesures, vérification. Coûts pour \textbf{détecter} les défauts.
+  \item[\idx{Coûts de défaillance interne}{coûts de défaillance interne}] Détectés \textbf{avant} livraison au client : remise en fabrication, pertes de matières, temps perdu.
+  \item[\idx{Coûts de défaillance externe}{coûts de défaillance externe}] Détectés \textbf{après} livraison au client : retours, rappels, garantie, perte de clientèle.
+\end{description}
+
+\noindent\textbf{Principe} : investir en prévention réduit les coûts de défaillance, dont l'impact financier et réputationnel est nettement plus élevé.
+
+% -----------------------------------------------------------
+\subsection{Contrôle de la qualité}
+\index{contrôle de la qualité}
+\index{plan d'échantillonnage}
+
+Un système de contrôle de la qualité répond à six questions : \textbf{quoi} contrôler (caractéristiques), \textbf{quand} (réception, fabrication, expédition), \textbf{combien} (exhaustif, par échantillonnage, aucun), \textbf{où}, \textbf{qui} (opérateur, inspecteur, laboratoire), \textbf{comment} (instruments, essais, contrôle visuel).
+
+Le \textbf{contrôle statistique de la qualité} comprend deux approches complémentaires :
+\begin{itemize}
+  \item \textbf{Détection} : \textbf{plan d'échantillonnage} (acceptation ou refus d'un lot).
+  \item \textbf{Prévention} : contrôle statistique des procédés (CSP) et capacité opérationnelle.
+\end{itemize}
+
+\subsubsection{Plan d'échantillonnage}
+\index{risque du client}
+\index{risque du fournisseur}
+
+Un \idx{plan d'échantillonnage}{plan d'échantillonnage} est défini par :
+\begin{itemize}
+  \item $N$ : taille du lot soumis à l'inspection.
+  \item $n$ : taille de l'échantillon prélevé dans le lot.
+  \item $c$ : critère d'acceptation — nombre maximal d'unités défectueuses dans l'échantillon pour que le lot soit accepté.
+\end{itemize}
+
+Deux risques d'erreur :
+\begin{description}
+  \item[\idx{Risque du fournisseur ($\alpha$)}{risque du fournisseur}] L'échantillon est \textbf{pire} que le lot → on rejette un lot de qualité acceptable.
+  \item[\idx{Risque du client ($\beta$)}{risque du client}] L'échantillon est \textbf{meilleur} que le lot → on accepte un lot de qualité insuffisante.
+\end{description}
+
+% -----------------------------------------------------------
+\subsection{Cartes de contrôle $\bar{X}$-$R$}
+\index{cartes de contrôle}
+\index{carte des moyennes}
+\index{carte des étendues}
+
+Les \idx{cartes de contrôle}{cartes de contrôle} $\bar{X}$-$R$ (moyennes et étendues) sont les plus utilisées pour les variables mesurables (longueur, poids, température, etc.). Elles permettent de suivre en temps réel si le procédé est \textbf{sous contrôle} ou \textbf{hors contrôle}.
+
+\subsubsection{Démarche de construction}
+
+\begin{enumerate}
+  \item Prélever au moins 30 petits échantillons de taille $n$, répartis dans le temps.
+  \item Pour chaque échantillon $i$, calculer la moyenne $\bar{X}_i$ et l'étendue $R_i = X_{\max} - X_{\min}$.
+  \item Calculer la \textbf{moyenne des moyennes} $\bar{\bar{X}}$ et la \textbf{moyenne des étendues} $\bar{R}$.
+  \item Calculer les \idx{limites de contrôle}{limites de contrôle} à l'aide des coefficients de la table ($A_2$, $D_3$, $D_4$) selon $n$ :
+\end{enumerate}
+
+\renewcommand{\tabularxcolumn}[1]{p{#1}}
+\begin{tabularx}{\linewidth}{@{}
+  >{\bfseries\raggedright\arraybackslash\hsize=0.6\hsize}X
+  >{\raggedright\arraybackslash\hsize=0.7\hsize}X
+  >{\raggedright\arraybackslash\hsize=0.7\hsize}X @{}}
+  \toprule
+  Carte & LSC & LIC \\ \midrule
+  Moyennes ($\bar{X}$) & $\bar{\bar{X}} + A_2\,\bar{R}$ & $\bar{\bar{X}} - A_2\,\bar{R}$ \\
+  Étendues ($R$)       & $D_4\,\bar{R}$                & $D_3\,\bar{R}$ \\ \bottomrule
+\end{tabularx}
+
+\noindent Les limites représentent $\bar{\bar{X}}$ (ou $\bar{R}$) $\pm\,3$ écarts-types et délimitent le \textbf{comportement naturel} du procédé.
+
+\subsubsection{Interprétation}
+
+Le procédé est \textbf{sous contrôle} si : aucun point hors limites, symétrie des points autour de l'axe central, environ 65\,\% des points proches de la moyenne, absence de tendance, de cycle ou de séquence.
+
+Le procédé est \textbf{hors contrôle} si l'un des signaux suivants apparaît : point hors limite, 7 points consécutifs du même côté de la moyenne, tendance sur une longue série, présence d'un cycle régulier, déplacement de la moyenne ou augmentation de la variabilité (révélée par la carte $R$).
+
+\noindent\textbf{Important} : les limites de contrôle ne sont pas recalculées en cours de suivi ; elles ne changent que si le procédé est modifié.
+
+% -----------------------------------------------------------
+\subsection{Capacité opérationnelle ($C_p$)}
+\index{capacité opérationnelle}
+\index{Cp@$C_p$}
+
+La \idx{capacité opérationnelle}{capacité opérationnelle} $C_p$ mesure si l'étendue naturelle des variations du procédé s'inscrit dans l'intervalle de tolérance fixé par le client :
+\[
+  C_p = \frac{LTS - LTI}{6\,\bar{R}/d_2}
+  = \frac{\text{Intervalle de tolérance}}{\text{Étendue des variations du procédé}}
+\]
+
+\noindent où $LTS$ et $LTI$ sont les limites de tolérance supérieure et inférieure, $\bar{R}$ la moyenne des étendues et $d_2$ un coefficient de la table dépendant de $n$.
+
+\renewcommand{\tabularxcolumn}[1]{p{#1}}
+\begin{tabularx}{\linewidth}{@{}
+  >{\raggedright\arraybackslash\hsize=0.5\hsize}X
+  >{\raggedright\arraybackslash\hsize=1.5\hsize}X @{}}
+  \toprule
+  \textbf{Indice $C_p$} & \textbf{Interprétation} \\ \midrule
+  $C_p < 1{,}00$           & Procédé \textbf{incapable} — ne peut respecter les spécifications ($< \pm3\sigma$) \\
+  $1{,}00 \leq C_p < 1{,}33$ & Capacité \textbf{minime} — respect tout juste possible ($\pm3\sigma$) \\
+  $1{,}33 \leq C_p < 2{,}00$ & Procédé \textbf{capable} ($\pm4\sigma$ et plus) \\
+  $C_p \geq 2{,}00$        & Procédé \textbf{très capable} — dépasse les spécifications ($\pm6\sigma$ : Six Sigma) \\ \bottomrule
+\end{tabularx}
+
+\noindent\textbf{Distinction importante} : les cartes de contrôle ne permettent pas de juger du respect des tolérances. Un procédé peut être sous contrôle mais hors tolérance, ou respecter les tolérances tout en étant hors contrôle. Les tolérances s'appliquent aux \textbf{unités individuelles}, pas aux moyennes des échantillons.

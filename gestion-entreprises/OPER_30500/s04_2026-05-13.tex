@@ -1,0 +1,75 @@
+% File: s04_2026-05-13.tex
+\setcounter{section}{3}
+
+\section{La planification globale de la production}
+\index{planification globale de la production}
+\index{PGP}
+
+% -----------------------------------------------------------
+\subsection{Notion et objectifs}
+\index{planification globale de la production!objectifs}
+
+La \idx{planification de la production}{planification de la production} consiste à prévoir l'utilisation des ressources du système opérationnel afin de satisfaire les objectifs stratégiques et opérationnels de l'organisation — délai, volume, variété, flexibilité, coûts — en réponse à la demande, et en tenant compte des contraintes du système : stocks, capacité, main-d'œuvre, etc.
+
+La \idx{planification globale}{planification globale} (ou plan global de production, PGP) détermine les quantités globales de produits finis à réaliser pour chacune des périodes de l'horizon de planification. Ses caractéristiques :
+
+\begin{itemize}
+  \item Horizon de 6 à 24 mois, divisé en périodes d'un mois.
+  \item Porte sur l'ensemble des produits finis, exprimés en \textbf{unités équivalentes}.
+  \item Options disponibles pour ajuster la capacité : heures supplémentaires ou temps morts, embauches ou mises à pied, utilisation des stocks, sous-traitance.
+\end{itemize}
+
+Les \idx{unités équivalentes}{unités équivalentes} permettent d'agréger des produits hétérogènes en une seule mesure commune (ex. : heures-machine, heures de main-d'œuvre directe), rendant la comparaison des stratégies possible.
+
+% -----------------------------------------------------------
+\subsection{Stratégies de planification globale}
+\index{planification globale de la production!stratégies}
+
+Trois grandes stratégies s'offrent au planificateur. Le choix dépend des coûts relatifs associés à chaque levier d'ajustement de la capacité.
+
+\subsubsection{Stratégie de nivellement}
+\index{stratégie de nivellement}
+
+La \idx{stratégie de nivellement}{stratégie de nivellement} maintient un \textbf{taux de production constant} sur tout l'horizon. Les écarts entre production et demande sont absorbés par les \textbf{stocks} (constitution de stocks en basse saison, déstockage en haute saison).
+
+\begin{description}
+  \item[Avantage] Main-d'œuvre stable, pas d'embauches ni de mises à pied, coûts de main-d'œuvre prévisibles.
+  \item[Inconvénient] Coûts de stockage potentiellement élevés ; risque d'obsolescence ou de rupture.
+\end{description}
+
+\subsubsection{Stratégie synchrone pure}
+\index{stratégie synchrone pure}
+
+La \idx{stratégie synchrone pure}{stratégie synchrone pure} adapte le \textbf{taux de production exactement à la demande} de chaque période, en ajustant la main-d'œuvre (embauches, mises à pied, heures supplémentaires, temps morts).
+
+\begin{description}
+  \item[Avantage] Stocks minimaux, pas de coûts de stockage excessifs.
+  \item[Inconvénient] Coûts élevés de gestion des ressources humaines (embauches, mises à pied, formation) ; instabilité de la main-d'œuvre.
+\end{description}
+
+\subsubsection{Stratégie hybride}
+\index{stratégie hybride}
+
+La \idx{stratégie hybride}{stratégie hybride} combine les deux approches précédentes : le taux de production varie, mais de façon \textbf{modérée}, en utilisant à la fois les stocks et des ajustements limités de la main-d'œuvre. Elle cherche un équilibre entre les coûts de stockage et les coûts de gestion des ressources humaines.
+
+% -----------------------------------------------------------
+\subsection{Élaboration et comparaison des plans}
+\index{planification globale de la production!élaboration}
+
+Pour chaque période $t$, la relation d'équilibre des stocks est :
+\[
+  S_t = S_{t-1} + P_t - D_t
+\]
+\noindent où $S_t$ est le stock de fin de période, $P_t$ la production planifiée et $D_t$ la demande prévue. Le \textbf{stock de fin visé} constitue une contrainte à respecter en fin d'horizon.
+
+Le coût total d'un plan se compose de :
+
+\begin{itemize}
+  \item Coûts de \textbf{main-d'œuvre régulière} (salaires des travailleurs permanents)
+  \item Coûts d'\textbf{heures supplémentaires} (taux majoré)
+  \item Coûts d'\textbf{embauche et de mise à pied} (formation, indemnités)
+  \item Coûts de \textbf{stockage} (possession des unités équivalentes en stock)
+  \item Coûts de \textbf{sous-traitance} (si applicable)
+\end{itemize}
+
+La comparaison des plans se fait sur la base du \textbf{coût total annuel} : on retient la stratégie dont le coût global est le plus faible, sous réserve du respect de toutes les contraintes (stock de fin, capacité maximale, effectif minimal, etc.).

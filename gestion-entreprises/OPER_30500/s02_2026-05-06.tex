@@ -1,0 +1,172 @@
+% File: s02_2026-05-06.tex
+\setcounter{section}{1}
+
+\section{La prévision de la demande}
+\index{prévision de la demande}
+
+% -----------------------------------------------------------
+\subsection{Rôle et importance des prévisions}
+\index{prévision de la demande!rôle}
+
+La \idx{prévision de la demande}{prévision de la demande} a pour objectif principal d'estimer à l'avance la quantité de biens et services requis pour satisfaire la demande. Elle constitue le \textbf{point de départ} de toutes les phases de gestion de la chaîne logistique : l'efficacité de la planification des opérations dépend directement de la fiabilité des prévisions. C'est principalement la responsabilité du Marketing et des Ventes.
+
+Deux règles fondamentales :
+
+\begin{itemize}
+  \item Les prévisions comportent \textbf{toujours une marge d'erreur}.
+  \item Si la demande peut être calculée exactement (demande dépendante), il ne faut \textbf{pas} faire de prévisions.
+\end{itemize}
+
+% -----------------------------------------------------------
+\subsection{Types de demande}
+\index{demande}
+\index{demande!indépendante}
+\index{demande!dépendante}
+
+\begin{description}
+  \item[\idx{Demande indépendante}{demande!indépendante}] Produits finis vendus aux clients ou consommés à l'interne. Doit être \textbf{prévue} pour planifier les opérations et gérer les stocks.
+  \item[\idx{Demande dépendante}{demande!dépendante}] Matières premières et composants entrant dans la fabrication des produits finis. Elle est \textbf{calculée} à partir de la demande indépendante — aucune prévision n'est requise.
+\end{description}
+
+La marge d'erreur est plus \textbf{faible} pour une famille de produits que pour un produit individuel : les erreurs individuelles se compensent partiellement en agrégat.
+
+% -----------------------------------------------------------
+\subsection{Facteurs affectant la demande}
+\index{demande!facteurs}
+\index{demande!facteurs exogènes}
+\index{demande!facteurs endogènes}
+
+\begin{description}
+  \item[\idx{Facteurs exogènes}{demande!facteurs exogènes}] Externes à l'entreprise : conjoncture économique, tendances sociodémographiques, actions des concurrents, réglementations, saisonnalité, etc.
+  \item[\idx{Facteurs endogènes}{demande!facteurs endogènes}] Internes à l'entreprise : politiques de prix, campagnes promotionnelles, lancement de nouveaux produits, capacité de production, etc.
+\end{description}
+
+% -----------------------------------------------------------
+\subsection{Méthodes de prévision}
+\index{méthodes de prévision}
+
+\subsubsection{Méthodes qualitatives}
+\index{méthodes de prévision!qualitatives}
+
+Fondées sur des données subjectives, le jugement, l'expérience et l'expertise. Principales méthodes :
+
+\begin{itemize}
+  \item Opinions des consommateurs (enquête)
+  \item Opinions des cadres ou d'experts internes
+  \item \idx{Méthode Delphi}{méthode Delphi} : consultation itérative d'experts anonymes externes
+  \item Analogie historique
+\end{itemize}
+
+\renewcommand{\tabularxcolumn}[1]{p{#1}}
+\begin{tabularx}{\linewidth}{@{}
+  >{\raggedright\arraybackslash\hsize=1.0\hsize}X
+  >{\raggedright\arraybackslash\hsize=1.0\hsize}X @{}}
+  \toprule
+  \textbf{Avantages} & \textbf{Inconvénients} \\ \midrule
+  Tiennent compte des facteurs intangibles &
+    Durée du processus de consultation \\
+  Utiles avec très peu de données (nouveau produit, nouveau marché, démarrage) &
+    Risque de prévision biaisée ou arbitraire ; coûts élevés ; en général peu précises \\ \bottomrule
+\end{tabularx}
+
+\subsubsection{Méthodes quantitatives}
+\index{méthodes de prévision!quantitatives}
+\index{séries chronologiques}
+
+Basées sur des données historiques (\idx{séries chronologiques}{séries chronologiques}) ou sur des relations de cause à effet (méthodes causales, non abordées dans ce cours).
+
+\renewcommand{\tabularxcolumn}[1]{p{#1}}
+\begin{tabularx}{\linewidth}{@{}
+  >{\raggedright\arraybackslash\hsize=1.0\hsize}X
+  >{\raggedright\arraybackslash\hsize=1.0\hsize}X @{}}
+  \toprule
+  \textbf{Avantages} & \textbf{Inconvénients} \\ \midrule
+  Fournissent rapidement des prévisions &
+    Développement des modèles parfois coûteux \\ 
+  Données souvent déjà présentes dans le système d'information &
+    Ne tiennent pas compte des facteurs nouveaux ou récents \\ \bottomrule
+\end{tabularx}
+
+\noindent\textit{«~Conduire son entreprise en ayant recours à des prévisions basées sur l'étude de séries chronologiques, c'est comme conduire son automobile en ne regardant que dans son rétroviseur.~»}
+
+% -----------------------------------------------------------
+\subsection{Composantes de la demande}
+\index{composantes de la demande}
+
+Une \idx{série chronologique}{série chronologique} décompose la demande historique en quatre composantes superposées. L'identification de ces composantes guide le choix de la méthode de prévision appropriée.
+
+\begin{description}
+  \item[\idx{Variations aléatoires}{variations aléatoires}] Fluctuations imprévisibles et non systématiques autour du niveau moyen de la demande, dues à des événements fortuits (pannes, erreurs de commande, météo, etc.). Elles constituent le «~bruit~» résiduel de toute prévision et ne peuvent pas être modélisées.
+  \item[\idx{Tendance}{tendance}] Mouvement de fond à long terme — hausse ou baisse — du niveau moyen de la demande. Elle reflète des facteurs structurels durables : croissance démographique, évolution des habitudes de consommation, pénétration d'un marché, etc.
+  \item[\idx{Composante saisonnière}{composante saisonnière}] Fluctuations régulières et répétitives à intervalles fixes (semaine, mois, trimestre, année). Ex. : pic de ventes de jouets en décembre, baisse de la demande de glace en hiver. La période est connue et prévisible.
+  \item[\idx{Composante cyclique}{composante cyclique}] Ondulations de longue durée (plusieurs années) liées aux cycles économiques (expansion, récession). Contrairement à la saisonnalité, la durée et l'amplitude du cycle sont variables et difficiles à anticiper.
+\end{description}
+
+% -----------------------------------------------------------
+\subsection{Analyse des séries chronologiques}
+\index{séries chronologiques!analyse}
+
+La démarche de prévision passe par l'analyse graphique et statistique des composantes de la demande, le choix de la méthode adaptée à l'horizon et à la précision requis, puis la validation du modèle.
+
+\subsubsection{Prévisions naïves}
+\index{prévisions naïves}
+
+La \idx{prévision naïve}{prévisions naïves} pour une période $t{+}1$ est égale à la valeur observée en $t$ :
+\[
+  P_{t+1} = D_t
+\]
+\noindent En présence de \idx{saisonnalité}{saisonnalité}, on utilise la valeur de la période équivalente de l'année précédente (ex. : prévision de janvier de cette année = demande de janvier de l'an dernier).
+
+\subsubsection{Moyenne mobile}
+\index{moyenne mobile}
+
+La \idx{moyenne mobile}{moyenne mobile} de $k$ périodes calcule la prévision comme la moyenne arithmétique des $k$ dernières observations :
+\[
+  P_{t+1} = \frac{D_t + D_{t-1} + \cdots + D_{t-k+1}}{k}
+\]
+
+\noindent Choix de $k$ : un $k$ \textbf{petit} réagit rapidement aux vrais changements mais amplifie le bruit ; un $k$ \textbf{grand} lisse le bruit mais réagit lentement aux changements réels.
+
+\subsubsection{Moyenne mobile pondérée}
+\index{moyenne mobile pondérée}
+
+La \idx{moyenne mobile pondérée}{moyenne mobile pondérée} attribue des poids $w_i$ décroissants aux périodes les plus anciennes (la somme des poids = 1). Elle donne plus d'importance aux données récentes tout en conservant la flexibilité du choix de $k$.
+
+\subsubsection{Lissage exponentiel simple}
+\index{lissage exponentiel simple}
+
+Le \idx{lissage exponentiel simple}{lissage exponentiel simple} combine la dernière demande observée $D_t$ et la dernière prévision $P_t$ par le facteur de lissage $\alpha \in ]0,1[$ :
+\[
+  P_{t+1} = \alpha D_t + (1-\alpha)\,P_t
+\]
+
+\noindent Choix de $\alpha$ : un $\alpha$ \textbf{petit} lisse davantage (adapté aux demandes très variables) ; un $\alpha$ \textbf{grand} réagit rapidement (préférable en présence d'une tendance). La méthode se déroule en chaîne :
+
+\begin{itemize}
+  \item $P_{\text{fév}} = \alpha D_{\text{jan}} + (1-\alpha)\,P_{\text{jan}}$
+  \item $P_{\text{mars}} = \alpha D_{\text{fév}} + (1-\alpha)\,P_{\text{fév}}$
+  \item $P_{\text{avr}} = \alpha D_{\text{mars}} + (1-\alpha)\,P_{\text{mars}}$, \ldots
+\end{itemize}
+
+% -----------------------------------------------------------
+\subsection{Mesures d'erreur}
+\index{mesures d'erreur}
+\index{erreur de prévision}
+
+Trois indicateurs permettent d'évaluer la qualité d'un modèle de prévision. L'erreur individuelle à la période $t$ est :
+\idx{Erreur individuelle}{erreur individuelle}
+\[
+  e_t = D_t - P_t
+\]
+
+\noindent L'\idx{écart moyen}{écart moyen} (EM), aussi appelé erreur cumulative moyenne ou biais, mesure la tendance systématique du modèle à surestimer ou à sous-estimer :
+\[
+  \text{EM} = \frac{\displaystyle\sum_{t=1}^{n} e_t}{n} = \frac{\displaystyle\sum_{t=1}^{n}(D_t - P_t)}{n}
+\]
+
+\noindent L'\idx{écart quadratique moyen}{écart quadratique moyen} (EQM) pénalise les grandes erreurs en les élevant au carré — il est plus sensible aux erreurs extrêmes :
+\[
+  \text{EQM} = \frac{\displaystyle\sum_{t=1}^{n} e_t^{\,2}}{n} = \frac{\displaystyle\sum_{t=1}^{n}(D_t - P_t)^2}{n}
+\]
+
+\noindent Pour comparer deux méthodes, on choisit celle qui minimise l'EQM (ou l'EM en valeur absolue) sur les données historiques disponibles.

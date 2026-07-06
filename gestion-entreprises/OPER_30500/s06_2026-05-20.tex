@@ -1,0 +1,82 @@
+% File: s06_2026-05-20.tex
+\setcounter{section}{5}
+
+\section{La planification des besoins matières}
+\index{planification des besoins matières}
+\index{PBM}
+
+% -----------------------------------------------------------
+\subsection{Définition et intrants}
+\index{planification des besoins matières!définition}
+\index{planification des besoins matières!intrants}
+
+La \idx{planification des besoins matières}{planification des besoins matières} (PBM ; en anglais : \textit{Material Requirements Planning}, MRP) est une méthode de planification de l'ensemble des besoins en composants, pièces et matières premières (\textbf{demande dépendante}) nécessaires à la réalisation du plan directeur de production (PDP), en fonction des nomenclatures de chaque produit et du niveau des stocks.
+
+Les intrants du PBM sont :
+
+\begin{itemize}
+  \item Le \textbf{PDP} (lancements planifiés des produits finis).
+  \item Les \textbf{nomenclatures} de chaque produit.
+  \item Le \textbf{fichier maître des produits} : stocks en main, règles de lotissement, délais de fabrication et de commande.
+  \item Les \textbf{prévisions de la demande} et les \textbf{commandes clients} (pour les articles à demande indépendante).
+\end{itemize}
+
+% -----------------------------------------------------------
+\subsection{Nomenclature}
+\index{nomenclature}
+\index{structure de produit}
+
+La \idx{nomenclature}{nomenclature} (ou \textit{bill of materials}) est la liste exhaustive et hiérarchique du type et de la quantité de toutes les matières premières et de tous les composants nécessaires à la fabrication d'un produit. Elle représente la \idx{structure de produit}{structure de produit} sous forme arborescente.
+
+\begin{description}
+  \item[\idx{Niveau 0}{nomenclature!niveau}] Produit fini.
+  \item[Niveau 1] Sous-ensembles ou composants directement assemblés dans le produit fini.
+  \item[Niveau 2, 3, \ldots] Composants de rang inférieur.
+\end{description}
+
+\noindent\textbf{Règle du plus bas niveau} : lorsqu'un même article apparaît à plusieurs niveaux dans la nomenclature, on l'inscrit dans le PBM au \textbf{niveau le plus bas} (i.e. le chiffre le plus élevé) où il se trouve.
+
+\noindent\textbf{Lecture d'une nomenclature} : la quantité entre parenthèses indique le nombre d'unités de l'article-enfant requises par unité de l'article-parent. Exemple : $Z(2)$ signifie qu'il faut 2 unités de $Z$ pour chaque unité de l'article-parent.
+
+% -----------------------------------------------------------
+\subsection{Calcul des besoins bruts et nets}
+\index{besoin brut}
+\index{besoin net}
+\index{stock projeté}
+\index{stock projeté!PBM}
+\index{réception planifiée}
+\index{lancement planifié}
+
+Pour chaque article et chaque période, on distingue :
+
+\begin{description}
+  \item[\idx{Besoin brut}{besoin brut}] Quantité totale requise, calculée à partir des lancements planifiés de l'article-parent multipliés par la quantité requise par unité parent (coefficient de la nomenclature). Pour le produit fini (niveau 0), le besoin brut est directement le lancement planifié du PDP.
+  \item[\idx{Stock projeté}{stock projeté!PBM}] Stock disponible en fin de période : $S_t = S_{t-1} + \text{Réception planifiée}_t - \text{Besoin brut}_t$.
+  \item[\idx{Besoin net}{besoin net}] Quantité réelle à approvisionner : $\text{Besoin net}_t = \text{Besoin brut}_t - S_{t-1}$. Le besoin net est nul si le stock disponible couvre le besoin brut.
+  \item[\idx{Réception planifiée}{réception planifiée!PBM}] Quantité à recevoir à la période $t$, déterminée en appliquant la règle de lotissement au besoin net. Elle doit couvrir le besoin net et respecter les contraintes de lot.
+  \item[\idx{Lancement planifié}{lancement planifié}] Décalage de la réception planifiée en amont du délai : Lancement$_{t-d}$ = Réception$_t$, où $d$ est le délai de fabrication ou d'approvisionnement.
+\end{description}
+
+% -----------------------------------------------------------
+\subsection{Démarche d'élaboration du PBM}
+\index{planification des besoins matières!démarche}
+
+\begin{enumerate}
+  \item Élaborer le PBM \textbf{niveau par niveau}, en débutant par le niveau 0 (produit fini) et en descendant jusqu'aux matières premières.
+  \item Pour chaque article, calculer le \textbf{besoin brut} à partir des lancements planifiés de l'article-parent et du coefficient de la nomenclature.
+  \item Calculer le \textbf{besoin net} en déduisant le stock disponible projeté.
+  \item Déterminer les \textbf{réceptions planifiées} en appliquant la règle de lotissement.
+  \item Décaler les réceptions planifiées pour obtenir les \textbf{lancements planifiés}, en tenant compte du délai.
+\end{enumerate}
+
+% -----------------------------------------------------------
+\subsection{Horizon de planification et jalonnement}
+\index{horizon de planification}
+\index{jalonnement}
+
+L'\idx{horizon de planification}{horizon de planification} minimal du PBM doit être au moins égal au \textbf{délai cumulé} du produit fini, c'est-à-dire la somme des délais sur le chemin le plus long de la nomenclature (chemin critique). Tout lancement planifié à l'intérieur de cet horizon est une commande ferme.
+
+\begin{description}
+  \item[\idx{Jalonnement aval}{jalonnement!aval}] En débutant aujourd'hui, détermine la \textbf{date de livraison au plus tôt} du produit fini : on additionne les délais de fabrication du niveau 0 jusqu'aux matières premières sur le chemin le plus long.
+  \item[\idx{Jalonnement amont}{jalonnement!amont}] À partir d'une date de livraison cible, détermine la \textbf{date de début au plus tard} des travaux : on remonte la nomenclature en soustrayant les délais à partir de la date cible sur le chemin critique.
+\end{description}

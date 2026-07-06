@@ -1,0 +1,139 @@
+% File: s03_2026-05-09.tex
+\setcounter{section}{2}
+
+\section{La gestion des stocks}
+\index{gestion des stocks}
+
+% -----------------------------------------------------------
+\subsection{Composantes d'un système de gestion des stocks}
+\index{gestion des stocks!composantes}
+
+Un système de gestion des stocks repose sur six composantes essentielles :
+
+\begin{itemize}
+  \item Système de \textbf{classification} des articles
+  \item Connaissance des \textbf{coûts} : possession, commande, pénurie
+  \item Connaissance des \textbf{délais d'approvisionnement}
+  \item Outils de \textbf{décompte et d'inventaire}
+  \item Outils \textbf{prévisionnels}
+  \item \textbf{Lieux de stockage}
+\end{itemize}
+
+% -----------------------------------------------------------
+\subsection{Classification ABC}
+\index{classification ABC}
+\index{loi de Pareto}
+
+La \idx{classification ABC}{classification ABC} est une méthode d'établissement de priorités fondée sur la \idx{loi de Pareto}{loi de Pareto} : «~20\,\% des causes produisent 80\,\% des effets.~» Appliquée aux stocks, un petit nombre d'articles (environ 20\,\%) représente une grande part de la valeur stockée (environ 80\,\%). Son but est de distinguer les articles nécessitant une gestion stricte de ceux pour lesquels une gestion plus globale suffit.
+
+\renewcommand{\tabularxcolumn}[1]{p{#1}}
+\begin{tabularx}{\linewidth}{@{}
+  >{\bfseries\raggedright\arraybackslash\hsize=0.3\hsize}X
+  >{\raggedright\arraybackslash\hsize=0.85\hsize}X
+  >{\raggedright\arraybackslash\hsize=0.85\hsize}X @{}}
+  \toprule
+  Classe & Part des articles & Part de la valeur \\ \midrule
+  \idx{A}{classification ABC!classe A} & Environ 20\,\% & Environ 80\,\% — gestion rigoureuse \\
+  \idx{B}{classification ABC!classe B} & Environ 30\,\% & Environ 15\,\% — gestion intermédiaire \\
+  \idx{C}{classification ABC!classe C} & Environ 50\,\% & Environ 5\,\% — gestion simplifiée \\ \bottomrule
+\end{tabularx}
+
+% -----------------------------------------------------------
+\subsection{Coûts liés aux stocks}
+\index{coûts liés aux stocks}
+
+Quatre catégories de coûts sont à considérer :
+
+\begin{description}
+  \item[\idx{Coût d'acquisition}{coût d'acquisition}] Prix payé pour acheter les articles (coût unitaire $\times$ quantité commandée).
+  \item[\idx{Coût de stockage}{coût de stockage} $C_e$] Coût annuel de possession d'une unité en stock : entreposage, assurances, obsolescence, immobilisation du capital. Exprimé en \$/unité/an ou en \% de la valeur d'achat. Le \textbf{stock moyen} est $QC/2$ sous hypothèse de consommation constante, donc :
+  \[
+    C_{te} = \frac{QC}{2} \times C_e
+  \]
+  \item[\idx{Coût de commande}{coût de commande} $C_c$] Coût fixe engendré par le fait de passer une commande (préparation du bon de commande, livraison, réception, etc.). Le nombre annuel de commandes est $DT/QC$, donc :
+  \[
+    C_{tc} = \frac{DT}{QC} \times C_c
+  \]
+  \item[\idx{Coût de pénurie}{coût de pénurie}] Coût engendré par l'incapacité à satisfaire la demande : ventes perdues, rupture de production, pénalités, perte de clientèle.
+\end{description}
+
+Le \idx{niveau de service}{niveau de service} est la probabilité que les stocks en main soient suffisants pour satisfaire toutes les demandes pendant une période donnée. Ex. : niveau de service de 92\,\% implique un risque de rupture de 8\,\%.
+
+\noindent\textbf{Arbitrage fondamental} : commander en grande quantité réduit $C_{tc}$ mais augmente $C_{te}$ ; commander souvent de petites quantités fait l'inverse. Le coût total annuel est minimal là où $C_{tc} = C_{te}$.
+
+% -----------------------------------------------------------
+\subsection{Quantité économique à commander (QÉC)}
+\index{quantité économique à commander}
+\index{QÉC}
+
+\idx{Notation}{quantité économique à commander} — variables du modèle :
+
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\newcolumntype{E}{>{\raggedright\arraybackslash}X}
+\begin{tabularx}{\linewidth}{@{} >{  \bfseries\raggedright\arraybackslash\hsize=0.35\hsize}X E @{}}
+  \toprule
+  Symbole & Définition \\ \midrule
+  $DT$ & Demande totale annuelle \\
+  $QC$ & Quantité commandée par commande \\
+  $C_c$ & Coût unitaire de commande \\
+  $C_e$ & Coût unitaire de stockage annuel \\
+  $C_{te}$ & Coût total annuel de stockage \\
+  $C_{tc}$ & Coût total annuel de commande \\
+  $C_t$ & Coût total annuel \\ \bottomrule
+\end{tabularx}
+
+\bigskip
+Le coût total annuel est minimal lorsque $C_{tc} = C_{te}$, ce qui donne la \idx{QÉC}{QÉC} :
+\[
+  \frac{DT}{QC} \times C_c = \frac{QC}{2} \times C_e
+  \quad\Rightarrow\quad
+  Q^* = \sqrt{\frac{2\,DT\cdot C_c}{C_e}}
+\]
+
+\noindent Le modèle de la QÉC est peu sensible aux erreurs d'estimation : une erreur sur les paramètres entraîne une variation du coût total bien inférieure à la variation sur la quantité.
+
+% -----------------------------------------------------------
+\subsection{Réapprovisionnement à quantité fixe}
+\index{réapprovisionnement}
+\index{réapprovisionnement!quantité fixe}
+\index{point de commande}
+
+La \textbf{méthode à quantité fixe et période variable} consiste à commander toujours la même quantité (la QÉC) dès que le stock atteint le \idx{point de commande}{point de commande} (PC).
+
+\begin{description}
+  \item[$\mu$] Taux de consommation moyen (unités/période).
+  \item[$d$] Délai de réapprovisionnement (en même unité de temps que $\mu$).
+\end{description}
+\[
+  PC = \mu \times d
+\]
+
+\noindent Le suivi du stock se fait par \textbf{inventaire permanent} (en temps réel), un \textbf{indicateur physique} ou le \idx{système à double casier}{système à double casier} (le deuxième casier contient exactement la quantité consommée pendant le délai).
+
+Signals à surveiller : si $\mu_{\text{période}} < \mu_{\text{moyen}}$ → surplus ; si $\mu_{\text{période}} > \mu_{\text{moyen}}$ → pénurie.
+
+% -----------------------------------------------------------
+\subsection{Réapprovisionnement à période fixe}
+\index{réapprovisionnement!période fixe}
+\index{niveau cible}
+
+La \textbf{méthode à période fixe} consiste à commander à intervalles de temps réguliers une quantité permettant d'atteindre un \idx{niveau cible}{niveau cible}. Elle convient aux situations où un fournisseur livre plusieurs produits en même temps (commerces de détail, grande variété d'articles chez un même fournisseur).
+
+\begin{description}
+  \item[$i$] Période fixe entre deux réapprovisionnements successifs.
+  \item[$d$] Délai de livraison moyen.
+  \item[$\mu$] Taux de consommation moyen.
+\end{description}
+\[
+  \text{Niveau cible} = (d + i) \times \mu
+\]
+\[
+  \text{Quantité à commander} = \text{Niveau cible} - \text{Stock actuel}
+\]
+
+L'intervalle optimal entre deux réapprovisionnements découle directement de la QÉC :
+\[
+  i^* = \frac{Q^*}{\mu}
+\]
+
+\noindent\textbf{Avantages} : coûts administratifs réduits (commandes regroupées), simplicité d'organisation. \textbf{Inconvénient} : moins réactif aux variations de la demande entre deux périodes.
