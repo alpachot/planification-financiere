@@ -1,0 +1,117 @@
+% File: s06_2026-10-01.tex
+\setcounter{section}{5}
+
+\section{La comptabilité nationale (2\ieme{} partie)}
+
+Le PIB nominal mélange l'évolution des \textbf{prix} et celle des \textbf{quantités}. Pour les isoler, on utilise le \textbf{PIB réel} (quantités) et le \textbf{déflateur du PIB} (prix).
+
+% -----------------------------------------------------------
+\subsection{PIB nominal}
+
+\idx{PIB nominal}{PIB!nominal|textbf} : valeur de la production aux \textbf{prix de l'année courante} (aussi appelé PIB en \$ \textbf{courants}, ou en valeur).
+\[
+  \text{PIB}^{t}_{\text{nominal}} = \sum_{i=1}^{n} p_i^{t} \times q_i^{t}
+\]
+où $t$ = année.
+
+\noindent Le PIB nominal peut augmenter parce que les \textbf{prix} montent, parce que les \textbf{quantités} augmentent, ou les deux : il ne permet donc pas d'isoler l'un de l'autre.
+
+\noindent \textbf{Exemple.} Bien 1 : $p_1 = 20\,\$$, $q_1 = 3$ ; bien 2 : $p_2 = 10\,\$$, $q_2 = 4$. Alors $\text{PIB}_{\text{nominal}} = 20\times3 + 10\times4 = 100\,\$$.
+
+% -----------------------------------------------------------
+\subsection{PIB réel et déflateur}
+
+On veut des indicateurs qui reflètent l'évolution \textbf{d'un phénomène à la fois} :
+\begin{itemize}
+  \item $\Delta\,\text{PIB}_{\text{réel}} \Rightarrow \Delta$ des \textbf{quantités} produites ;
+  \item $\Delta\,\text{déflateur du PIB} \Rightarrow \Delta$ des \textbf{prix}.
+\end{itemize}
+
+\subsubsection{PIB réel}
+
+\idx{PIB réel}{PIB!reel@réel|textbf} : valeur de la production évaluée aux \textbf{prix d'une année de base} (PIB en \$ \textbf{constants}, ou en volume). Pour une année de base $b$ :
+\[
+  \text{PIB}^{t}_{\text{réel}} = \sum_{i=1}^{n} p_i^{b} \times q_i^{t}
+\]
+Le PIB réel \textbf{mesure la croissance économique}. Les prix étant fixes, si $\text{PIB}_R^{13} > \text{PIB}_R^{12}$ alors les \textbf{quantités} ont augmenté.
+
+\subsubsection{Déflateur du PIB}
+
+\idx{Déflateur du PIB}{deflateur du PIB@déflateur du PIB|textbf} : indice qui mesure le niveau des \textbf{prix} ($\approx$ prix moyen) par rapport à l'année de base.
+\[
+  \text{déflateur}^{t} = \frac{\text{PIB}^{t}_{\text{nominal}}}{\text{PIB}^{t}_{\text{réel}}} \times 100
+\]
+\noindent \textbf{Dans l'année de base, le déflateur est toujours égal à 100} (PIB nominal $=$ PIB réel).\index{annee de base@année de base}
+
+% -----------------------------------------------------------
+\subsection{Exemple : PIB réel, nominal et déflateur}\index{PIB!exemple nominal, reel, deflateur@exemple nominal, réel, déflateur}
+
+Année de référence : 2020.
+
+\begin{center}
+\begin{tabular}{lcccccc}
+  \toprule
+  & \multicolumn{2}{c}{2020} & \multicolumn{2}{c}{2021} & \multicolumn{2}{c}{2022} \\
+  & $P$ & $Q$ & $P$ & $Q$ & $P$ & $Q$ \\
+  \midrule
+  Bien A & 10 & 5 & 12 & 5 & 14 & 7 \\
+  Bien B & 20 & 6 & 21 & 6 & 22 & 8 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{description}
+  \item[PIB nominal] (prix de l'année courante) : $2020 = 10{\times}5 + 20{\times}6 = 170$ ; $2021 = 12{\times}5 + 21{\times}6 = 186$ ; $2022 = 14{\times}7 + 22{\times}8 = 274$.
+  \item[PIB réel] (prix de 2020 pour toutes les années) : $2020 = 170$ ; $2021 = 10{\times}5 + 20{\times}6 = 170$ ; $2022 = 10{\times}7 + 20{\times}8 = 230$.
+  \item[Déflateur] $2020 = 170/170\times100 = 100{,}0$ ; $2021 = 186/170\times100 = 109{,}4$ ; $2022 = 274/230\times100 = 119{,}1$.
+\end{description}
+
+\begin{center}
+\begin{tabular}{lrrr}
+  \toprule
+  & 2020 & 2021 & 2022 \\
+  \midrule
+  PIB nominal & 170 \$ & 186 \$ & 274 \$ \\
+  PIB réel    & 170 \$ & 170 \$ & 230 \$ \\
+  Déflateur   & 100,0  & 109,4  & 119,1  \\
+  \midrule
+  \%$\Delta$ PIB nominal & & 9,4    & 47,3 \\
+  \%$\Delta$ PIB réel    & & 0      & 35,3 \\
+  Inflation              & & 9,4\,\% & 8,9\,\% \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Entre 2020 et 2021, les quantités n'ont pas changé : le PIB réel est stable (170 \$) et toute la hausse du PIB nominal vient des prix.
+
+% -----------------------------------------------------------
+\subsection{Taux de croissance et inflation}\index{taux de croissance!PIB|textbf}
+
+\[
+  \%\Delta\text{PIB}_{\text{nominal}} = \frac{\text{PIB}^{t}_N}{\text{PIB}^{t-1}_N} - 1
+  \qquad
+  \%\Delta\text{PIB}_{\text{réel}} = \frac{\text{PIB}^{t}_R}{\text{PIB}^{t-1}_R} - 1
+\]
+\[
+  \idx{Inflation}{inflation!calcul avec le deflateur@calcul avec le déflateur} = \%\Delta\text{déflateur} = \frac{\text{déflateur}^{t}}{\text{déflateur}^{t-1}} - 1
+\]
+
+\noindent \textbf{2020 $\to$ 2021.} Nominal : $186/170 - 1 = 9{,}4\,\%$. Réel : $170/170 - 1 = 0\,\%$. Inflation : $109{,}4/100{,}0 - 1 = 9{,}4\,\%$.
+
+\noindent Le taux de croissance du PIB réel est le \textbf{taux de croissance économique}. Chaque indicateur isole un phénomène :\index{croissance economique@croissance économique!taux de croissance}
+\[
+  \%\Delta\text{PIB}_{\text{réel}} = \%\Delta\text{quantité}
+  \qquad
+  \%\Delta\text{déflateur} = \%\Delta\text{prix}
+\]
+
+\subsubsection{Règle approximative}\index{taux de croissance!regle approximative@règle approximative}
+
+\[
+  \%\Delta\text{PIB}_{\text{nominal}} \approx \%\Delta\text{PIB}_{\text{réel}} + \%\Delta\text{déflateur}
+\]
+\noindent Cette règle marche très bien lorsque les \textbf{variations sont petites}. Entre 2020 et 2021 : $9{,}4\,\% \approx 0\,\% + 9{,}4\,\%$.
+
+\noindent \textbf{Application (série n\textsuperscript{o}~5).} Si la croissance réelle est de 3,4\,\% et l'inflation de 1,5\,\%, la croissance nominale est d'environ $3{,}4 + 1{,}5 = 4{,}9\,\%$ (exactement $1{,}034\times1{,}015 - 1 \approx 4{,}95\,\%$).
+
+\noindent \textbf{Passer des \$ courants aux \$ constants.} $\text{PIB}_{\text{réel}} = \text{PIB}_{\text{nominal}} / \text{indice} \times 100$ : par exemple $797\,789 / 1{,}291 \approx 617\,962$ M\$ de 2006 pour 2016.\index{PIB!passage aux dollars constants}

@@ -1,0 +1,319 @@
+% File: s10_2026-11-19.tex
+\setcounter{section}{9}
+
+% Diagramme DA--OA : déplacement de la DA par la politique budgétaire.
+% #1 = décalage horizontal de la DA_1 (initiale, trait plein),
+% #2 = décalage horizontal de la DA_2 (déplacée, pointillés),
+% #3 = abscisse de l'OA_LT (Y_P).
+\newcommand{\FigPolBud}[3]{%
+\begin{tikzpicture}[scale=0.5]
+  \draw[->] (0,0) -- (6.2,0) node[right]{\scriptsize $Y$};
+  \draw[->] (0,0) -- (0,4.6) node[above]{\scriptsize $P$};
+  \draw[thick,cyan!70!black] (#3,0) -- (#3,4.4) node[above]{\scriptsize $OA_{LT}$};
+  \node[below,yshift=-14pt] at (#3,0) {\scriptsize $Y_P$};
+  \path[name path=DAa] (0.3+#1,3.9) -- (4.3+#1,0.5);
+  \path[name path=DAb] (0.3+#2,3.9) -- (4.3+#2,0.5);
+  \path[name path=OAa] (1.0,0.7) -- (4.4,4.0);
+  \draw[thick] (0.3+#1,3.9) -- (4.3+#1,0.5);
+  \node[above right,inner sep=1pt] at (0.3+#1,3.9) {\scriptsize $DA_1$};
+  \draw[thick,dashed] (0.3+#2,3.9) -- (4.3+#2,0.5);
+  \node[above right,inner sep=1pt] at (0.3+#2,3.9) {\scriptsize $DA_2$};
+  \draw[thick] (1.0,0.7) -- (4.4,4.0) node[right]{\scriptsize $OA_{CT}$};
+  \path[name intersections={of=DAa and OAa, by=E1}];
+  \path[name intersections={of=DAb and OAa, by=E2}];
+  \fill (E1) circle (1.8pt);
+  \fill (E2) circle (1.8pt);
+  \path let \p1=(E1) in coordinate (E1x) at (\x1,0) coordinate (E1y) at (0,\y1);
+  \path let \p1=(E2) in coordinate (E2x) at (\x1,0) coordinate (E2y) at (0,\y1);
+  \draw[dashed,gray] (E1y) -- (E1) -- (E1x);
+  \draw[dashed,gray] (E2y) -- (E2) -- (E2x);
+  \node[left] at (E1y) {\scriptsize $P_1$};
+  \node[left] at (E2y) {\scriptsize $P_2$};
+  \node[below,yshift=-2pt] at (E1x) {\scriptsize $Y_1$};
+  \node[below,yshift=-2pt] at (E2x) {\scriptsize $Y_2$};
+\end{tikzpicture}}
+
+\section{Croissance économique à long terme et politique budgétaire}
+
+% ===========================================================
+\subsection{Croissance et niveau de vie}\index{niveau de vie|textbf}
+
+\begin{description}
+  \item[Croissance économique] Hausse du \textbf{PIB réel}.\index{croissance economique@croissance économique|textbf}
+  \item[Niveau de vie] PIB réel \emph{per capita} (par habitant) ; il ne se résume pas au salaire.\index{PIB!reel par habitant@réel par habitant|textbf}
+\end{description}
+\[
+  \text{niveau de vie} = \frac{\text{PIB réel}}{\text{population}}
+\]
+La capacité de produire (PIB réel) exerce une influence certaine sur le niveau de vie. D'\textbf{autres indices} existent :
+\begin{itemize}
+  \item l'\idx{indice de développement humain}{indice de developpement humain (IDH)@indice de développement humain (IDH)|textbf} (\textbf{IDH}) : éducation, espérance de vie, revenu ;
+  \item l'\idx{indicateur de progrès véritable}{indicateur de progres veritable@indicateur de progrès véritable|textbf}.
+\end{itemize}
+
+\subsubsection{Statistiques}\index{niveau de vie!comparaisons internationales}
+
+\noindent \textbf{Niveau de vie} (\$\,CA par habitant, à parité des pouvoirs d'achat) :
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+  \toprule
+  & \textbf{1981} & \textbf{2022} & \textbf{2023} \\
+  \midrule
+  Norvège & 74\,114 & 144\,606 & 114\,030 \\
+  États-Unis & 44\,447 & 89\,868 & 93\,896 \\
+  Moyenne OCDE19 & 41\,999 & 78\,767 & 77\,665 \\
+  Canada & 45\,073 & 72\,266 & 73\,192 \\
+  Ontario & 43\,687 & 69\,378 & 71\,659 \\
+  \textbf{Québec} & \textbf{38\,475} & \textbf{62\,743} & \textbf{65\,490} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+\noindent \emph{1981 et 2022 sont en dollars de 2022, 2023 en dollars de 2023.}
+
+\begin{itemize}
+  \item \textbf{Canada :} environ 7\,\% \textbf{au-dessus} de la moyenne OCDE19 en 1981, environ 8\,\% \textbf{en dessous} en 2022.
+  \item \textbf{Québec :} sous la moyenne OCDE19. L'écart passe d'environ 8\,000\,\$ (2000) à 12\,175\,\$ (2023) : la moyenne OCDE19 dépasse alors le Québec de 18,6\,\%.
+  \item \textbf{Ontario :} environ 2\,000\,\$ au-dessus de la moyenne en 2000, environ 6\,000\,\$ en dessous en 2023.
+\end{itemize}
+
+\noindent \textbf{Revenu disponible brut des ménages par habitant (2022)} : revenus d'emploi et de placements, moins les taxes et impôts, plus les transferts. Québec : 38\,820\,\$ ; Ontario : 42\,195\,\$ ; Canada : 42\,183\,\$ ; moyenne OCDE19 : 44\,596\,\$ (5\,776\,\$ de plus qu'au Québec) ; États-Unis : 67\,491\,\$.\index{revenu!disponible|textbf}
+
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+  \toprule
+  \textbf{Revenu disponible} & \textbf{Québec} & \textbf{Canada} & \textbf{OCDE} \\
+  \midrule
+  20\,\% les plus pauvres & 17\,081 & 16\,029 & 17\,431 \\
+  Classe moyenne & 35\,909 & 38\,386 & 39\,616 \\
+  Les plus riches & 69\,488 & 79\,936 & 86\,700 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+% ===========================================================
+\subsection{Les déterminants du niveau de vie}\index{niveau de vie!determinants@déterminants|textbf}\index{productivite du travail@productivité du travail|textbf}\index{intensite du travail@intensité du travail|textbf}\index{taux d'emploi!global|textbf}
+
+\[
+  \underbrace{\frac{\text{PIB réel}}{\text{population}}}_{\text{niveau de vie}}
+  = \underbrace{\frac{\text{PIB réel}}{\text{heures}}}_{\text{productivité}}
+  \times \underbrace{\frac{\text{heures}}{\text{emplois}}}_{\text{intensité}}
+  \times \underbrace{\frac{\text{emplois}}{\text{population}}}_{\text{taux d'emploi global}}
+\]
+\noindent Les heures (travaillées) et les emplois se simplifient : on retrouve le PIB réel par habitant.
+
+\begin{center}
+\small
+\begin{tabular}{p{0.32\columnwidth}p{0.24\columnwidth}p{0.3\columnwidth}}
+  \toprule
+  \textbf{Déterminant} & \textbf{Mesure} & \textbf{À long terme} \\
+  \midrule
+  \textbf{Productivité des travailleurs} & PIB réel / heures travaillées & \textbf{non bornée} \\
+  \addlinespace
+  \textbf{Intensité du travail} & heures travaillées / emplois & bornée : 24\,h par jour \\
+  \addlinespace
+  \textbf{Taux d'emploi global} & emplois / population totale & borné : 100\,\% (nourrissons et centenaires compris) \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\noindent $\Rightarrow$ À long terme, \textbf{seule la productivité peut augmenter de façon continue}. Dans les exercices, on peut rencontrer PIB réel / travailleurs, mais c'est une mesure \textbf{moins précise} que PIB réel / heures travaillées.
+
+\noindent \textbf{Toutes choses égales par ailleurs}, chacun des trois facteurs élève le PIB réel, donc le niveau de vie :
+\begin{itemize}
+  \item \textbf{productivité :} en 10 heures, Joe produit 100\,kg de pommes et Jack 90\,kg ;
+  \item \textbf{intensité :} Joe travaille 1\,000 heures et Jack 900 : Joe produit davantage ;
+  \item \textbf{emploi :} un pays de 100 travailleurs produit plus qu'un pays de 80.
+\end{itemize}
+
+\noindent \textbf{Évolution au Québec, de 1981 à 2022} (valeurs approximatives) :
+\begin{itemize}
+  \item intensité du travail : de 1\,815 à 1\,645 heures par emploi, en baisse mais au-dessus de la moyenne OCDE19 (environ 1\,575) ;
+  \item taux d'emploi global : de 42\,\% à 50\,\%, proche de la moyenne OCDE19 (environ 51\,\%) ;
+  \item productivité : l'écart avec la moyenne OCDE19 passe d'environ 4\,\$ à 23\,\$ par heure travaillée.
+\end{itemize}
+
+\subsubsection{Les déterminants de la productivité}\index{productivite du travail@productivité du travail!determinants@déterminants|textbf}
+
+\begin{description}
+  \item[Capital physique] L'équipement : une souffleuse permet de déneiger plus vite, un ordinateur d'être plus efficace.\index{capital!physique|textbf}
+  \item[Capital humain] L'instruction, l'apprentissage : encore faut-il savoir utiliser la souffleuse ou l'ordinateur.\index{capital!humain|textbf}
+  \item[Innovation] Les changements technologiques : la machine à écrire a amélioré la productivité des bureaux, l'ordinateur l'a augmentée encore plus.\index{progres technologique@progrès technologique|textbf}
+  \item[Ressources naturelles] Un pays richement doté produit plus facilement davantage.\index{ressources naturelles|textbf}
+\end{description}
+
+\noindent \textbf{Rendements marginaux décroissants} (\emph{hors examen}) : toutes choses égales par ailleurs, quand le capital par travailleur augmente, ses effets sur la production par travailleur finissent par diminuer. Un deuxième ordinateur aide un peu, un troisième presque plus.\index{rendements marginaux decroissants@rendements marginaux décroissants|textbf}
+
+\subsubsection{Pourquoi le niveau de vie est-il plus faible au Québec ?}\index{niveau de vie!au Quebec@au Québec}
+
+\begin{itemize}
+  \item De 1981 à 2022, la productivité du travail a crû de \textbf{1,01\,\% par an} au Québec, contre 1,11\,\% au Canada, 1,21\,\% en Ontario et \textbf{1,48\,\%} pour la moyenne OCDE19.
+  \item La productivité de l'OCDE19 est aujourd'hui \textbf{31\,\% plus élevée} : une heure travaillée au Québec génère environ 23\,\$ de moins (près de 24\,\%).
+  \item \textbf{Cause :} depuis 25 ans, les entreprises québécoises investissent moins dans l'\textbf{équipement}, les \textbf{bâtiments} et la \textbf{propriété intellectuelle} : elles ont négligé le capital mis à la disposition des travailleurs.
+\end{itemize}
+
+% ===========================================================
+\subsection{La politique budgétaire}
+
+\idx{Politique budgétaire}{politique budgetaire@politique budgétaire|textbf} (ou \emph{politique fiscale}) : utilisation des \textbf{taxes} ou des \textbf{dépenses gouvernementales} pour exercer une influence sur l'économie. Notations : $G$ (dépenses gouvernementales), $T$ (taxes et impôts), $Tr$ (transferts : assurance-emploi, PCU\ldots).\index{taxes!politique budgetaire@politique budgétaire}\index{transferts!politique budgetaire@politique budgétaire}\index{depenses gouvernementales (G)@dépenses gouvernementales (G)!politique budgetaire@politique budgétaire}
+
+\begin{center}
+\small
+\begin{tabular}{p{0.2\columnwidth}p{0.33\columnwidth}p{0.33\columnwidth}}
+  \toprule
+  & \textbf{Expansionniste} & \textbf{Restrictive} \\
+  \midrule
+  Dépenses & $G\uparrow$ & $G\downarrow$ \\
+  Taxes & $T\downarrow$ $\Rightarrow$ revenu disp. $\uparrow$, $C\uparrow$ & $T\uparrow$ $\Rightarrow$ revenu disp. $\downarrow$, $C\downarrow$ \\
+  \addlinespace
+  Transferts & $Tr\uparrow$ $\Rightarrow$ revenu disp. $\uparrow$, $C\uparrow$ & $Tr\downarrow$ $\Rightarrow$ revenu disp. $\downarrow$, $C\downarrow$ \\
+  \midrule
+  Effet & DA$\uparrow$, $P\uparrow$, $Y\uparrow$ & DA$\downarrow$, $P\downarrow$, $Y\downarrow$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Le \textbf{plein-emploi} correspond au PIB potentiel $Y_P$ (OA\textsubscript{LT}), avec un taux de chômage naturel d'environ 5 à 6\,\%.
+
+\subsubsection{Politique expansionniste}\index{politique budgetaire@politique budgétaire!expansionniste|textbf}\index{ecart recessionniste@écart récessionniste!politique budgetaire@politique budgétaire}
+
+Partant d'un \textbf{écart récessionniste} ($Y_1 < Y_P$), la DA se déplace vers la droite : $P\uparrow$, $Y\uparrow$, et l'économie \textbf{se rapproche} de $Y_P$. Si la hausse est suffisante, c'est le \textbf{retour au plein-emploi} ($Y_2 = Y_P$).
+\begin{center}
+\FigPolBud{0}{1.4}{4.1}\hfill\FigPolBud{0}{1.4}{3.08}
+\end{center}
+
+\subsubsection{Politique restrictive}\index{politique budgetaire@politique budgétaire!restrictive|textbf}\index{ecart inflationniste@écart inflationniste!politique budgetaire@politique budgétaire}
+
+La DA se déplace vers la gauche : $P\downarrow$, $Y\downarrow$. La baisse de la production entraîne des \textbf{pertes d'emplois} : le taux de chômage augmente. Elle peut viser la baisse des prix ou le contrôle du budget.
+\begin{center}
+\FigPolBud{1.4}{0}{4.1}
+\end{center}
+\noindent Ci-dessus, l'économie part d'un écart récessionniste et \textbf{s'éloigne} donc de $Y_P$. Partant d'un écart inflationniste ($Y_1 > Y_P$), la même politique l'en rapprocherait.
+
+\subsubsection{L'effet multiplicateur}
+
+Une variation de $G$ déplace directement la DA (une hausse de $G$ de 5 millions de \$ la déplace vers la droite). Deux effets \textbf{de sens contraire} font que le déplacement final peut différer de ces 5 millions : le multiplicateur et l'éviction.
+
+\noindent \idx{Effet multiplicateur}{effet multiplicateur|textbf} : déplacements \textbf{additionnels} de la DA résultant des effets de la politique budgétaire sur les \textbf{revenus} :
+\[
+\begin{aligned}
+  & G\uparrow \;\to\; DA\uparrow \;\to\; PIB\uparrow \\
+  & \quad\to\; \text{revenu}\uparrow \;\to\; C\uparrow \;\to\; DA\uparrow \;\to\; PIB\uparrow \;\to \ldots
+\end{aligned}
+\]
+(PIB réel). Avec un multiplicateur de 2, le \textbf{déplacement total} de la DA vaut deux fois le déplacement initial : 10 millions pour $\Delta G = 5$ millions.
+
+\subsubsection{L'effet d'éviction}
+
+\idx{Effet d'éviction}{effet d'eviction@effet d'éviction|textbf} : déplacements additionnels de la DA provenant de l'effet de la politique budgétaire sur le \textbf{taux d'intérêt} $i$ :
+\[
+  G\uparrow \;\to\; DA\uparrow \;\to\; i\uparrow \;\to\; DA\downarrow
+\]
+Pour financer ses dépenses, le gouvernement emprunte, ce qui fait augmenter $i$ : $C$ et $I$ diminuent.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.52]
+  \draw[->] (0,0) -- (6.6,0) node[below left]{\scriptsize PIB réel};
+  \draw[->] (0,0) -- (0,4.0) node[above]{\scriptsize $P$};
+  \draw[thick] (0.3,3.4) -- (3.0,0.7) node[below]{\scriptsize $DA_1$};
+  \draw[thick,dashed] (1.8,3.4) -- (4.5,0.7) node[below]{\scriptsize $DA_2$};
+  \draw[thick,dotted] (3.3,3.4) -- (6.0,0.7) node[below]{\scriptsize $DA_3$};
+  \draw[->,thick] (0.9,2.8) -- (2.4,2.8) node[midway,above]{\tiny initial};
+  \draw[->,thick] (2.3,1.4) -- (5.3,1.4);
+  \node[above] at (4.35,1.35) {\tiny total};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.52]
+  \draw[->] (0,0) -- (6.6,0) node[below left]{\scriptsize PIB réel};
+  \draw[->] (0,0) -- (0,4.0) node[above]{\scriptsize $P$};
+  \draw[thick] (0.3,3.4) -- (3.0,0.7) node[below]{\scriptsize $DA_1$};
+  \draw[thick,dashed] (1.8,3.4) -- (4.5,0.7) node[below]{\scriptsize $DA_3$};
+  \draw[thick,dotted] (3.3,3.4) -- (6.0,0.7) node[below]{\scriptsize $DA_2$};
+  \draw[->,thick] (0.9,2.8) -- (3.9,2.8);
+  \node[above] at (2.9,2.75) {\tiny total};
+  \draw[->,thick] (5.3,1.4) -- (3.8,1.4);
+  \node[above] at (4.4,1.35) {\tiny éviction};
+\end{tikzpicture}
+\end{center}
+\noindent \emph{À gauche, le multiplicateur : de $DA_1$, effet initial puis effet total ($DA_3$). À droite, les deux effets : le multiplicateur mène à $DA_2$, l'éviction ramène à $DA_3$. La numérotation change d'un graphique à l'autre, comme dans les diapositives.}
+
+\subsubsection{Le financement d'une hausse de $G$}\index{politique budgetaire@politique budgétaire!financement|textbf}
+
+\begin{description}
+  \item[Taxation ($\Delta T > 0$)] $T\uparrow$ réduit le revenu et la consommation : la DA n'augmente que \textbf{faiblement}. La dette est inchangée.
+  \item[Emprunt public ($\Delta B > 0$)] Sans hausse de $T$, le gouvernement encourt un \textbf{déficit} et émet des obligations. L'épargne est limitée : la demande d'épargne augmente, son prix, le taux d'intérêt, aussi : \textbf{effet d'éviction}. En classe : ce mode reste plus efficace que la taxation.\index{emprunt public|textbf}\index{epargne@épargne}
+  \item[Monétisation ($\Delta M > 0$)] La \textbf{banque centrale} (Banque du Canada) achète les obligations émises : elle crée de la monnaie. $M\uparrow \Rightarrow P\uparrow$ (\textbf{inflation}).\index{monetisation@monétisation|textbf}\index{inflation!monetisation@monétisation}
+\end{description}
+
+% ===========================================================
+\subsection{Les finances publiques}
+
+\subsubsection{La contrainte budgétaire du gouvernement}\index{solde budgetaire@solde budgétaire|textbf}\index{solde primaire|textbf}\index{service de la dette|textbf}\index{depenses de programmes@dépenses de programmes}
+
+\begin{description}
+  \item[Recettes ($T$)] Impôts, taxes\ldots
+  \item[Dépenses de programmes ($G$)] Les dépenses courantes. Ce $G$ du budget \textbf{inclut} les transferts, contrairement au $G$ du PIB.
+  \item[Service de la dette ($iB$)] Les paiements d'intérêts ; $i$ : taux d'intérêt nominal, $B$ : dette (obligations, bons).
+\end{description}
+\[
+  \underbrace{SBG}_{\text{solde budgétaire}} = \underbrace{(T - G)}_{\text{solde primaire}} - \underbrace{iB}_{\text{service de la dette}}
+\]
+\begin{itemize}
+  \item $SBG < 0$ : \idx{déficit budgétaire}{deficit budgetaire@déficit budgétaire|textbf} (recettes $<$ dépenses totales) ;
+  \item $SBG > 0$ : \textbf{surplus} (recettes $>$ dépenses totales) ;
+  \item le solde primaire $T - G$ peut être positif, nul ou négatif.
+\end{itemize}
+\noindent \textbf{Taux d'intérêt moyen sur la dette} : service de la dette de l'année courante divisé par la dette de l'année \textbf{précédente}.
+\[
+  i_t = \frac{\text{service de la dette}_t}{B_{t-1}}
+\]
+
+\noindent Le \textbf{déficit} concerne \textbf{une année} ; la \idx{dette}{dette publique|textbf} accumule les soldes budgétaires sur \textbf{plusieurs années} (les déficits l'augmentent, les surplus la réduisent).
+
+\subsubsection{Déficit conjoncturel et structurel (hors examen)}\index{deficit budgetaire@déficit budgétaire!conjoncturel|textbf}\index{deficit budgetaire@déficit budgétaire!structurel|textbf}
+
+\begin{description}
+  \item[Conjoncturel] Lié à la conjoncture. Récession : $G\uparrow$ et $T\downarrow$ $\Rightarrow$ déficit. Croissance : $G\downarrow$ et $T\uparrow$ $\Rightarrow$ le déficit diminue ou disparaît.
+  \item[Structurel] Lié à la structure du budget, par exemple aux choix politiques du gouvernement.
+\end{description}
+
+\subsubsection{Le ratio dette/PIB}\index{ratio dette/PIB|textbf}\index{dette publique!ratio au PIB}
+
+Pour comparer les finances publiques des pays, on utilise le \textbf{ratio dette / PIB nominal}. Il montre la \textbf{capacité de rembourser} : plus il est faible, plus il devrait être facile de rembourser la dette accumulée.
+\begin{itemize}
+  \item \emph{Analogie :} une même dette de 1\,000\,\$ représente 1\,\% d'un revenu de 100\,000\,\$ (M\textsuperscript{me}~B), mais 10\,\% d'un revenu de 10\,000\,\$ (M\textsuperscript{me}~D).
+  \item Si la dette et le PIB nominal croissent au même rythme, le ratio est \textbf{constant} : avec $+10$\,\% chacun, $\dfrac{50}{100} = \dfrac{55}{110} = 50$\,\%.
+\end{itemize}
+
+% ===========================================================
+\subsection{Application : effet d'un événement sur l'équilibre}\index{equilibre macroeconomique@équilibre macroéconomique!effet d'evenements@effet d'événements}
+
+L'économie part d'un \textbf{écart récessionniste}.
+
+\begin{center}
+\small
+\begin{tabular}{p{0.33\columnwidth}ccccc}
+  \toprule
+  \textbf{Événement} & \textbf{DA} & \textbf{OA\textsubscript{CT}} & \textbf{OA\textsubscript{LT}} & $Y_E$ & $P_E$ \\
+  \midrule
+  Hausse de l'impôt sur le revenu des particuliers & $\downarrow$ & $=$ & $=$ & $\downarrow$ & $\downarrow$ \\
+  \addlinespace
+  Hausse des coûts unitaires de production & $=$ & $\downarrow$ & $=$ & $\downarrow$ & $\uparrow$ \\
+  \addlinespace
+  Dépréciation du dollar canadien & $\uparrow$ & $=$ & $=$ & $\uparrow$ & $\uparrow$ \\
+  \addlinespace
+  Récession aux États-Unis & $\downarrow$ & $=$ & $=$ & $\downarrow$ & $\downarrow$ \\
+  \addlinespace
+  Hausse de la productivité des travailleurs & $=$ & $\uparrow$ & $\uparrow$ & $\uparrow$ & $\downarrow$ \\
+  \addlinespace
+  Hausse du revenu des consommateurs & $\uparrow$ & $=$ & $=$ & $\uparrow$ & $\uparrow$ \\
+  \addlinespace
+  Baisse du nombre de travailleurs & $=$ & $\downarrow$ & $\downarrow$ & $\downarrow$ & $\uparrow$ \\
+  \addlinespace
+  Hausse des importations canadiennes & $\downarrow$ & $=$ & $=$ & $\downarrow$ & $\downarrow$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+\noindent \emph{Réponses du corrigé remis en classe.} La productivité et le nombre de travailleurs touchent la capacité de production : \textbf{les deux courbes d'offre} se déplacent.
+
+\noindent La ligne « dépréciation » ne retient que l'\textbf{effet de demande}. La dépréciation renchérit aussi les intrants importés (OA\textsubscript{CT} vers la gauche) ; l'effet sur le PIB réel devient alors incertain (séance 12).

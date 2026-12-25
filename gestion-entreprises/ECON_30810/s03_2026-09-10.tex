@@ -1,0 +1,200 @@
+% File: s03_2026-09-10.tex
+\setcounter{section}{2}
+
+% Diagramme schématique : mouvement le long d'une courbe d'offre fixe.
+\newcommand{\FigOfferAlong}{%
+\begin{tikzpicture}[scale=0.62]
+  \draw[->] (0,0) -- (4.3,0) node[right]{\scriptsize $Q$};
+  \draw[->] (0,0) -- (0,4.3) node[above]{\scriptsize $P$};
+  \coordinate (Oa) at (0.3,0.3);
+  \coordinate (Ob) at (3.8,3.8);
+  \draw[thick] (Oa) -- (Ob) node[right]{\scriptsize $O$};
+  \coordinate (PtE) at ($(Oa)!0.65!(Ob)$);
+  \coordinate (PtF) at ($(Oa)!0.35!(Ob)$);
+  \draw[dashed] let \p1=(PtE) in (0,\y1) -- (PtE) -- (\x1,0);
+  \draw[dashed] let \p1=(PtF) in (0,\y1) -- (PtF) -- (\x1,0);
+  \path let \p1=(PtE) in node[left] at (0,\y1) {\scriptsize $P_B$};
+  \path let \p1=(PtF) in node[left] at (0,\y1) {\scriptsize $P_A$};
+  \path let \p1=(PtE) in node[below] at (\x1,0) {\scriptsize $Q_B$};
+  \path let \p1=(PtF) in node[below] at (\x1,0) {\scriptsize $Q_A$};
+  \fill (PtE) circle (1.3pt);
+  \fill (PtF) circle (1.3pt);
+\end{tikzpicture}}
+
+% Diagramme schématique : déplacement de la courbe d'offre, O1 -> O2.
+\newcommand{\FigOfferShift}[3]{%
+\begin{tikzpicture}[scale=0.58]
+  \draw[->] (0,0) -- (5.2,0) node[right]{\scriptsize $Q$};
+  \draw[->] (0,0) -- (0,4.3) node[above]{\scriptsize $P$};
+  \coordinate (Oa) at (0.3,0.3);
+  \coordinate (Ob) at (3.4,3.8);
+  \draw[thick] (Oa) -- (Ob) node[above]{\scriptsize #2};
+  \coordinate (Ea) at ($(Oa)+(#1,0)$);
+  \coordinate (Eb) at ($(Ob)+(#1,0)$);
+  \draw[thick] (Ea) -- (Eb) node[above]{\scriptsize #3};
+  \coordinate (Pt1) at ($(Oa)!0.5!(Ob)$);
+  \coordinate (Pt2) at ($(Pt1)+(#1,0)$);
+  \fill (Pt1) circle (1.3pt);
+  \fill (Pt2) circle (1.3pt);
+  \draw[->,thick] (Pt1) -- (Pt2);
+\end{tikzpicture}}
+
+% Diagramme d'équilibre : mécanisme de rationnement par les prix. La
+% demande se déplace de D1 vers D2 ; au prix P1 (ancien équilibre), la
+% quantité demandée sur D2 dépasse la quantité offerte : pénurie. Le prix
+% monte jusqu'au nouvel équilibre E2. Intersections calculées par la
+% bibliothèque tikz "intersections" pour tomber exactement sur les courbes.
+\newcommand{\FigPenurie}{%
+\begin{tikzpicture}[scale=0.66]
+  \draw[->] (0,0) -- (5.8,0) node[right]{\scriptsize $Q$};
+  \draw[->] (0,0) -- (0,4.3) node[above]{\scriptsize $P$};
+  \coordinate (Oa) at (0.4,0.4);
+  \coordinate (Ob) at (3.6,3.9);
+  \coordinate (D1a) at (0.4,3.7);
+  \coordinate (D1b) at (3.8,0.4);
+  \coordinate (D2a) at ($(D1a)+(1.3,0)$);
+  \coordinate (D2b) at ($(D1b)+(1.3,0)$);
+  \path[name path=Op] (Oa) -- (Ob);
+  \path[name path=D1p] (D1a) -- (D1b);
+  \path[name path=D2p] (D2a) -- (D2b);
+  \path[name intersections={of=Op and D1p, by=E1}];
+  \path[name intersections={of=Op and D2p, by=E2}];
+  \path let \p1=(E1) in coordinate (P1a) at (0,\y1);
+  \path let \p1=(E1) in coordinate (P1b) at (5.8,\y1);
+  \path[name path=P1h] (P1a) -- (P1b);
+  \path[name intersections={of=P1h and D2p, by=QD}];
+  \draw[thick] (Oa) -- (Ob) node[right]{\scriptsize $O$};
+  \draw[thick] (D1a) -- (D1b) node[right]{\scriptsize $D_1$};
+  \draw[dashed,thick] (D2a) -- (D2b) node[right]{\scriptsize $D_2$};
+  \draw[dotted] (P1a) -- (QD);
+  \draw[<->,thick,BrickRed] (E1) -- (QD) node[midway,above,scale=0.65,BrickRed]{\scriptsize pénurie};
+  \draw[dashed] let \p1=(E1) in (0,\y1) -- (E1) -- (\x1,0);
+  \draw[dashed] let \p1=(E2) in (0,\y1) -- (E2) -- (\x1,0);
+  \path let \p1=(E1) in node[left,scale=0.8] at (0,\y1) {\scriptsize $P_1$};
+  \path let \p1=(E2) in node[left,scale=0.8] at (0,\y1) {\scriptsize $P_2$};
+  \path let \p1=(E1) in node[below,scale=0.8] at (\x1,0) {\scriptsize $Q_1$};
+  \path let \p1=(E2) in node[below,yshift=-8pt,scale=0.8] at (\x1,0) {\scriptsize $Q_2$};
+  \path let \p1=(QD) in node[below,scale=0.8] at (\x1,0) {\scriptsize $Q_3$};
+  \fill (E1) circle (1.3pt);
+  \fill (E2) circle (1.3pt);
+  \fill (QD) circle (1.3pt);
+\end{tikzpicture}}
+
+\section{Équilibre du marché}
+
+% -----------------------------------------------------------
+\subsection{L'offre}
+
+\idx{Offre}{offre|textbf} : relation entre les quantités offertes d'un bien et les différentes variables qui influencent ces quantités offertes.
+
+\subsubsection{Exemple}
+
+Une entreprise produit si elle espère que ce sera rentable :
+\[
+  Q_{\text{offerte}} = f(\text{Profit}) = f(\text{recettes} - \text{coûts})
+\]
+
+\noindent Plus généralement, en développant les déterminants du profit :
+\[
+  Q_{\text{offerte}} = f(P_{\text{du produit}},\, \text{salaire},\, P_{\text{énergie}},\, P_{\text{matières premières}}, \ldots)
+\]
+
+% -----------------------------------------------------------
+\subsection{La loi de l'offre}\index{offre!loi|textbf}
+
+\[
+  P_X \uparrow \;\Rightarrow\; \text{quantité offerte de } X \uparrow,\ \text{tcepa}
+\]
+\[
+  P_X \downarrow \;\Rightarrow\; \text{quantité offerte de } X \downarrow,\ \text{tcepa}
+\]
+
+\noindent Contrairement à la demande, la relation entre le prix et la quantité offerte est \textbf{directe} (positive) (ex.\ pétrole, or).
+
+% -----------------------------------------------------------
+\subsection{Mouvement le long de la courbe vs déplacement de la courbe}\index{offre!changement de la quantite offerte@changement de la quantité offerte|textbf}\index{offre!deplacement de la courbe@déplacement de la courbe|textbf}
+
+\begin{description}
+  \item[Changement de la \textbf{quantité offerte}] Provoqué par une variation du \textbf{prix du produit lui-même} : mouvement le long d'une courbe d'offre $O$ fixe, d'un point $(P_A,Q_A)$ vers un point $(P_B,Q_B)$.
+  \item[Changement de l'\textbf{offre}] Provoqué par une variation d'un facteur \textbf{autre que le prix du produit} : déplacement de la courbe complète, de $O_1$ vers $O_2$ ; à un prix donné, la quantité offerte change.
+\end{description}
+
+\begin{center}
+  \FigOfferAlong \hspace{0.3cm} \FigOfferShift{1.1}{$O_1$}{$O_2$}
+\end{center}
+
+\noindent \textbf{Exemple --- la saison} (offre de terre à jardin) : $O_{\text{printemps}} > O_{\text{hiver}}$ ; la courbe se déplace vers la droite du printemps par rapport à l'hiver.
+
+\noindent \textbf{Exemple --- productivité et coûts} : une baisse de la productivité des travailleurs et une hausse des coûts de production font toutes deux \textbf{diminuer l'offre} (déplacement vers la gauche, ce qui équivaut à un déplacement vers le haut de la courbe).\index{couts de production@coûts de production!offre}
+
+% -----------------------------------------------------------
+\subsection{Offre d'une entreprise et offre du marché}\index{offre!du marche@du marché|textbf}
+
+\[
+  O_{\text{marché}} = \sum \text{offres des entreprises}
+\]
+
+\noindent \textbf{Exemple :} si l'entreprise 1 a pour offre $O_1 : Q_1 = 1 + 2P$ et l'entreprise 2 $O_2 : Q_2 = 2 + 3P$, l'offre de marché est la somme horizontale des quantités offertes à chaque prix : $Q_{\text{marché}} = Q_1+Q_2 = 3+5P$.
+
+% -----------------------------------------------------------
+\subsection{Élasticité de l'offre}
+
+\idx{Élasticité de l'offre}{elasticite@élasticité!offre|textbf} : sensibilité de l'offre à une variation du prix du bien.
+
+\[
+  E_O = \frac{\%\Delta Q}{\%\Delta P}
+\]
+
+\noindent \textbf{Élasticité sur un arc} et \textbf{élasticité-prix en un point} se calculent avec les mêmes formules que pour la demande :
+\[
+  E_O = \frac{\Delta Q}{\Delta P} \times \frac{P_1+P_2}{Q_1+Q_2}
+\]
+\[
+  E_O = \frac{\Delta Q}{\Delta P} \times \frac{P_1}{Q_1}
+\]
+
+\noindent \textbf{Signe.} Contrairement à $E_P$ de la demande (toujours négative), la loi de l'offre implique une relation \textbf{positive} entre $P$ et $Q$ :
+\[
+  E_O = \frac{\%\Delta Q}{\%\Delta P} \geq 0
+\]
+
+\noindent \textbf{Classement} (sur une échelle de $0$ à $\infty$, sans valeur absolue à prendre) :
+\begin{description}
+  \item[$0 \le E_O < 1$] Offre \textbf{inélastique} (insensible au prix).
+  \item[$E_O = 1$] \textbf{Élasticité unitaire}.
+  \item[$E_O > 1$] Offre \textbf{élastique} (sensible au prix).
+\end{description}
+
+\noindent \textbf{Cas limites :}\index{elasticite@élasticité!offre parfaitement inelastique ou elastique@offre parfaitement inélastique ou élastique}
+\begin{description}
+  \item[$E_O = 0$] Offre \textbf{parfaitement inélastique} : droite d'offre verticale, quantité fixe quel que soit le prix. \textit{Exemple :} un hôtel de 100 chambres, à très court terme --- la quantité offerte de chambres ne peut varier peu importe le prix de la nuitée.
+  \item[$E_O = \infty$] Offre \textbf{parfaitement élastique} : droite d'offre horizontale, la moindre variation de prix ferait varier la quantité offerte de façon infinie.
+\end{description}
+
+% -----------------------------------------------------------
+\subsection{Équilibre de marché}
+
+\idx{Équilibre de marché}{equilibre de marche@équilibre de marché|textbf} : pour un certain prix $P^*$, il y a égalité entre la quantité demandée $Q_D$ et la quantité offerte $Q_O$ ; $P^*$ est le \textbf{prix d'équilibre} et $Q^*$ la \textbf{quantité d'équilibre}.\index{prix d'equilibre@prix d'équilibre|textbf}\index{quantite d'equilibre@quantité d'équilibre|textbf}
+
+\subsubsection{Mécanisme de rationnement par les prix}\index{rationnement par les prix|textbf}\index{penurie@pénurie!ajustement par les prix}\index{equilibre de marche@équilibre de marché!ajustement}
+
+Si la demande augmente ($D_1 \to D_2$) et que le prix reste stable à $P_1$, il apparaît une \textbf{pénurie} : $Q_D > Q_O$. Cette pénurie amène une hausse du prix. Si le prix augmente, tcepa :
+\begin{itemize}
+  \item $Q_D \downarrow$ (mouvement le long de $D_2$) ;
+  \item $Q_O \uparrow$ (mouvement le long de $O$) ;
+\end{itemize}
+\noindent jusqu'à l'atteinte d'un nouvel équilibre à $P_2$ et $Q_2$ (avec $P_2 > P_1$ et $Q_2$ entre $Q_1$ et $Q_3$, l'écart initial entre $Q_D$ et $Q_O$ se résorbant progressivement).
+
+\begin{center}
+  \FigPenurie
+\end{center}
+
+\subsubsection{Exemple --- équilibre chiffré}\index{equilibre de marche@équilibre de marché!calcul}
+
+Soit $D : Q = 100 - 4P$ et $O : Q = -80 + 16P$. À l'équilibre, $Q_D = Q_O$ :
+\[
+  100 - 4P = -80 + 16P \;\Rightarrow\; 180 = 20P \;\Rightarrow\; P^* = 9
+\]
+\[
+  Q^* = 100 - 4(9) = 64
+\]

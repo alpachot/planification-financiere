@@ -1,0 +1,53 @@
+% File: ECON_30810.tex
+% !TEX program = lualatex
+
+\documentclass{coursnotes2}
+
+\usepackage{tikz}
+\usetikzlibrary{calc,intersections}
+\usepackage[columns=3,font=footnotesize]{idxlayout}
+\hypersetup{colorlinks=true,linkcolor=IdxEcran}% liens de l'index sans cadres rouges
+\setindexprenote{Les numéros de page en \textbf{gras} renvoient à la définition ou à l'explication principale.}
+
+\CourseSetup
+  {HEC Montréal}
+  {ECON 30810}
+  {Comprendre l'environnement économique de l'entreprise}
+  {Automne 2026}
+  {Mireille}
+  {Vallée}
+  {Mireille}% CoordonnateurPrenom
+  {Vallée}% CoordonnateurNom
+  {Ce cours permet aux futurs gestionnaires de prendre des décisions éclairées au sein de leur entreprise en leur faisant mieux connaître le cadre économique canadien et les nombreuses interventions de l'État dans l'économie. Nous présenterons notamment la fixation des prix décrétée par les gouvernements sur certains marchés, à travers des exemples concrets tels que l'effet d'un prix plafond sur le nombre de places en garderie ou sur le taux d'inoccupation du marché locatif. Le pour et le contre de l'instauration d'un salaire minimum seront également discutés, de même que les interventions de l'État en matière d'environnement (bourse du carbone, taxation). Enfin, nous apprendrons à mieux connaître les politiques monétaire et fiscale et leur influence certaine sur le niveau de l'activité économique et sur l'inflation, en d'autres mots sur le taux de chômage et sur le coût de la vie.}
+
+\CourseMakeTitle
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+  \CoursAbstract
+\end{abstract}
+
+\tableofcontents
+
+\input{s01_2026-08-27}% Introduction et demande
+\input{s02_2026-09-03}% Élasticités
+\input{s03_2026-09-10}% Équilibre du marché
+\input{s04_2026-09-17}% Interventions de l’État
+\input{s05_2026-09-24}% La comptabilité nationale (1re partie)
+\input{s06_2026-10-01}% La comptabilité nationale (2e partie)
+%\input{s07_2026-10-08}% Séance de révision
+\input{s08_2026-11-05}% Le chômage et l’inflation
+\input{s09_2026-11-12}% Équilibre à court terme : modèle de la demande agrégée et de l’offre agrégée
+\input{s10_2026-11-19}% Croissance économique à long terme -- Politique fiscale et budget
+\input{s11_2026-11-26}% Politique monétaire
+\input{s12_2026-12-03}% Le marché des changes et la balance des paiements
+
+\input{index_renvois}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Index}
+\printindex
+\end{document}

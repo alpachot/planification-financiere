@@ -1,0 +1,258 @@
+% File: s11_2026-11-26.tex
+\setcounter{section}{10}
+
+% Diagramme DA--OA : déplacement de la DA par la politique monétaire.
+% #1 = décalage horizontal de la DA_0 (initiale, trait plein),
+% #2 = décalage horizontal de la DA_1 (déplacée, pointillés),
+% #3 = abscisse de l'OA_LT (Y_P), à l'intersection de DA_1 et OA_CT,
+% #4 = légende.
+\newcommand{\FigPolMon}[4]{%
+\begin{tikzpicture}[scale=0.5]
+  \draw[->] (0,0) -- (6.4,0) node[below,yshift=-2pt]{\scriptsize $Y$};
+  \draw[->] (0,0) -- (0,4.6) node[above]{\scriptsize $P$};
+  \draw[thick,cyan!70!black] (#3,0) -- (#3,4.4) node[above]{\scriptsize $OA_{LT}$};
+  \path[name path=DAa] (0.3+#1,3.9) -- (4.3+#1,0.5);
+  \path[name path=DAb] (0.3+#2,3.9) -- (4.3+#2,0.5);
+  \path[name path=OAa] (1.0,0.7) -- (4.4,4.0);
+  \draw[thick] (0.3+#1,3.9) -- (4.3+#1,0.5) node[right,inner sep=1pt]{\scriptsize $DA_0$};
+  \draw[thick,dashed] (0.3+#2,3.9) -- (4.3+#2,0.5) node[right,inner sep=1pt]{\scriptsize $DA_1$};
+  \draw[thick] (1.0,0.7) -- (4.4,4.0) node[right]{\scriptsize $OA_{CT}$};
+  \path[name intersections={of=DAa and OAa, by=E0}];
+  \path[name intersections={of=DAb and OAa, by=E1}];
+  \fill (E0) circle (1.8pt);
+  \fill (E1) circle (1.8pt);
+  \path let \p1=(E0) in coordinate (E0x) at (\x1,0) coordinate (E0y) at (0,\y1);
+  \path let \p1=(E1) in coordinate (E1x) at (\x1,0) coordinate (E1y) at (0,\y1);
+  \draw[dashed,gray] (E0y) -- (E0) -- (E0x);
+  \draw[dashed,gray] (E1y) -- (E1);
+  \node[left] at (E0y) {\scriptsize $P_0$};
+  \node[left] at (E1y) {\scriptsize $P_1$};
+  \node[below,yshift=-2pt] at (E0x) {\scriptsize $Y_0$};
+  \node[below,yshift=-2pt] at (E1x) {\scriptsize $Y_P$};
+  \node at (3.2,-1.5) {\scriptsize\bfseries #4};
+\end{tikzpicture}}
+
+\section{Politique monétaire}
+
+\noindent La politique monétaire agit à \textbf{court terme} sur les prix \textbf{et} le PIB réel. La théorie quantitative de la monnaie porte sur le \textbf{long terme} : la monnaie n'agit alors que sur les prix (\emph{à l'examen}).
+
+% ===========================================================
+\subsection{La monnaie}
+
+\idx{Monnaie}{monnaie|textbf} : ensemble des moyens de paiement mis à la disposition du public pour acheter des biens et des services. Au Moyen Âge, la \idx{monnaie marchandise}{monnaie!marchandise|textbf} avait une valeur en soi (voir aussi les pierres de l'île de Yap) ; on distingue la \idx{monnaie fiduciaire}{monnaie!fiduciaire|textbf}.
+
+\subsubsection{Les trois fonctions de la monnaie}\index{monnaie!fonctions|textbf}
+
+\begin{description}
+  \item[Unité de compte] Le prix de tous les biens et services est exprimé dans la devise locale.
+  \item[Moyen d'échange] La monnaie permet de faire des transactions.
+  \item[Réservoir de valeur] On peut conserver sa richesse sous forme de monnaie.
+\end{description}
+
+\subsubsection{La masse monétaire}\index{masse monetaire (M)@masse monétaire (M)|textbf}
+
+\[
+  M = \underbrace{\text{monnaie hors banques}}_{\substack{\text{pièces et billets en}\\ \text{circulation dans le public}}}
+  + \underbrace{\text{dépôts du public}}_{\substack{\text{dans les banques}\\ \text{à charte}}}
+\]
+
+% ===========================================================
+\subsection{Le système bancaire}\index{systeme bancaire@système bancaire}
+
+\subsubsection{La Banque du Canada}\index{Banque du Canada!roles@rôles|textbf}
+
+La \textbf{banque centrale} du pays. Ses rôles :
+\begin{itemize}
+  \item mener la \textbf{politique monétaire} ;
+  \item être la banque des institutions de dépôt : les banques à charte y ont un dépôt, qui sert à mener la politique monétaire ;
+  \item être l'\textbf{agent financier} du gouvernement fédéral : elle émet ses obligations et tient son compte ;
+  \item \textbf{émettre la monnaie} ;
+  \item superviser les paiements de détail.
+\end{itemize}
+
+\subsubsection{Les institutions de dépôt}\index{institutions de depot@institutions de dépôt|textbf}
+
+\begin{description}
+  \item[Banques à charte] Banque Royale, Banque de Montréal\ldots{} La \emph{charte} est un permis d'exercer (loi fédérale).\index{banques a charte@banques à charte|textbf}
+  \item[Coopératives de crédit] Mouvement Desjardins (régi par une loi provinciale)\ldots\index{cooperatives de credit@coopératives de crédit}
+  \item[Sociétés de fiducie]\index{societes de fiducie@sociétés de fiducie}
+\end{description}
+
+\subsubsection{Les bilans}\index{bilan!Banque du Canada|textbf}\index{bilan!banques a charte@banques à charte|textbf}\index{reserves des banques@réserves des banques|textbf}\index{encaisses de reglement@encaisses de règlement|textbf}
+
+\begin{center}
+\small
+\begin{tabular}{p{0.45\columnwidth}p{0.45\columnwidth}}
+  \toprule
+  \multicolumn{2}{c}{\textbf{Banque du Canada}} \\
+  \midrule
+  \textbf{Actif} & \textbf{Passif} \\
+  \midrule
+  Bons du Trésor (court terme : 60, 90, 180 jours) & Billets \\
+  Obligations du gouvernement (5 ans, 30 ans\ldots) & Dépôts des banques à charte (\textbf{encaisses de règlement}) \\
+  Réserves internationales de change (\$\,US, euro, livre sterling) & Dépôts du gouvernement (fédéral) \\
+  \midrule
+  \multicolumn{2}{c}{\textbf{Banques à charte}} \\
+  \midrule
+  \textbf{Actif} & \textbf{Passif} \\
+  \midrule
+  Prêts personnels, hypothécaires\ldots & Dépôts du public \\
+  Obligations du gouvernement & Dépôts du gouvernement \\
+  Dépôts à la Banque du Canada (\textbf{encaisses de règlement}) & \\
+  Billets et pièces & \\
+  \bottomrule
+\end{tabular}
+\end{center}
+\[
+  \text{réserves des banques} = \text{billets et pièces} + \text{dépôts à la Banque du Canada}
+\]
+
+% ===========================================================
+\subsection{La politique monétaire}\index{politique monetaire@politique monétaire|textbf}
+
+La politique monétaire utilise les variations du \textbf{taux directeur} (taux cible) pour influencer le \textbf{niveau des prix} et la \textbf{production}. La Banque du Canada décide de modifier ce taux, ce qui fait varier les \textbf{taux d'intérêt}.\index{politique monetaire@politique monétaire!expansionniste|textbf}\index{politique monetaire@politique monétaire!restrictive|textbf}\index{ecart recessionniste@écart récessionniste!politique monetaire@politique monétaire}\index{ecart inflationniste@écart inflationniste!politique monetaire@politique monétaire}
+
+\begin{center}
+\small
+\begin{tabular}{p{0.25\columnwidth}p{0.31\columnwidth}p{0.31\columnwidth}}
+  \toprule
+  & \textbf{Expansionniste} & \textbf{Restrictive} \\
+  \midrule
+  Taux d'intérêt & $\downarrow$ & $\uparrow$ \\
+  Coût d'emprunt & $\downarrow$ & $\uparrow$ \\
+  Emprunts & $\uparrow$ & $\downarrow$ \\
+  $C$ et $I$ & $\uparrow$ & $\downarrow$ \\
+  \midrule
+  DA & $\uparrow$ (droite) & $\downarrow$ (gauche) \\
+  PIB réel $Y$ & $\uparrow$ & $\downarrow$ \\
+  Prix $P$ & $\uparrow$ (hausse de l'inflation) & $\downarrow$ (baisse de l'inflation) \\
+  Chômage & $\downarrow$ & $\uparrow$ \\
+  \midrule
+  Utilisée en & écart récessionniste ($Y < Y_P$) & écart inflationniste ($Y > Y_P$) \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\FigPolMon{0}{1.7}{3.225}{Expansionniste}\hfill\FigPolMon{1.7}{0}{2.431}{Restrictive}
+\end{center}
+
+\noindent \textbf{Pourquoi freiner en écart inflationniste ?} Au plein-emploi (OA\textsubscript{LT}), le taux de chômage se situe entre 5 et 6\,\%. Sous ce niveau, les entreprises peinent à trouver des employés et haussent les salaires : les coûts de production augmentent, l'OA\textsubscript{CT} diminue et les prix montent.
+
+\subsubsection{L'objectif : la maîtrise de l'inflation}
+
+La politique monétaire agit sur le chômage, mais son objectif avoué au Canada est de maintenir l'\textbf{inflation à un niveau bas et stable} : \idx{fourchette d'inflation}{inflation!cible|textbf} de \textbf{1\,\% à 3\,\%}, centrée sur \textbf{2\,\%}.
+
+% ===========================================================
+\subsection{Les outils de la Banque du Canada}\index{politique monetaire@politique monétaire!outils|textbf}
+
+\textbf{Taux directeur} (effet initial sur les taux à court terme) ; opérations d'\emph{open market} ; assouplissement quantitatif ; coefficient de réserves obligatoires ; prises ou cessions en pension ; transferts de fonds fédéraux ; opérations sur le marché des changes.\index{prises et cessions en pension}\index{taux de change!intervention}
+
+\noindent \emph{Au Canada, les réserves obligatoires ont été supprimées au début des années 1990 ; le coefficient de réserve reste l'outil théorique du cours.}
+
+\subsubsection{Le marché des fonds à un jour}\index{marche des fonds a un jour@marché des fonds à un jour|textbf}
+
+Marché réservé aux banques à charte et à la Banque du Canada. Chaque jour, les paiements entre institutions doivent être réglés : à la fin de la journée, le dépôt d'une banque à la Banque du Canada présente un solde \textbf{positif} (rémunéré) ou \textbf{négatif} (intérêts à payer) ; l'idéal est un solde nul.
+
+Le \idx{taux directeur}{taux directeur|textbf} (taux cible du financement à un jour) est le principal outil de maîtrise de l'inflation.
+
+\begin{center}
+\small
+\begin{tabular}{p{0.17\columnwidth}p{0.38\columnwidth}cc}
+  \toprule
+  \textbf{Taux} & \textbf{Définition} & \textbf{Exer\-cices} & \textbf{Actuel} \\
+  \midrule
+  d'\textbf{escompte} & la Banque du Canada \textbf{prête} aux banques à charte & dir. $+0{,}25$ & 2,50\,\% \\
+  \addlinespace
+  \textbf{directeur} & les banques à charte se prêtent \textbf{entre elles} & cible & 2,25\,\% \\
+  \addlinespace
+  \textbf{créditeur} & rendement des soldes \textbf{positifs} à la Banque du Canada & dir. $-0{,}25$ & 2,20\,\% \\
+  \bottomrule
+\end{tabular}
+\end{center}
+\noindent \emph{Actuellement, le taux créditeur (rémunération des dépôts) n'est que 0,05 point sous le taux directeur. Avant la pandémie, la fourchette était symétrique (2,00\,\% -- 2,25\,\% -- 2,50\,\%, soit $\pm 0{,}25$) : c'est la convention des exercices.}\index{taux d'escompte|textbf}\index{taux crediteur@taux créditeur|textbf}
+
+\[
+  \text{taux d'escompte} > \text{taux directeur} > \text{taux créditeur}
+\]
+
+\noindent \textbf{Pourquoi les banques se prêtent au taux directeur :}
+\begin{itemize}
+  \item \textbf{solde négatif :} on peut emprunter à la Banque du Canada au taux d'escompte, mais on préfère emprunter moins cher, au taux directeur ;
+  \item \textbf{solde positif :} la Banque du Canada verse le taux créditeur, mais on préfère un meilleur rendement, le taux directeur.
+\end{itemize}
+
+\noindent \idx{Transmission}{politique monetaire@politique monétaire!transmission|textbf} : qui emprunte à 3\,\% veut prêter plus cher. Une variation du taux directeur se transmet donc à \textbf{l'ensemble des taux d'intérêt} (taux hypothécaires, prêts personnels\ldots). Les banques à charte, parce qu'elles créent de la monnaie en prêtant, sont un maillon important de cette transmission.
+
+\subsubsection{Open market et assouplissement quantitatif}
+
+\begin{description}
+  \item[Open market] Achats ou ventes d'obligations du gouvernement canadien. \emph{Achat} : les dépôts des banques à charte augmentent (expansion) ; \emph{vente} : leurs réserves diminuent (restriction).\index{open market|textbf}
+  \item[Assouplissement quantitatif] Utilisé quand le taux directeur est \textbf{très bas}. Principe très semblable à l'\emph{open market} ; la différence tient au \textbf{type} et à la \textbf{durée} des actifs (en classe : obligations d'entreprises, actions).\index{assouplissement quantitatif|textbf}
+\end{description}
+
+% ===========================================================
+\subsection{La création de monnaie}\index{creation de monnaie@création de monnaie|textbf}
+
+Les banques gardent une partie des dépôts sous une forme liquide (les \textbf{réserves}) pour répondre aux retraits et \textbf{prêtent le reste}. Créer de la monnaie, c'est \textbf{faire des prêts}.
+
+\subsubsection{Exemple : le dépôt de Jacques}\index{coefficient de reserve@coefficient de réserve|textbf}
+
+Jacques gagne 100\,000\,\$ à la loterie et les dépose à la banque ; le coefficient de réserve est de 10\,\%.
+\begin{center}
+\small
+\begin{tabular}{p{0.42\columnwidth}p{0.45\columnwidth}}
+  \toprule
+  \multicolumn{2}{c}{\textbf{Banque à charte}} \\
+  \midrule
+  \textbf{Actif} & \textbf{Passif} \\
+  \midrule
+  Billets : $+100\,000$\,\$ & Dépôts du public : $+100\,000$\,\$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+\[
+  \text{réserves} = 10\,\% \times 100\,000 = 10\,000\,\$ \qquad \text{prêt} = 90\,000\,\$
+\]
+Louise emprunte ces 90\,000\,\$ et achète une voiture ; le concessionnaire en dépose une partie à la banque, qui peut faire un \textbf{nouveau prêt}, et ainsi de suite.
+
+\subsubsection{Le multiplicateur monétaire}\index{multiplicateur monetaire@multiplicateur monétaire|textbf}
+
+\[
+  \Delta \text{masse monétaire} = \Delta \text{réserves} \times \text{multiplicateur monétaire}
+\]
+Avec $\Delta$ réserves $= 100\,000$\,\$ et un multiplicateur de 10 (soit $1/0{,}10$ pour un coefficient de réserve de 10\,\%) :
+\[
+  \Delta M = 100\,000 \times 10 = 1\,000\,000\,\$
+\]
+\noindent \textbf{Précision :} les 100\,000\,\$ de Jacques étaient déjà de la monnaie en circulation. La masse monétaire \textbf{totale} issue de son dépôt est de 1\,000\,000\,\$, dont 900\,000\,\$ de monnaie \textbf{créée}. La création est de 1\,000\,000\,\$ si les nouvelles réserves ne correspondent pas à de la monnaie déjà en circulation (opération d'\emph{open market}, par exemple). À l'examen, il suffit de dire que l'augmentation des réserves permet de créer de la monnaie.
+
+\subsubsection{Le rôle de la Banque du Canada}\index{Banque du Canada!creation de monnaie@création de monnaie}
+
+\begin{itemize}
+  \item \textbf{Expansion :} réserves $\uparrow$ $\Rightarrow$ prêts $\uparrow$ $\Rightarrow$ taux d'intérêt $\downarrow$.
+  \item \textbf{Restriction :} réserves $\downarrow$ $\Rightarrow$ prêts $\downarrow$.
+\end{itemize}
+
+% ===========================================================
+\subsection{La théorie quantitative de la monnaie}\index{theorie quantitative de la monnaie@théorie quantitative de la monnaie|textbf}\index{politique monetaire@politique monétaire!long terme}
+
+À \textbf{long terme}, avec l'identité :
+\[
+  M \times V = P \times Y
+\]
+$M$ : masse monétaire ; $V$ : \idx{vitesse de circulation}{vitesse de circulation de la monnaie|textbf} de la monnaie ; $P$ : prix ; $Y$ : PIB réel. $P \times Y$ est la valeur des transactions de l'économie.
+
+\noindent \textbf{Exemple :} on vend $Y = 200$ sacs de bonbons à $P = 1$\,\$ avec une seule pièce de 1\,\$ ($M = 1$). La pièce sert 200 fois, donc $V = 200$ : $1 \times 200 = 1 \times 200$.
+
+\subsubsection{La règle approximative}\index{inflation!theorie quantitative@théorie quantitative}
+
+Avec $\%\Delta = g$, le taux de croissance :
+\[
+  \%\Delta M + \%\Delta V \simeq \%\Delta P + \%\Delta Y
+\]
+Si $V$ est \textbf{stable} ($\%\Delta V = 0$) :
+\[
+  \boxed{\%\Delta M \simeq \%\Delta P + \%\Delta Y}
+\]
+$Y$ dépend de la productivité, du nombre de travailleurs\ldots\ : $M$ \textbf{n'a pas d'effet sur $Y$} à long terme. La croissance de la monnaie ne joue donc que sur les prix : $\%\Delta P \simeq \%\Delta M - \%\Delta Y$.

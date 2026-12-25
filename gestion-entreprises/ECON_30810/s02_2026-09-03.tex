@@ -1,0 +1,166 @@
+% File: s02_2026-09-03.tex
+\setcounter{section}{1}
+
+% Élasticité-prix le long d'une droite de demande linéaire : la portion
+% proche de l'axe des prix est élastique, celle proche de l'axe des
+% quantités est inélastique, le milieu est d'élasticité unitaire.
+\newcommand{\FigElasticiteDroite}{%
+\begin{tikzpicture}[scale=0.62]
+  \draw[->] (0,0) -- (4.3,0) node[right]{\scriptsize $Q$};
+  \draw[->] (0,0) -- (0,4.3) node[above]{\scriptsize $P$};
+  \coordinate (Da) at (0.3,3.8);
+  \coordinate (Db) at (3.8,0.3);
+  \draw[very thick,ForestGreen] (Da) -- ($(Da)!0.47!(Db)$);
+  \draw[very thick,Goldenrod] ($(Da)!0.47!(Db)$) -- ($(Da)!0.53!(Db)$);
+  \draw[very thick,BrickRed] ($(Da)!0.53!(Db)$) -- (Db);
+  \node[right,ForestGreen,scale=0.75] at ($(Da)!0.12!(Db)$) {\scriptsize $|E_P|>1$};
+  \node[right,BrickRed,scale=0.75] at ($(Da)!0.85!(Db)$) {\scriptsize $|E_P|<1$};
+  \fill ($(Da)!0.5!(Db)$) circle (1.3pt) node[below right,scale=0.75]{\scriptsize $|E_P|=1$};
+\end{tikzpicture}}
+
+% Cas limites : demande parfaitement inélastique (verticale) et
+% parfaitement élastique (horizontale).
+\newcommand{\FigElasticiteLimites}{%
+\begin{tikzpicture}[scale=0.62]
+  \draw[->] (0,0) -- (2.6,0) node[right]{\scriptsize $Q$};
+  \draw[->] (0,0) -- (0,3.2) node[above]{\scriptsize $P$};
+  \draw[thick] (1.3,0.2) -- (1.3,3) node[above]{\scriptsize $D$};
+  \node[below,scale=0.8] at (1.3,-0.55) {\scriptsize $E_P=0$};
+\end{tikzpicture}%
+\hspace{0.4cm}
+\begin{tikzpicture}[scale=0.62]
+  \draw[->] (0,0) -- (3.2,0) node[right]{\scriptsize $Q$};
+  \draw[->] (0,0) -- (0,2.6) node[above]{\scriptsize $P$};
+  \draw[thick] (0.2,1.3) -- (3,1.3) node[right]{\scriptsize $D$};
+  \node[below,scale=0.8] at (1.5,-0.55) {\scriptsize $E_P=\infty$};
+\end{tikzpicture}}
+
+\section{Les élasticités}
+
+% -----------------------------------------------------------
+\subsection{Élasticité = sensibilité}
+
+\idx{Élasticité}{elasticite@élasticité|textbf} : mesure de la \textbf{sensibilité} de la quantité demandée d'un bien à la variation d'un de ses déterminants. Elle permet d'\textbf{isoler et de quantifier} l'influence d'un facteur à la fois sur la demande.
+
+On distingue trois élasticités, selon le facteur dont on étudie l'effet sur la quantité demandée d'un bien :
+
+\begin{description}
+  \item[Élasticité-prix] Effet du \textbf{prix du bien lui-même}.
+  \item[Élasticité croisée] Effet du \textbf{prix d'un autre bien}.
+  \item[Élasticité-revenu] Effet du \textbf{revenu} des consommateurs.
+\end{description}
+
+% -----------------------------------------------------------
+\subsection{Élasticité-prix}
+
+\idx{Élasticité-prix}{elasticite@élasticité!prix de la demande|textbf} : la \textbf{seule} influence d'une variation du prix du produit sur la consommation de ce même produit (seul le prix du bien varie, tcepa).
+
+\subsubsection{Formules}\index{elasticite@élasticité!formules (arc et point)|textbf}
+
+\[
+  E_P = \frac{\%\Delta Q}{\%\Delta P}
+\]
+
+\noindent Formule sur un arc (entre deux points $1$ et $2$), utile lorsqu'on dispose d'observations plutôt que de pourcentages directement :
+
+\[
+  E_P = \frac{\Delta Q}{\Delta P} \times \frac{P_1 + P_2}{Q_1 + Q_2}
+\]
+
+\noindent Formule en un point (variation infinitésimale autour d'un seul point $1$) :
+
+\[
+  E_P = \frac{\Delta Q}{\Delta P} \times \frac{P_1}{Q_1}
+\]
+
+\noindent \textbf{Propriété} : en vertu de la loi de la demande, $P$ et $Q$ varient toujours en sens opposé, donc le coefficient $E_P$ est \textbf{toujours négatif}. Pour comparer et classer les élasticités-prix, on utilise sa \textbf{valeur absolue} $|E_P|$.
+
+\subsubsection{Déterminants de l'élasticité-prix}\index{elasticite@élasticité!determinants@déterminants|textbf}
+
+\begin{description}
+  \item[Présence de substituts] Plus les substituts sont nombreux et proches, plus la demande est élastique. Ex.\ une hausse du prix de l'essence en général fait peu varier la quantité demandée (pas de substitut), alors qu'une hausse du prix de l'essence \emph{Ultramar} seulement fait beaucoup varier sa quantité demandée (nombreux substituts : les autres pétrolières).
+  \item[Passage du temps] Avec le temps, de nouveaux substituts se développent : la demande devient plus élastique à long terme qu'à court terme.
+  \item[Importance du produit dans le budget] Plus la dépense pour le bien est faible dans le budget du consommateur, moins celui-ci réagit à une variation de son prix (demande plus inélastique). Ex.\ une hausse du prix du sirop d'érable, acheté une seule fois par année, n'affecte guère la consommation.
+\end{description}
+
+\subsubsection{Classement des élasticités-prix}\index{elasticite@élasticité!classement (elastique, inelastique)@classement (élastique, inélastique)|textbf}
+
+\begin{description}
+  \item[$|E_P| = 1$] \textbf{Élasticité unitaire.}
+  \item[$|E_P| > 1$] \textbf{Demande relativement élastique} : la quantité réagit plus que proportionnellement au prix.
+  \item[$|E_P| < 1$] \textbf{Demande relativement inélastique} : la quantité réagit moins que proportionnellement au prix.
+  \item[$E_P = 0$] \textbf{Demande parfaitement inélastique} : droite de demande verticale (la quantité ne varie pas, quel que soit le prix).
+  \item[$E_P = \infty$] \textbf{Demande parfaitement élastique} : droite de demande horizontale (la moindre variation de prix fait varier la quantité de façon infinie).
+\end{description}
+
+\begin{center}
+  \FigElasticiteDroite \hspace{0.4cm} \FigElasticiteLimites
+\end{center}
+
+\subsubsection{Exemple de calcul --- élasticité d'arc}\index{elasticite@élasticité!exemple de calcul}
+
+Soit $P_1 = 10\,\$,\ Q_1 = 5$ (point 1) et $P_2 = 8\,\$,\ Q_2 = 6$ (point 2), donc $\Delta P = -2$ et $\Delta Q = 1$ :
+
+\[
+  E_P = \frac{1}{-2} \times \frac{10+8}{5+6} = -0{,}82
+\]
+
+\noindent Comme $|E_P| = 0{,}82 < 1$, la demande est \textbf{relativement inélastique} sur cet arc.
+
+% -----------------------------------------------------------
+\subsection{Élasticité-prix et recette totale}\index{elasticite@élasticité!et recette totale|textbf}\index{recette totale!et elasticite@et élasticité}
+
+\idx{Recette totale}{recette totale|textbf} $RT$ : rentrées monétaires d'une entreprise.
+
+\[
+  RT = P \times Q
+\]
+
+\noindent Une variation de prix produit \textbf{deux effets opposés} sur $RT$ : un \textbf{effet prix} (la vente de chaque unité rapporte plus ou moins) et un \textbf{effet quantité} (le nombre d'unités vendues change en sens inverse). Le signe de la variation de $RT$ dépend de l'effet qui domine, donc de l'élasticité :\index{effet prix et effet quantite@effet prix et effet quantité|textbf}
+
+\begin{description}
+  \item[Demande relativement inélastique ($|E_P|<1$)] L'\textbf{effet prix} domine l'effet quantité. Si $P \uparrow$, alors $RT \uparrow$ (et si $P \downarrow$, $RT \downarrow$).
+  \item[Demande relativement élastique ($|E_P|>1$)] L'\textbf{effet quantité} domine l'effet prix. Si $P \uparrow$, alors $RT \downarrow$ (et si $P \downarrow$, $RT \uparrow$).
+  \item[Élasticité unitaire ($|E_P|=1$)] Les deux effets se compensent exactement : $RT$ reste \textbf{constante}.
+\end{description}
+
+% -----------------------------------------------------------
+\subsection{Élasticité croisée}
+
+\idx{Élasticité croisée}{elasticite@élasticité!croisee@croisée|textbf} $E_{C_{xy}}$ : mesure l'effet d'une variation du prix d'un bien $Y$ sur la quantité demandée d'un bien $X$.
+
+\[
+  E_{C_{xy}} = \frac{\%\Delta Q_x}{\%\Delta P_y}
+  \qquad \text{ou, sur un arc,} \qquad
+  E_{C_{xy}} = \frac{\Delta Q_x}{\Delta P_y} \times \frac{P_{y,1} + P_{y,2}}{Q_{x,1} + Q_{x,2}}
+\]
+
+\noindent Contrairement à l'élasticité-prix, le \textbf{signe} de $E_{C_{xy}}$ est informatif et sert à classer la relation entre les deux biens :
+
+\begin{description}
+  \item[$E_{C_{xy}} > 0$] Biens \textbf{substituts} : une hausse du prix de $Y$ augmente la demande de $X$ (les consommateurs se tournent vers $X$).\index{biens!substituts}
+  \item[$E_{C_{xy}} < 0$] Biens \textbf{complémentaires} : une hausse du prix de $Y$ diminue la demande de $X$ (les deux biens se consomment ensemble).\index{biens!complementaires@complémentaires|textbf}
+  \item[$E_{C_{xy}} = 0$] Biens \textbf{indépendants} : le prix de $Y$ n'a aucun effet sur la demande de $X$.\index{biens!independants@indépendants|textbf}
+\end{description}
+
+\noindent \textbf{Exemple} : si $E_{C_{xy}} < 0$, la consommation de $X$ varie dans le \textbf{même sens} que celle de $Y$. Si $P_y \uparrow$, tcepa, alors $Q_x \downarrow$ (effet croisé) et $Q_y \downarrow$ (loi de la demande, sur le bien $Y$ lui-même) : $X$ et $Y$ sont des \textbf{compléments}.
+
+% -----------------------------------------------------------
+\subsection{Élasticité-revenu}
+
+\idx{Élasticité-revenu}{elasticite@élasticité!revenu|textbf} $E_R$ : mesure l'effet d'une variation du revenu $R$ des consommateurs sur la quantité demandée d'un bien.
+
+\[
+  E_R = \frac{\%\Delta Q}{\%\Delta R}
+  \qquad \text{ou, sur un arc,} \qquad
+  E_R = \frac{\Delta Q}{\Delta R} \times \frac{R_1 + R_2}{Q_1 + Q_2}
+\]
+
+\noindent Le signe de $E_R$ détermine la nature du bien (voir \S\,1, biens normaux et inférieurs) :
+
+\begin{description}
+  \item[$E_R \geq 0$] \textbf{Bien normal} : la demande augmente avec le revenu.\index{biens!normaux}
+  \item[$E_R < 0$] \textbf{Bien inférieur} : la demande diminue lorsque le revenu augmente.\index{biens!inferieurs@inférieurs}
+\end{description}
+
+\noindent \textbf{Exemple} : si $E_R < 0$ et $R \uparrow$, tcepa, alors $Q_x \downarrow$ : $X$ est un \textbf{bien inférieur}.

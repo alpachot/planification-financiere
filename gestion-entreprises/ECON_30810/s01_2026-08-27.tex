@@ -1,0 +1,148 @@
+% File: s01_2026-08-27.tex
+\setcounter{section}{0}
+
+% Diagramme schématique : mouvement le long d'une courbe de demande fixe.
+\newcommand{\FigDemandAlong}{%
+\begin{tikzpicture}[scale=0.62]
+  \draw[->] (0,0) -- (4.3,0) node[right]{\scriptsize $Q$};
+  \draw[->] (0,0) -- (0,4.3) node[above]{\scriptsize $P$};
+  \coordinate (Da) at (0.3,3.8);
+  \coordinate (Db) at (3.8,0.3);
+  \draw[thick] (Da) -- (Db) node[right]{\scriptsize $D$};
+  \coordinate (Pt2) at ($(Da)!0.35!(Db)$);
+  \coordinate (Pt1) at ($(Da)!0.65!(Db)$);
+  \draw[dashed] let \p1=(Pt2) in (0,\y1) -- (Pt2) -- (\x1,0);
+  \draw[dashed] let \p1=(Pt1) in (0,\y1) -- (Pt1) -- (\x1,0);
+  \path let \p1=(Pt2) in node[left] at (0,\y1) {\scriptsize $P_2$};
+  \path let \p1=(Pt1) in node[left] at (0,\y1) {\scriptsize $P_1$};
+  \path let \p1=(Pt2) in node[below] at (\x1,0) {\scriptsize $Q_2$};
+  \path let \p1=(Pt1) in node[below] at (\x1,0) {\scriptsize $Q_1$};
+  \fill (Pt1) circle (1.3pt) node[above right]{\scriptsize A};
+  \fill (Pt2) circle (1.3pt) node[below left]{\scriptsize B};
+\end{tikzpicture}}
+
+% Diagramme schématique : déplacement de la courbe de demande, D1 -> D2.
+\newcommand{\FigShift}[3]{%
+\begin{tikzpicture}[scale=0.58]
+  \draw[->] (0,0) -- (5.2,0) node[right]{\scriptsize $Q$};
+  \draw[->] (0,0) -- (0,4.3) node[above]{\scriptsize $P$};
+  \coordinate (Da) at (0.3,3.8);
+  \coordinate (Db) at (3.6,0.3);
+  \draw[thick] (Da) -- (Db) node[right]{\scriptsize #2};
+  \coordinate (Ea) at ($(Da)+(#1,0)$);
+  \coordinate (Eb) at ($(Db)+(#1,0)$);
+  \draw[thick] (Ea) -- (Eb) node[right]{\scriptsize #3};
+  \coordinate (Pt1) at ($(Da)!0.5!(Db)$);
+  \coordinate (Pt2) at ($(Pt1)+(#1,0)$);
+  \draw[dashed] let \p1=(Pt1) in (0,\y1) -- (Pt1);
+  \fill (Pt1) circle (1.3pt);
+  \fill (Pt2) circle (1.3pt);
+  \draw[->,thick] (Pt1) -- (Pt2);
+\end{tikzpicture}}
+
+\section{Introduction et demande}
+
+% -----------------------------------------------------------
+\subsection{Qu'est-ce que l'économie?}
+
+\idx{Économie}{economie@économie|textbf} : science qui étudie la production (entreprise, consommateurs, travailleurs, gouvernements) et la façon dont les individus, les entreprises et la société font des choix pour allouer des ressources rares entre des usages multiples.
+
+Les ressources sont \textbf{rares} (en quantité limitée) alors que les besoins sont illimités : c'est cette tension qui est au cœur de l'économie.\index{rarete des ressources@rareté des ressources|textbf}
+
+L'économie se divise en deux grandes branches :
+
+\begin{description}
+  \item[\idx{Microéconomie}{microeconomie@microéconomie|textbf}] Étude de l'\textbf{allocation optimale des ressources} (éviter le gaspillage) : décisions individuelles des ménages et des entreprises, et de leurs interactions sur des marchés particuliers (ex.\ le marché des voitures, le marché locatif). Lorsqu'on parle d'un \textbf{secteur spécifique} de l'économie (ex.\ la santé), il s'agit de microéconomie.
+  \item[\idx{Macroéconomie}{macroeconomie@macroéconomie|textbf}] Étude de la \textbf{performance économique} d'un pays, c'est-à-dire de l'économie dans son ensemble.
+\end{description}
+
+\noindent La macroéconomie s'articule autour de trois axes :
+
+\begin{description}
+  \item[Indicateurs de performance] PIB, indices des prix, indice des prix à la consommation (IPC), marché du travail.\index{indicateurs de performance}\index{marche du travail@marché du travail}
+  \item[Modèle économique] Offre et demande.
+  \item[Politique économique] Politique \textbf{monétaire} (faire varier les taux d'intérêt) et politique \textbf{budgétaire} (faire varier les dépenses et les revenus de l'État).\index{politique economique@politique économique|textbf}\index{politique monetaire@politique monétaire}\index{politique budgetaire@politique budgétaire}
+\end{description}
+
+% -----------------------------------------------------------
+\subsection{La demande}
+
+\idx{Demande}{demande|textbf} : relation entre les quantités demandées d'un bien et les différentes variables qui influencent ces quantités demandées.
+
+\subsubsection{Exemple --- la demande de voitures}\index{demande!fonction de demande}
+
+\begin{description}
+  \item[$Q_E$] Quantité demandée de voitures à essence
+  \item[$P_E$] Prix des voitures à essence
+  \item[$P_S$] Prix des substituts (modèle hybride, modèle électrique)
+  \item[$R$] Revenu
+  \item[$SAP$] Service après-vente
+  \item[$C_E$] Consommation d'essence
+\end{description}
+
+\[
+  Q_E = f(P_E,\, P_S,\, R,\, SAP,\, C_E, \ldots)
+\]
+
+% -----------------------------------------------------------
+\subsection{La loi de la demande}\index{demande!loi|textbf}
+
+\noindent \idx{Toutes choses égales par ailleurs}{toutes choses egales par ailleurs@toutes choses égales par ailleurs|textbf} (tcepa) : on ne fait varier qu'une seule variable à la fois, toutes les autres étant maintenues constantes.
+
+Si le prix d'un produit augmente, la quantité demandée du produit diminue, tcepa : c'est une \textbf{relation inverse}.
+
+Si le prix d'un produit diminue, la quantité demandée du produit augmente, tcepa.
+
+% -----------------------------------------------------------
+\subsection{Mouvement le long de la courbe vs déplacement de la courbe}\index{demande!changement de la quantite demandee@changement de la quantité demandée|textbf}\index{demande!deplacement de la courbe@déplacement de la courbe|textbf}
+
+Il faut distinguer deux effets bien différents sur le graphique prix-quantité :
+
+\begin{description}
+  \item[Changement de la \textbf{quantité demandée}] Provoqué par une variation du \textbf{prix du produit lui-même} : \textbf{mouvement le long} d'une courbe de demande $D$ fixe, d'un point $A\,(P_1, Q_1)$ vers un point $B\,(P_2, Q_2)$.
+  \item[Changement de la \textbf{demande}] Provoqué par une variation d'un facteur \textbf{autre que le prix du produit} (ex.\ le revenu) : \textbf{déplacement de la courbe complète}, de $D_1$ vers $D_2$, à un prix $P_1$ donné, la quantité demandée passant de $Q_1$ à $Q_2$.
+\end{description}
+
+\begin{center}
+  \FigDemandAlong \hspace{0.3cm} \FigShift{1.1}{$D_1$}{$D_2$}
+\end{center}
+
+\noindent Exemple : que se passe-t-il si le revenu des consommateurs augmente, tcepa? La courbe de demande de vêtements, de livres ou de vin se déplace vers la droite (les consommateurs achètent une plus grande quantité pour un prix inchangé).
+
+% -----------------------------------------------------------
+\subsection{Déterminants de la demande}\index{demande!determinants@déterminants|textbf}
+
+\begin{itemize}
+  \item Prix du bien
+  \item Prix des biens substituables
+  \item Prix des biens complémentaires\index{biens!complementaires@complémentaires}
+  \item Revenu des consommateurs
+  \item Anticipations de prix et de revenus\index{anticipations!demande}
+  \item Goûts et préférences des consommateurs
+  \item Conjoncture économique
+  \item Facteurs saisonniers
+  \item Autres
+\end{itemize}
+
+\noindent\idx{Biens substituts}{biens!substituts|textbf} : deux biens qui répondent au même besoin ; une hausse du prix de l'un déplace la demande de l'autre vers la droite (ex.\ les différentes formes de pâtes alimentaires). \idx{Biens inférieurs}{biens!inferieurs@inférieurs|textbf} : biens dont la demande \textit{diminue} lorsque le revenu augmente (ex.\ le Spam, le Kraft Dinner), par opposition aux \idx{biens normaux}{biens!normaux|textbf} dont la demande augmente avec le revenu (ex.\ le Big Mac).
+
+\noindent Un même bien peut être inférieur pour une personne et normal pour une autre : le Spam est un bien inférieur aux États-Unis, alors qu'à Hawaï, c'est un bien normal.
+
+\noindent Le substitut d'un bien normal n'est pas nécessairement lui-même un bien normal : la nature (normal ou inférieur) d'un bien et sa relation de substitution avec un autre bien sont deux caractéristiques indépendantes.
+
+% -----------------------------------------------------------
+\subsection{Rappel mathématique --- taux de croissance}\index{taux de croissance!formule|textbf}
+
+Le taux de croissance (ou variation en pourcentage) $g$ d'une variable $X$ entre une période initiale $0$ et une période finale $1$ :
+
+\[
+  g = \%\Delta X = \frac{X_1 - X_0}{X_0} \times 100\,\%
+\]
+
+\noindent Formule équivalente, utile pour retrouver la valeur finale à partir du taux de croissance :
+
+\[
+  X_1 = X_0 \,(1 + g)
+\]
+
+\noindent Ces formules seront utilisées tout au long de la session (calcul du PIB, de l'inflation, des élasticités, etc.).

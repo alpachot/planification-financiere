@@ -1,0 +1,247 @@
+% File: s09_2026-11-12.tex
+\setcounter{section}{8}
+
+% Diagramme DA--OA avec un seul équilibre. #1 = abscisse de l'OA_LT (Y_P).
+\newcommand{\FigADAS}[1]{%
+\begin{tikzpicture}[scale=0.6]
+  \draw[->] (0,0) -- (6.2,0) node[right]{\scriptsize $Y$};
+  \draw[->] (0,0) -- (0,4.6) node[above]{\scriptsize $P$};
+  \draw[thick,cyan!70!black] (#1,0) -- (#1,4.4) node[above]{\scriptsize $OA_{LT}$};
+  \node[below,yshift=-10pt] at (#1,0) {\scriptsize $Y_P$};
+  \path[name path=DAa] (0.3,3.9) -- (4.3,0.5);
+  \path[name path=OAa] (1.0,0.7) -- (4.4,4.0);
+  \draw[thick] (0.3,3.9) -- (4.3,0.5) node[right]{\scriptsize $DA$};
+  \draw[thick] (1.0,0.7) -- (4.4,4.0) node[right]{\scriptsize $OA_{CT}$};
+  \path[name intersections={of=DAa and OAa, by=E1}];
+  \fill (E1) circle (1.6pt);
+  \path let \p1=(E1) in coordinate (E1x) at (\x1,0) coordinate (E1y) at (0,\y1);
+  \draw[dashed,gray] (E1y) -- (E1) -- (E1x);
+  \node[left] at (E1y) {\scriptsize $P_1$};
+  \node[below,yshift=-5pt] at (E1x) {\scriptsize $Y_1$};
+\end{tikzpicture}}
+
+% Diagramme DA--OA avec un choc. #1 = déplacement horizontal de la DA,
+% #2 = déplacement horizontal de l'OA_CT (positif = vers la droite),
+% #3 = abscisse de l'OA_LT, #4,#5 = noms des deux DA, #6,#7 = noms des deux OA_CT.
+% Courbes initiales en trait plein, courbes déplacées en pointillés.
+\newcommand{\FigChoc}[7]{%
+\begin{tikzpicture}[scale=0.6]
+  \draw[->] (0,0) -- (7.0,0) node[right]{\scriptsize $Y$};
+  \draw[->] (0,0) -- (0,4.6) node[above]{\scriptsize $P$};
+  \draw[thick,cyan!70!black] (#3,0) -- (#3,4.4) node[above]{\scriptsize $OA_{LT}$};
+  \node[below,yshift=-10pt] at (#3,0) {\scriptsize $Y_P$};
+  \path[name path=DAa] (0.3,3.9) -- (4.3,0.5);
+  \path[name path=OAa] (1.0,0.7) -- (4.4,4.0);
+  \path[name path=DAb] (0.3+#1,3.9) -- (4.3+#1,0.5);
+  \path[name path=OAb] (1.0+#2,0.7) -- (4.4+#2,4.0);
+  \draw[thick] (0.3,3.9) -- (4.3,0.5) node[right]{\scriptsize $#4$};
+  \draw[thick] (1.0,0.7) -- (4.4,4.0) node[right]{\scriptsize $#6$};
+  \draw[thick,dashed] (0.3+#1,3.9) -- (4.3+#1,0.5) node[right]{\scriptsize $#5$};
+  \draw[thick,dashed] (1.0+#2,0.7) -- (4.4+#2,4.0) node[left]{\scriptsize $#7$};
+  \path[name intersections={of=DAa and OAa, by=E1}];
+  \path[name intersections={of=DAb and OAb, by=E2}];
+  \fill (E1) circle (1.6pt);
+  \fill (E2) circle (1.6pt);
+  \path let \p1=(E1) in coordinate (E1x) at (\x1,0) coordinate (E1y) at (0,\y1);
+  \path let \p1=(E2) in coordinate (E2x) at (\x1,0) coordinate (E2y) at (0,\y1);
+  \draw[dashed,gray] (E1y) -- (E1) -- (E1x);
+  \draw[dashed,gray] (E2y) -- (E2) -- (E2x);
+  \node[left] at (E1y) {\scriptsize $P_1$};
+  \node[left] at (E2y) {\scriptsize $P_2$};
+  \node[below,yshift=-5pt] at (E1x) {\scriptsize $Y_1$};
+  \node[below,yshift=-5pt] at (E2x) {\scriptsize $Y_2$};
+\end{tikzpicture}}
+
+\section{Équilibre à court terme : la demande agrégée et l'offre agrégée}
+
+La \textbf{macroéconomie} est l'étude de la performance économique d'un pays. Pour y arriver, on utilise des \textbf{indicateurs de performance}, des \textbf{modèles économiques} et des \textbf{politiques économiques}.
+
+\noindent Ici, on cherche à comprendre le comportement des agents économiques sur le \textbf{marché des biens et services}. D'un côté, les \textbf{acheteurs} (consommateurs, entreprises, gouvernements, étrangers) forment la \textbf{demande agrégée} (DA) ; de l'autre, les \textbf{producteurs} forment l'\textbf{offre agrégée} de court terme (OA\textsubscript{CT}) et de long terme (OA\textsubscript{LT}). Dans les graphiques, $Y$ est le \textbf{PIB réel} (axe horizontal) et $P$ le \textbf{niveau des prix} (axe vertical, mesuré par le déflateur).\index{marche des biens et services@marché des biens et services}
+
+\begin{center}
+\FigADAS{3.1}
+\end{center}
+\noindent \emph{L'équilibre ($P_1$, $Y_1$) se trouve à l'intersection de la DA et de l'OA\textsubscript{CT}.}
+
+% ===========================================================
+\subsection{La demande agrégée (DA)}
+
+\idx{Demande agrégée}{demande agregee (DA)@demande agrégée (DA)|textbf} : quantité demandée de biens et services par l'\textbf{ensemble des agents économiques}.
+\[
+  \text{DA} = C + I + G + EX - IM
+\]
+
+\subsubsection{Consommation $C$}\index{consommation (C)!dans la demande agregee@dans la demande agrégée}\index{taux d'interet@taux d'intérêt!effet sur C et I|textbf}
+
+Quantité demandée de biens et services par les consommateurs. Les dépenses de consommation correspondent à \textbf{presque 60\,\% du PIB canadien}.
+\[
+  C = f(\text{revenu des ménages},\ \text{taux d'intérêt},\ \text{autres facteurs})
+\]
+\begin{itemize}
+  \item \textbf{Taux d'intérêt $\uparrow$} $\Rightarrow$ coût des emprunts $\uparrow$, emprunts $\downarrow$ $\Rightarrow$ $C\downarrow$ et DA$\downarrow$ (et inversement). \textbf{Relation inverse} entre $C$ et le taux d'intérêt.
+  \item \textbf{Autres facteurs :} des consommateurs plus \textbf{optimistes} face à l'avenir consomment davantage : DA$\uparrow$.
+\end{itemize}
+
+\subsubsection{Investissement $I$}\index{investissement!dans la demande agregee@dans la demande agrégée}
+
+\[
+  I = f(\text{profits des entreprises},\ \text{taux d'intérêt},\ \text{autres facteurs})
+\]
+\begin{itemize}
+  \item \textbf{Profits $\uparrow$} $\Rightarrow$ dépenses des entreprises $\uparrow$ $\Rightarrow$ $I\uparrow$ et DA$\uparrow$ : \textbf{relation positive} entre le profit et l'investissement.
+  \item \textbf{Taux d'intérêt $\uparrow$} $\Rightarrow$ coût d'emprunt $\uparrow$, emprunts $\downarrow$ $\Rightarrow$ $I\downarrow$ et DA$\downarrow$ : \textbf{relation inverse} entre le taux d'intérêt et $I$.
+  \item \textbf{Autres facteurs :} des entreprises \textbf{pessimistes} quant à l'avenir : $I\downarrow$ et DA$\downarrow$.
+\end{itemize}
+
+\subsubsection{Dépenses gouvernementales $G$}\index{depenses gouvernementales (G)@dépenses gouvernementales (G)!dans la demande agregee@dans la demande agrégée}
+
+Pour l'instant, on suppose que $G$ est \textbf{autonome} : $G\uparrow \Rightarrow$ DA$\uparrow$ ; $G\downarrow \Rightarrow$ DA$\downarrow$.
+
+\subsubsection{Exportations nettes $EX - IM$}\index{exportations nettes!dans la demande agregee@dans la demande agrégée|textbf}
+
+\idx{Taux de change nominal}{taux de change!nominal} ($e$) canadien : prix de la devise canadienne en devise américaine (dollars américains par dollar canadien) :
+\[
+  e = \frac{\$\,\text{US}}{\$\,\text{CA}}
+\]
+\[
+  EX - IM = f(e,\ \text{prix relatifs},\ \text{PIB étranger})
+\]
+\begin{description}
+  \item[Taux de change $e$] Exemple : $e_1 = 0{,}80$ \$\,US pour 1 \$\,CA, puis $e_2 = 0{,}90$ : $e\uparrow$ est une \textbf{appréciation du \$ canadien}. Les Canadiens peuvent acheter plus de produits américains ($IM\uparrow$) ; les Américains achètent moins de produits canadiens, qui coûtent plus cher ($EX\downarrow$). Donc $(EX-IM)\downarrow$ et DA$\downarrow$.\index{appreciation du dollar canadien@appréciation du dollar canadien}
+  \item[Prix relatifs] Comparaison des prix canadiens et étrangers. Exemple : $P^{US}\downarrow$ et $P^{CA}$ stable : les produits canadiens deviennent moins intéressants ($EX\downarrow$), les produits américains plus intéressants ($IM\uparrow$) : $(EX-IM)\downarrow$ et DA$^{CA}\downarrow$.\index{prix relatifs}
+  \item[PIB étranger] $\text{PIB}^{US}\uparrow$ : les Américains sont plus riches et achètent plus de produits, \emph{domestiques} comme \emph{étrangers} : $EX^{CA}\uparrow$ et DA$^{CA}\uparrow$ ; $(EX-IM)\uparrow$ au Canada.\index{PIB!etranger@étranger}
+\end{description}
+
+\subsubsection{La courbe de DA et ses déplacements}\index{demande agregee (DA)@demande agrégée (DA)!courbe et deplacements@courbe et déplacements|textbf}
+
+La DA a une \textbf{pente négative} : quand $P$ monte, la quantité demandée $Y$ diminue (déplacement \emph{le long} de la courbe). Un changement d'un facteur \emph{autre que le prix} la \textbf{déplace}.
+
+\begin{center}
+\begin{tabular}{ll}
+  \toprule
+  \textbf{DA $\uparrow$ (vers la droite)} & \textbf{DA $\downarrow$ (vers la gauche)} \\
+  \midrule
+  $G\uparrow$ & taux d'intérêt $\uparrow$ ($C\downarrow$ et $I\downarrow$) \\
+  taux d'intérêt $\downarrow$ & appréciation du \$ CA ($e\uparrow$) \\
+  consommateurs optimistes & entreprises pessimistes \\
+  profits $\uparrow$ & $P^{\text{étranger}}\downarrow$ \\
+  PIB étranger $\uparrow$ & $G\downarrow$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+% ===========================================================
+\subsection{L'offre agrégée de court terme (OA\textsubscript{CT})}
+
+\idx{Offre agrégée de court terme}{offre agregee@offre agrégée!court terme (OACT)@court terme (OA\textsubscript{CT})|textbf} : relation entre la \textbf{quantité offerte} de biens et services et le \textbf{niveau des prix}, toutes choses égales par ailleurs. Elle est à \textbf{pente positive} : une hausse de prix incite les entreprises à hausser la production ($P_1\to P_2$ fait passer $Y_1\to Y_2$ \emph{le long} de la courbe).
+
+\noindent \textbf{Déplacements de l'OA\textsubscript{CT} :}\index{offre agregee@offre agrégée!deplacements@déplacements|textbf}\index{salaire!nominal}
+\begin{itemize}
+  \item variation du \textbf{salaire nominal} ;
+  \item variation du \textbf{prix des autres facteurs de production} ;
+  \item capital humain ; capital physique ; progrès technologique ; ressources naturelles.
+\end{itemize}
+
+\begin{description}
+  \item[OA\textsubscript{CT} $\uparrow$ (droite)] Progrès technologique $\Rightarrow$ productivité du travailleur $\uparrow$.
+  \item[OA\textsubscript{CT} $\downarrow$ (gauche)] Des travailleurs quittent massivement le marché du travail ; ou le salaire nominal augmente, donc les coûts de production augmentent.
+\end{description}
+
+% ===========================================================
+\subsection{L'offre agrégée de long terme (OA\textsubscript{LT})}\index{offre agregee@offre agrégée!long terme (OALT)@long terme (OA\textsubscript{LT})|textbf}
+
+L'OA\textsubscript{LT} représente la \textbf{capacité normale de production de l'économie}, le \idx{PIB potentiel}{PIB!potentiel|textbf} $Y_P$ : c'est une droite \textbf{verticale}. Caractéristiques :
+\begin{itemize}
+  \item chaque entreprise fonctionne à sa capacité optimale de production ;
+  \item les ressources sont pleinement utilisées (d'une façon soutenable) ;
+  \item la production à long terme dépend de la \textbf{croissance économique} (productivité, machinerie\ldots) ;
+  \item le taux de chômage est égal au \textbf{taux naturel} (environ 5 à 6\,\% au Canada).
+\end{itemize}
+
+\noindent L'OA\textsubscript{LT} se déplace \textbf{vers la droite} quand la capacité de production augmente, \textbf{vers la gauche} quand elle diminue (par exemple utilisation d'une technologie moins efficace).
+
+\subsubsection{Résumé des déplacements}
+
+\begin{center}
+\begin{tabular}{ll}
+  \toprule
+  \textbf{OA\textsubscript{CT} se déplace} & \textbf{OA\textsubscript{LT} se déplace} \\
+  \midrule
+  capital humain & capital humain \\
+  capital physique & capital physique \\
+  progrès technologique & progrès technologique \\
+  ressources naturelles & ressources naturelles \\
+  \textbf{salaire nominal} & \\
+  \textbf{prix des autres facteurs} & \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Lorsque la \textbf{capacité de production} change, les deux courbes se déplacent \textbf{ensemble}. Une variation du salaire nominal ou du prix des autres facteurs ne déplace \textbf{que} l'OA\textsubscript{CT}.
+
+% ===========================================================
+\subsection{L'équilibre de la production}\index{equilibre macroeconomique@équilibre macroéconomique|textbf}\index{ecart recessionniste@écart récessionniste|textbf}\index{ecart inflationniste@écart inflationniste|textbf}\index{plein-emploi}\index{taux de chomage@taux de chômage!naturel}
+
+L'équilibre est à l'intersection de la DA et de l'OA\textsubscript{CT}. Sa position par rapport à l'OA\textsubscript{LT} ($Y_P$) donne trois situations :
+
+\begin{center}
+\begin{tabular}{p{0.3\columnwidth}p{0.2\columnwidth}p{0.3\columnwidth}}
+  \toprule
+  \textbf{Équilibre} & \textbf{Position} & \textbf{Taux de chômage} \\
+  \midrule
+  \textbf{de chômage} (écart récessionniste) & $Y_E < Y_P$ & observé $>$ naturel \\
+  \textbf{de suremploi} (écart inflationniste) & $Y_E > Y_P$ & observé $<$ naturel \\
+  \textbf{de plein-emploi} & $Y_E = Y_P$ & observé $=$ naturel \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\FigADAS{3.1}\hfill\FigADAS{1.6}\hfill\FigADAS{2.35}
+\end{center}
+\noindent \emph{Dans l'ordre : écart récessionniste ($Y_1 < Y_P$), écart inflationniste ($Y_1 > Y_P$), plein-emploi ($Y_1 = Y_P$).}
+
+% ===========================================================
+\subsection{Chocs d'offre et de demande}\index{choc!d'offre|textbf}\index{choc!de demande|textbf}
+
+Les \textbf{chocs conjoncturels} modifient le PIB réel et le niveau des prix d'équilibre ($P_E$, $Y_E$) :
+
+\begin{center}
+\begin{tabular}{lcc}
+  \toprule
+  \textbf{Choc} & $P_E$ & $Y_E$ \\
+  \midrule
+  DA $\uparrow$ & $\uparrow$ & $\uparrow$ \\
+  DA $\downarrow$ & $\downarrow$ & $\downarrow$ \\
+  OA\textsubscript{CT} $\uparrow$ & $\downarrow$ & $\uparrow$ \\
+  OA\textsubscript{CT} $\downarrow$ & $\uparrow$ & $\downarrow$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Hausse des dépenses de consommation}
+
+La DA se déplace vers la droite : $P_E\uparrow$ et $Y_E\uparrow$ (l'équilibre reste à gauche de $Y_P$).
+\begin{center}
+\FigChoc{1.4}{0}{3.6}{DA_1}{DA_2}{OA_{CT}}{}
+\end{center}
+
+\subsubsection{Hausse des dépenses gouvernementales et retour au plein-emploi}\index{plein-emploi!retour par les politiques}
+
+$G\uparrow \Rightarrow$ DA$\uparrow$. Partant d'un équilibre de chômage, la hausse de $G$ peut ramener l'économie \textbf{au plein-emploi} (nouvel équilibre sur l'OA\textsubscript{LT}), avec un prix plus élevé ($P_2 > P_1$).
+\begin{center}
+\FigChoc{1.55}{0}{3.1}{DA_1}{DA_2}{OA_{CT}}{}
+\end{center}
+
+\noindent \textbf{Le retour vers le plein-emploi par les politiques macroéconomiques :}\index{politique budgetaire@politique budgétaire}\index{politique monetaire@politique monétaire}
+\begin{itemize}
+  \item \textbf{politique budgétaire} : $\Delta G$, ou $\Delta$ impôts, ou $\Delta$ transferts ;
+  \item \textbf{politique monétaire} : $\Delta$ taux d'intérêt.
+\end{itemize}
+
+\subsubsection{Hausse des coûts de production}\index{couts de production@coûts de production!offre agregee@offre agrégée}\index{stagflation}
+
+L'OA\textsubscript{CT} se déplace vers la \textbf{gauche} : $P_E\uparrow$ et $Y_E\downarrow$. C'est la \textbf{stagflation} (inflation et chômage en même temps).
+\begin{center}
+\FigChoc{0}{-1.0}{3.8}{DA}{}{OA_{CT1}}{OA_{CT2}}
+\end{center}

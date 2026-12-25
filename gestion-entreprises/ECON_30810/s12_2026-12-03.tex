@@ -1,0 +1,222 @@
+% File: s12_2026-12-03.tex
+\setcounter{section}{11}
+
+% Marché des changes du dollar canadien.
+% #1 = déplacement horizontal de la demande, #2 = déplacement horizontal de
+% l'offre (positif = droite, 0 = immobile), #3 = légende.
+\newcommand{\FigTauxChange}[3]{%
+\begin{tikzpicture}[scale=0.5]
+  \pgfmathsetmacro{\dD}{#1}\pgfmathsetmacro{\dS}{#2}
+  \pgfmathsetmacro{\xn}{(6+\dD+\dS)/2}\pgfmathsetmacro{\pn}{(6+\dD-\dS)/2}
+  \draw[->] (0,0) -- (6.6,0) node[below]{\scriptsize \$\,CA};
+  \draw[->] (0,0) -- (0,5.5) node[above]{\scriptsize $e$};
+  \draw[thick] (1.2,4.8) -- (4.8,1.2) node[below,inner sep=2pt]{\scriptsize $D\ifdim\dD pt=0pt\else_1\fi$};
+  \draw[thick] (1.2,1.2) -- (4.8,4.8) node[above,inner sep=2pt]{\scriptsize $O\ifdim\dS pt=0pt\else_1\fi$};
+  \ifdim\dD pt=0pt\else
+    \draw[thick,dashed] ({1.2+\dD},4.8) -- ({4.8+\dD},1.2) node[below,inner sep=2pt]{\scriptsize $D_2$};
+    \draw[->,blue!70!black,thick] (4.0,2.0) -- ({4.0+\dD},2.0);
+  \fi
+  \ifdim\dS pt=0pt\else
+    \draw[thick,dashed] ({1.2+\dS},1.2) -- ({4.8+\dS},4.8) node[above,inner sep=2pt]{\scriptsize $O_2$};
+    \draw[->,blue!70!black,thick] (4.1,4.1) -- ({4.1+\dS},4.1);
+  \fi
+  \fill (3,3) circle (1.8pt) (\xn,\pn) circle (1.8pt);
+  \draw[dashed,gray] (0,3) -- (3,3) -- (3,0);
+  \draw[dashed,gray] (0,\pn) -- (\xn,\pn) -- (\xn,0);
+  \node[left] at (0,3) {\scriptsize $e_1$};
+  \pgfmathparse{abs(\pn-3)>0.05 ? 1 : 0}\ifnum\pgfmathresult=1 \node[left] at (0,\pn) {\scriptsize $e_2$};\fi
+  \node at (3.2,-1.5) {\scriptsize\bfseries #3};
+\end{tikzpicture}}
+
+\section{Le marché des changes et la balance des paiements}
+
+% ===========================================================
+\subsection{La balance des paiements}
+
+\idx{Balance des paiements}{balance des paiements|textbf} : état comptable qui enregistre \textbf{toutes les transactions entre les habitants d'un pays et ceux du reste du monde}. Elle comprend deux grands comptes.
+
+\subsubsection{Le compte courant}\index{compte courant|textbf}
+
+\begin{description}
+  \item[Balance commerciale] Les opérations sur les \textbf{biens}.\index{balance commerciale|textbf}
+  \item[Balance des services] Les \textbf{services} et les \textbf{revenus de placements}.\index{balance des services|textbf}
+  \item[Balance des transferts] Les \textbf{transferts courants}.\index{balance des transferts|textbf}
+\end{description}
+
+\subsubsection{Le compte capital et financier}\index{compte capital et financier|textbf}
+
+\begin{description}
+  \item[Investissements directs] \textbf{Prise de contrôle} d'une entreprise par une entreprise étrangère. \emph{Ex. :} une chaîne de pharmacies canadienne achète une chaîne américaine.\index{investissement!direct|textbf}
+  \item[Investissements de portefeuille] \textbf{Prise de participation} dans une autre entreprise. \emph{Ex. :} la Banque de Montréal achète des actions d'une compagnie mexicaine.\index{investissement!de portefeuille|textbf}
+  \item[Transactions de la Banque du Canada] Ventes ou achats de \textbf{devises étrangères} pour influencer le taux de change.\index{Banque du Canada!marche des changes@marché des changes}
+\end{description}
+
+\noindent \textbf{Autre présentation} (exercice 12.1.1) : « biens et services » forment un poste, les \textbf{revenus de placements} un autre, et les \textbf{réserves officielles internationales} sont isolées du compte financier.
+
+\subsubsection{Quelques transactions courantes}\index{balance des paiements!exemples de transactions}
+
+Une \textbf{recette} (entrée de fonds au Canada) crée une \emph{demande} de \$\,CA ; un \textbf{paiement} (sortie de fonds) crée une \emph{offre} de \$\,CA.
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.47\columnwidth}>{\raggedright\arraybackslash}p{0.22\columnwidth}p{0.18\columnwidth}}
+  \toprule
+  \textbf{Transaction} & \textbf{Poste} & \textbf{Flux} \\
+  \midrule
+  Exportation de sirop d'érable canadien & biens & recette (D) \\
+  Importation de vin australien & biens & paiement (O) \\
+  Voyage avec une compagnie aérienne étrangère & services & paiement (O) \\
+  Dividendes reçus d'une entreprise britannique & revenus de placements & recette (D) \\
+  Un Américain reçoit des intérêts de son compte canadien & revenus de placements & paiement (O) \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+% ===========================================================
+\subsection{Le marché des changes}\index{marche des changes@marché des changes|textbf}
+
+\idx{Taux de change}{taux de change|textbf} : valeur d'une monnaie exprimée en termes d'une autre monnaie. Il est fixé sur le \textbf{marché des changes}, par la demande et l'offre de la monnaie.
+
+Dans le cours, $e$ est la \textbf{quantité de \$\,US nécessaire pour acheter 1\,\$\,CA} :
+\[
+  e = \frac{\$\,\text{US}}{1\ \$\,\text{CA}}
+  \qquad \text{ex. : } e = 0{,}80 \;\Rightarrow\; 80\,\text{¢ US} = 1\ \$\,\text{CA}
+\]
+
+\begin{description}
+  \item[Appréciation] $e \uparrow$ : le dollar canadien vaut plus de \$\,US.\index{appreciation du dollar canadien@appréciation du dollar canadien|textbf}
+  \item[Dépréciation] $e \downarrow$ : le dollar canadien vaut moins de \$\,US.\index{depreciation du dollar canadien@dépréciation du dollar canadien|textbf}
+\end{description}
+
+\subsubsection{D'où viennent la demande et l'offre}\index{marche des changes@marché des changes!demande et offre|textbf}
+
+\begin{center}
+\small
+\begin{tabular}{cc}
+  \toprule
+  \textbf{Exportations vers les É.-U.} & \textbf{Importations des É.-U.} \\
+  \midrule
+  $\approx$ demande de produits canadiens & $\approx$ demande de produits américains \\
+  $\approx$ \textbf{demande de \$\,CA} & $\approx$ \textbf{offre de \$\,CA} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+L'\textbf{équilibre} est la rencontre de la demande (décroissante) et de l'offre (croissante) de dollars canadiens : il détermine le taux de change. Axes : $e$ en ordonnée, quantité de \$\,CA en abscisse.\index{marche des changes@marché des changes!equilibre@équilibre}
+
+% ===========================================================
+\subsection{Les fluctuations du taux de change}\index{taux de change!fluctuations|textbf}
+
+\textbf{Méthode :} (1) qui doit acheter ou vendre des \$\,CA ? (2) quelle courbe se déplace, et dans quel sens ? (3) lire le nouveau $e$.
+
+\begin{center}
+\small
+\begin{tabular}{p{0.48\columnwidth}ccl}
+  \toprule
+  \textbf{Événement} & \textbf{D} & \textbf{O} & $e$ \\
+  \midrule
+  Les Canadiens achètent moins de produits américains & 0 & $-$ & $\uparrow$ appréc. \\
+  Forte croissance aux États-Unis (PIB réel américain $\uparrow$) & $+$ & 0 & $\uparrow$ appréc. \\
+  Dividendes versés à un Américain par une compagnie canadienne & 0 & $+$ & $\downarrow$ dépréc. \\
+  Baisse des taux d'intérêt canadiens & $-$ & $+$ & $\downarrow$ dépréc. \\
+  Inflation plus forte au Canada qu'aux États-Unis & $-$ & $+$ & $\downarrow$ dépréc. \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\FigTauxChange{0}{-1.2}{Importations $\downarrow$}\hfill\FigTauxChange{1.2}{0}{Croissance aux É.-U.}
+
+\medskip
+\FigTauxChange{0}{1.2}{Dividendes versés}\hfill\FigTauxChange{-0.9}{0.9}{Taux $\downarrow$ ou inflation $\uparrow$}
+\end{center}
+
+\noindent \textbf{Les mécanismes :}
+\begin{itemize}
+  \item \textbf{Croissance américaine :} les Américains sont plus riches et achètent davantage de produits canadiens.\index{croissance economique@croissance économique!etrangere et taux de change@étrangère et taux de change}
+  \item \textbf{Taux d'intérêt canadiens $\downarrow$} (politique monétaire expansionniste) : les placements canadiens deviennent moins intéressants et les placements américains plus intéressants.\index{taux d'interet@taux d'intérêt!effet sur le taux de change}
+  \item \textbf{Inflation plus forte au Canada :} les produits canadiens deviennent moins intéressants et les produits américains plus intéressants.\index{inflation!effet sur le taux de change}
+\end{itemize}
+
+Les situations inverses produisent les effets inverses. Un événement qui touche \textbf{les deux courbes} en sens opposés fixe le sens de $e$, mais pas celui de la quantité échangée.
+
+% ===========================================================
+\subsection{Les interventions de la banque centrale}\index{taux de change!intervention|textbf}\index{reserves de devises@réserves de devises|textbf}
+
+$e_1$ est le taux actuel, $e_2$ le taux désiré. La banque centrale dispose de \textbf{deux moyens} : agir directement sur le marché des changes, ou modifier les taux d'intérêt.
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.22\columnwidth}*{2}{>{\raggedright\arraybackslash}p{0.32\columnwidth}}}
+  \toprule
+  & \textbf{Faire déprécier} ($e_2 < e_1$) & \textbf{Faire apprécier} ($e_2 > e_1$) \\
+  \midrule
+  \textbf{Marché des changes} & \textbf{vendre} des \$\,CA : O $\uparrow$ & \textbf{acheter} des \$\,CA : D $\uparrow$ \\
+  Réserves de devises & augmentent (devises reçues) & diminuent (devises utilisées) \\
+  \midrule
+  \textbf{Taux d'intérêt} & \textbf{baisser} (politique expansionniste) : D $\downarrow$, O $\uparrow$ & \textbf{hausser} (politique restrictive) : D $\uparrow$, O $\downarrow$ \\
+  Placements canadiens & moins rentables & plus rentables \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\begin{minipage}{\columnwidth}
+\centering
+{\small\textbf{Achat ou vente de \$\,CA}}
+
+\FigTauxChange{0}{1.2}{Dépréciation : vente}\hfill\FigTauxChange{1.2}{0}{Appréciation : achat}
+
+\medskip
+{\small\textbf{Taux d'intérêt}}
+
+\FigTauxChange{-0.9}{0.9}{Dépréciation : baisse}\hfill\FigTauxChange{0.9}{-0.9}{Appréciation : hausse}
+\end{minipage}
+
+% ===========================================================
+\subsection{Compléments tirés des exercices}
+
+\noindent \emph{Notions absentes des diapositives, mais utilisées dans la série d'exercices de la séance 12.}
+
+\subsubsection{La parité des pouvoirs d'achat (PPA)}\index{parite des pouvoirs d'achat (PPA)@parité des pouvoirs d'achat (PPA)|textbf}
+
+Un même bien devrait coûter le même prix dans les deux pays, une fois converti dans la même monnaie :
+\[
+  e_{PPA} = \frac{\text{prix aux États-Unis (\$\,US)}}{\text{prix au Canada (\$\,CA)}}
+\]
+\begin{itemize}
+  \item $e < e_{PPA}$ : le \$\,CA est \textbf{sous-évalué} (il devrait s'apprécier) ; $e > e_{PPA}$ : il est \textbf{surévalué}.
+  \item La monnaie du pays à \textbf{plus forte inflation se déprécie}.
+\end{itemize}
+\emph{Exemple :} un ordinateur vaut 1\,350\,\$\,US ou 1\,450\,\$\,CA, et $e = 0{,}80$.
+\[
+  e_{PPA} = \frac{1\,350}{1\,450} \simeq 0{,}93 > 0{,}80 \;\Rightarrow\; \$\,\text{CA sous-évalué}
+\]
+\textbf{Attention :} le sens se lit selon l'unité. Si le taux est en \emph{unités locales par \$\,US} (indice Big Mac), un taux observé \textbf{supérieur} au taux PPA signale une devise \textbf{sous-évaluée}.\index{indice Big Mac}
+
+\subsubsection{Change flexible ou fixe}
+
+\begin{description}
+  \item[Flexible] $e$ est déterminé par le marché. Il joue un rôle de \textbf{stabilisateur} : si la demande étrangère baisse, la monnaie se déprécie et soutient les exportations nettes.\index{regime de change@régime de change!flexible|textbf}
+  \item[Fixe] La banque centrale maintient $e$ par ses interventions. Si l'offre de sa monnaie dépasse la demande à ce taux, la monnaie est \textbf{surévaluée} (elle doit en acheter) ; dans le cas inverse, elle est \textbf{sous-évaluée} (elle doit en vendre). La politique monétaire ne peut plus servir à un autre objectif, comme l'inflation.\index{regime de change@régime de change!fixe|textbf}
+\end{description}
+
+\subsubsection{Anticipations}\index{anticipations!taux de change|textbf}
+
+Une \textbf{appréciation anticipée} augmente la demande de \$\,CA et réduit son offre : la monnaie s'apprécie \textbf{immédiatement}. L'inverse vaut pour une dépréciation anticipée.
+
+\subsubsection{Effets d'une appréciation}\index{appreciation du dollar canadien@appréciation du dollar canadien!effets sur l'economie@effets sur l'économie}
+
+Exportations $\downarrow$ et importations $\uparrow$ : les exportations nettes baissent (DA vers la gauche). Les intrants importés coûtent moins cher (OA\textsubscript{CT} vers la droite). Les prix baissent ; l'effet sur le PIB réel est incertain.
+
+\subsubsection{Deux identités comptables}\index{balance des paiements!identite comptable@identité comptable|textbf}\index{investissement!financement|textbf}\index{epargne@épargne}
+
+La balance des paiements est \textbf{nulle} :
+\[
+  \text{courant} + \text{capital} + \text{financier} + \text{réserves} + \text{divergence} = 0
+\]
+(des réserves de signe négatif indiquent que le pays a \emph{acquis} des devises).
+
+L'investissement privé est financé par l'épargne privée ($E = Y - T - C$), l'épargne publique et l'étranger :
+\[
+  I = E + (T - G) + (IM - EX)
+\]

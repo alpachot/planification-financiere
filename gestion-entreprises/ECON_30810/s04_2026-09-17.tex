@@ -1,0 +1,228 @@
+% File: s04_2026-09-17.tex
+\setcounter{section}{3}
+
+% ===========================================================
+% Graphiques de la séance. Toutes les intersections sont calculées par la
+% bibliothèque tikz "intersections" pour tomber exactement sur les courbes.
+
+% Prix plafond : P_plafond < P1 coupe O au point 3 (Q3) et D au point 4 (Q4).
+% #1 = 0 (seul), 1 (remède : hausse de l'offre), 2 (remède : baisse de la demande).
+\newcommand{\FigPlafond}[1]{%
+\begin{tikzpicture}[scale=0.62]
+  \draw[->] (0,0) -- (5.2,0) node[right]{\scriptsize $Q$};
+  \draw[->] (0,0) -- (0,4.3) node[above]{\scriptsize $P$};
+  \coordinate (Oa) at (0.4,0.4);
+  \coordinate (Ob) at (3.6,3.9);
+  \coordinate (Da) at (0.4,3.7);
+  \coordinate (Db) at (3.8,0.4);
+  \path[name path=Op] (Oa) -- (Ob);
+  \path[name path=Dp] (Da) -- (Db);
+  \path[name intersections={of=Op and Dp, by=E1}];
+  \path[name path=Hp] (0,1.5) -- (5.2,1.5);
+  \path[name intersections={of=Hp and Op, by=Pt3}];
+  \path[name intersections={of=Hp and Dp, by=Pt4}];
+  \draw[thick] (Oa) -- (Ob) node[right]{\scriptsize $O$};
+  \draw[thick] (Da) -- (Db) node[right]{\scriptsize $D$};
+  \draw[thick,BrickRed] (0,1.5) -- (4.6,1.5) node[right,scale=0.8]{\scriptsize $P_{\text{plafond}}$};
+  \draw[dashed] let \p1=(E1) in (0,\y1) -- (E1) -- (\x1,0);
+  \path let \p1=(E1) in node[left,scale=0.8] at (0,\y1) {\scriptsize $P_1$};
+  \path let \p1=(E1) in node[below,scale=0.8] at (\x1,0) {\scriptsize $Q_1$};
+  \draw[dashed] let \p1=(Pt3) in (Pt3) -- (\x1,0) node[below,scale=0.8]{\scriptsize $Q_3$};
+  \draw[dashed] let \p1=(Pt4) in (Pt4) -- (\x1,0) node[below,scale=0.8]{\scriptsize $Q_4$};
+  \ifcase#1
+    \draw[<->,thick,BrickRed] ($(Pt3)+(0,-0.3)$) -- ($(Pt4)+(0,-0.3)$) node[midway,below,scale=0.65]{\scriptsize pénurie};
+  \or
+    \path let \p3=(Pt3), \p4=(Pt4) in coordinate (O2a) at ($(Oa)+(\x4-\x3,0)$);
+    \path let \p3=(Pt3), \p4=(Pt4) in coordinate (O2b) at ($(Ob)+(\x4-\x3,0)$);
+    \draw[dashed,thick] (O2a) -- (O2b) node[right]{\scriptsize $O_2$};
+    \path[name path=O2p] (O2a) -- (O2b);
+    \path[name path=Fl] (0,2.9) -- (5.2,2.9);
+    \path[name intersections={of=Fl and Op, by=F1}];
+    \path[name intersections={of=Fl and O2p, by=F2}];
+    \draw[->,thick,BrickRed] (F1) -- (F2);
+  \or
+    \path let \p3=(Pt3), \p4=(Pt4) in coordinate (D2a) at ($(Da)-(\x4-\x3,0)$);
+    \path let \p3=(Pt3), \p4=(Pt4) in coordinate (D2b) at ($(Db)-(\x4-\x3,0)$);
+    \begin{scope}
+      \clip (0,0) rectangle (5.2,4.3);
+      \draw[dashed,thick] (D2a) -- (D2b);
+    \end{scope}
+    \node[right] at ($(D2a)!0.25!(D2b)$) {\scriptsize $D_2$};
+    \path[name path=D2p] (D2a) -- (D2b);
+    \path[name path=Fl] (0,0.9) -- (5.2,0.9);
+    \path[name intersections={of=Fl and Dp, by=F1}];
+    \path[name intersections={of=Fl and D2p, by=F2}];
+    \draw[->,thick,BrickRed] (F1) -- (F2);
+  \fi
+  \fill (E1) circle (1.3pt);
+  \fill (Pt3) circle (1.3pt) node[above left,scale=0.85]{\scriptsize 3};
+  \fill (Pt4) circle (1.3pt) node[above right,scale=0.85]{\scriptsize 4};
+\end{tikzpicture}}
+
+% Taxe unitaire : O1 est décalée vers le haut du montant de la taxe (#3) pour
+% donner O2. D va de #1 à #2. E1 = (Q1,P1), E2 = (Q2,P2), et P3 est lu sur O1
+% à la quantité Q2 (ce que garde le producteur). #4 : 0 = simple,
+% 1 = recette fiscale ombrée (taxe x Q2), 2 = demande verticale (Q1 = Q2,
+% P3 = P1). #5 : échelle.
+\newcommand{\FigTaxe}[5]{%
+\begin{tikzpicture}[scale=#5]
+  \draw[->] (0,0) -- (5.2,0) node[right]{\scriptsize $Q$};
+  \draw[->] (0,0) -- (0,4.6) node[above]{\scriptsize $P$};
+  \coordinate (Oa) at (0.4,0.3);
+  \coordinate (Ob) at (3.9,3.3);
+  \coordinate (O2a) at ($(Oa)+(0,#3)$);
+  \coordinate (O2b) at ($(Ob)+(0,#3)$);
+  \coordinate (Da) at #1;
+  \coordinate (Db) at #2;
+  \path[name path=Op] (Oa) -- (Ob);
+  \path[name path=O2p] (O2a) -- (O2b);
+  \path[name path=Dp] (Da) -- (Db);
+  \path[name intersections={of=Op and Dp, by=E1}];
+  \path[name intersections={of=O2p and Dp, by=E2}];
+  \path let \p1=(E2) in coordinate (E2bas) at (\x1,0);
+  \path[name path=V2] (E2) -- (E2bas);
+  \path[name intersections={of=V2 and Op, by=E3}];
+  \ifnum#4=1
+    \fill[BrickRed!15] let \p2=(E2), \p3=(E3) in (0,\y3) rectangle (\x2,\y2);
+  \fi
+  \draw[thick] (Oa) -- (Ob) node[right]{\scriptsize $O_1$};
+  \draw[thick] (O2a) -- (O2b) node[right]{\scriptsize $O_2$};
+  \draw[thick] (Da) -- (Db) node[right]{\scriptsize $D$};
+  \draw[dashed] let \p1=(E2) in (0,\y1) -- (E2) -- (\x1,0);
+  \draw[<->,thick,BrickRed] (E3) -- (E2) node[pos=0,below right,xshift=-2pt,scale=0.85]{\scriptsize taxe};
+  \path let \p1=(E2) in node[left,scale=0.85] at (0,\y1) {\scriptsize $P_2$};
+  \ifnum#4=2
+    \draw[dashed] let \p1=(E1) in (0,\y1) -- (E1);
+    \path let \p1=(E1) in node[left,scale=0.85] at (0,\y1) {\scriptsize $P_1$};
+    \path let \p1=(E1) in node[below,scale=0.85] at (\x1,0) {\scriptsize $Q_1=Q_2$};
+  \else
+    \draw[dashed] let \p1=(E1) in (0,\y1) -- (E1) -- (\x1,0);
+    \draw[dashed] let \p1=(E3) in (0,\y1) -- (E3);
+    \path let \p1=(E1) in node[left,scale=0.85] at (0,\y1) {\scriptsize $P_1$};
+    \path let \p1=(E3) in node[left,scale=0.85] at (0,\y1) {\scriptsize $P_3$};
+    \path let \p1=(E1) in node[below right,xshift=-3pt,scale=0.85] at (\x1,0) {\scriptsize $Q_1$};
+    \path let \p1=(E2) in node[below left,xshift=3pt,scale=0.85] at (\x1,0) {\scriptsize $Q_2$};
+    \fill (E3) circle (1.3pt);
+  \fi
+  \fill (E1) circle (1.3pt);
+  \fill (E2) circle (1.3pt);
+\end{tikzpicture}}
+
+\section{Interventions de l'État}
+
+% -----------------------------------------------------------
+\subsection{Prix plafond}
+
+\idx{Prix plafond}{prix plafond|textbf} : prix \textbf{maximum} fixé pour un produit, initialement pour aider les \textbf{consommateurs}.
+\[
+  P_{\text{plafond}} < \text{Prix d'équilibre}
+\]
+
+\noindent \textbf{Exemples :} contrôle des loyers, droits de scolarité, système de santé.\index{controle des loyers@contrôle des loyers}
+
+\noindent \textbf{Conséquence.} Comme $P_{\text{plafond}}$ est sous le prix d'équilibre, la quantité demandée excède la quantité offerte : il apparaît une \textbf{pénurie}.\index{penurie@pénurie!prix plafond|textbf}
+\[
+  Q_{\text{demandée}} > Q_{\text{offerte}}
+\]
+
+\begin{center}
+  \FigPlafond{0}
+\end{center}
+
+\noindent \textbf{Pour réduire la pénurie :}
+\begin{itemize}
+  \item \textbf{augmenter l'offre} (déplacement de $O$ vers la droite) ;
+  \item \textbf{diminuer la demande} (déplacement de $D$ vers la gauche).
+\end{itemize}
+\begin{center}
+  \FigPlafond{1} \hspace{0.2cm} \FigPlafond{2}
+\end{center}
+
+\noindent Dans les deux cas, l'écart entre quantité offerte et quantité demandée, au prix plafond fixe, se résorbe.
+
+% -----------------------------------------------------------
+\subsection{Prix plancher}
+
+\idx{Prix plancher}{prix plancher|textbf} : prix \textbf{minimum} fixé pour un produit, initialement pour aider les \textbf{producteurs}.
+\[
+  P_{\text{plancher}} > \text{Prix d'équilibre}
+\]
+
+\noindent \textbf{Exemples :} lait, sirop d'érable, volailles.
+
+\noindent \textbf{Conséquence.} Comme $P_{\text{plancher}}$ est au-dessus du prix d'équilibre, la quantité offerte excède la quantité demandée : il apparaît un \textbf{surplus}.\index{surplus!prix plancher|textbf}
+\[
+  Q_{\text{offerte}} > Q_{\text{demandée}}
+\]
+
+\noindent \textbf{Pour réduire le surplus :} un \idx{quota de production}{quota de production|textbf}, c'est-à-dire une limite imposée à la production, ce qui revient à réduire l'offre. \textbf{Problème :} le prix élevé imposé par le plancher persiste dans certains secteurs --- le quota règle le surplus physique, pas nécessairement le prix payé.
+
+\subsubsection{Cas particulier --- le salaire minimum}
+
+Le \idx{salaire minimum}{salaire minimum|textbf} est un prix plancher appliqué au marché du travail ($L$ = \textit{labor} = travailleur) :\index{chomage@chômage!et salaire minimum}\index{marche du travail@marché du travail}
+\begin{description}
+  \item[$D_L$] demande de travailleurs, provient des \textbf{entreprises} ;
+  \item[$O_L$] offre de travailleurs, provient des \textbf{travailleurs}.
+\end{description}
+
+\noindent Au salaire d'équilibre $S_1$, le marché est en équilibre : il n'y a pas de chômage dû au salaire minimum. Au niveau du salaire minimum (au-dessus de $S_1$), $O_L > D_L$ :
+\[
+  \textbf{surplus = chômage}
+\]
+
+% -----------------------------------------------------------
+\subsection{Taxation}
+
+Pour simplifier l'analyse, on considère une \idx{taxe unitaire}{taxe unitaire|textbf} sur la production : un montant fixe prélevé par unité vendue. Trois questions à se poser : quel est le nouveau prix~? la nouvelle quantité~? qui absorbe la taxe~?
+
+\subsubsection{Effet sur le marché}\index{taxe unitaire!effet sur le marche@effet sur le marché}
+
+Une taxe unitaire déplace la courbe d'offre \textbf{vers le haut}, exactement du montant de la taxe : $O_1 \to O_2$. Le nouvel équilibre se situe à $(P_2, Q_2)$, avec $Q_2 < Q_1$ (l'ancien équilibre) et $P_2 > P_1$.
+
+\begin{center}
+  \FigTaxe{(0.4,4.2)}{(4.4,0.3)}{1.5}{1}{0.85}\\[2pt]
+  {\scriptsize Zone ombrée : recette fiscale $=$ taxe $\times\, Q_2$}
+\end{center}
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Agent & Avant la taxe & Après la taxe & Variation \\
+\midrule
+Consommateur paye & $P_1$ & $P_2$ & $P_2 - P_1$ \\
+Producteur reçoit & $P_1$ & $P_2$ & --- \\
+Producteur garde & $P_1$ & $P_2 - \text{taxe} = P_3$ & $P_1 - P_3$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Le montant de la taxe se répartit donc entre l'acheteur (qui paie $P_2-P_1$ de plus) et le vendeur (qui reçoit net $P_1-P_3$ de moins) :
+\[
+  \text{taxe unitaire} = P_2 - P_3
+\]
+
+\noindent \textbf{Recette fiscale :}\index{recette fiscale|textbf}
+\[
+  \text{Recette fiscale} = \text{taxe unitaire} \times Q_{\text{vendue}}
+\]
+
+\subsubsection{Incidence de la taxe et élasticité}\index{taxe unitaire!incidence|textbf}\index{elasticite@élasticité!incidence d'une taxe}
+
+L'\textbf{incidence} de la taxe (qui l'absorbe réellement) dépend des élasticités relatives de l'offre et de la demande.
+
+\begin{description}
+  \item[Cas limite : demande parfaitement inélastique.] La quantité d'équilibre ne change pas ; toute la hausse de prix ($P_2-P_1$) est répercutée sur l'acheteur. \textbf{Le consommateur absorbe toute la taxe.}
+  \item[Cas général : demande plus inélastique que l'offre.] Le consommateur paie $(P_2-P_1)$ de la taxe, le producteur paie $(P_1-P_3)$ ; comme la demande est plus inélastique, $(P_2-P_1) > (P_1-P_3)$.
+\end{description}
+
+\begin{center}
+  \FigTaxe{(2.4,4.4)}{(2.4,0.2)}{1.5}{2}{0.72} \hspace{0.1cm} \FigTaxe{(1.2,4.4)}{(3.3,0.2)}{1.5}{0}{0.72}\\[2pt]
+  {\scriptsize \hspace{0.2cm} Demande parfaitement inélastique \hspace{1.2cm} Demande plus inélastique que l'offre}
+\end{center}
+
+\noindent \textbf{Résumé :}
+\begin{itemize}
+  \item Plus la \textbf{demande} est inélastique, plus le \textbf{consommateur} absorbe une grande portion de la taxe.
+  \item Plus l'\textbf{offre} est inélastique, plus le \textbf{producteur} absorbe une grande portion de la taxe.
+  \item \textbf{Inélastique = signe de faiblesse} face à la taxe : le côté du marché le moins sensible au prix ne peut pas ``s'échapper'' en réduisant sa quantité, donc il absorbe davantage la taxe.
+\end{itemize}

@@ -7,8 +7,8 @@
 % ---------------------------------------------------------------
 % Encodage et langue
 % ---------------------------------------------------------------
-\usepackage{fontspec}
-\usepackage[french]{babel}
+\RequirePackage{fontspec}
+\RequirePackage[french]{babel}
 
 % ---------------------------------------------------------------
 % Police
@@ -27,42 +27,42 @@
 % ---------------------------------------------------------------
 % Mathématiques
 % ---------------------------------------------------------------
-\usepackage{amsmath}
-\usepackage{amssymb}
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
 
 % ---------------------------------------------------------------
 % Tableaux
 % ---------------------------------------------------------------
-%\usepackage{array}
-\usepackage{tabularx}
-\usepackage{ragged2e} % Pour la commande \justifying
+%\RequirePackage{array}
+\RequirePackage{tabularx}
+\RequirePackage{ragged2e} % Pour la commande \justifying
 %\keepXColumns          % conserve le comportement des colonnes X
-\usepackage{booktabs}% \toprule, \midrule, \bottomrule
-%\usepackage{multirow}% \multirow
-%\usepackage{makecell}% \makecell[alignement]{contenu}
+\RequirePackage{booktabs}% \toprule, \midrule, \bottomrule
+%\RequirePackage{multirow}% \multirow
+%\RequirePackage{makecell}% \makecell[alignement]{contenu}
 
 % ---------------------------------------------------------------
 % Mise en page
 % ---------------------------------------------------------------
-\usepackage[letterpaper, margin=0.2in, includeheadfoot]{geometry}
+\RequirePackage[letterpaper, margin=0.2in, includeheadfoot]{geometry}
 %\geometry{showframe}
 %\setlength{\headsep}{6pt}
 \newlength{\headsepreduction}
 \setlength{\headsepreduction}{10pt}
 \addtolength{\headsep}{-\headsepreduction}
 \addtolength{\textheight}{\headsepreduction}
-\usepackage{setspace}% \onehalfspacing \doublespacing \setstretch{1.05}
-%\usepackage{layout}%\layout
+\RequirePackage{setspace}% \onehalfspacing \doublespacing \setstretch{1.05}
+%\RequirePackage{layout}%\layout
 
 % ---------------------------------------------------------------
 % Micro-typographie
 % ---------------------------------------------------------------
-\usepackage{microtype}
+\RequirePackage{microtype}
 
 % ---------------------------------------------------------------
 % Titres de sections
 % ---------------------------------------------------------------
-\usepackage{titlesec}
+\RequirePackage{titlesec}
 % {before}{after}{indent}
 \titlespacing*{\section}{0pt}{6pt}{2pt}
 \titlespacing*{\subsection}{0pt}{4pt}{1pt}
@@ -71,18 +71,18 @@
 % ---------------------------------------------------------------
 % Colonnes
 % ---------------------------------------------------------------
-\usepackage{multicol}% disponible pour usage ponctuel si besoin
+\RequirePackage{multicol}% disponible pour usage ponctuel si besoin
 
 % ---------------------------------------------------------------
 % Espacement entre paragraphes
 % ---------------------------------------------------------------
-\usepackage{parskip}
+\RequirePackage{parskip}
 \setlength{\parskip}{2pt}
 
 % ---------------------------------------------------------------
 % Listes
 % ---------------------------------------------------------------
-\usepackage{enumitem}
+\RequirePackage{enumitem}
 \setlist{noitemsep, topsep=0pt, partopsep=0pt}
 \setlist[itemize,1]{label=\textbullet}
 \setlist[itemize,2]{label=\textbullet}
@@ -91,13 +91,13 @@
 % ---------------------------------------------------------------
 % Outils divers
 % ---------------------------------------------------------------
-\usepackage{caption}
-%\usepackage{lipsum}
+\RequirePackage{caption}
+%\RequirePackage{lipsum}
 
 % ---------------------------------------------------------------
 % Couleurs
 % ---------------------------------------------------------------
-\usepackage[dvipsnames,table]{xcolor}
+\RequirePackage[dvipsnames,table]{xcolor}
 \definecolor{DeepNavy}{RGB}{30,35,80}
 \definecolor{IdxEcran}{RGB}{20,70,160}% bleu foncé, lisible à l'écran
 
@@ -111,7 +111,7 @@
 %   écran  → IdxEcran  (bleu clair, défaut)
 %   papier → DeepNavy  (quasi-noir, contraste N&B)
 % ---------------------------------------------------------------
-\usepackage{etoolbox}
+\RequirePackage{etoolbox}
 
 % Booléen : true = écran (défaut), false = papier
 \newbool{modeecran}
@@ -138,7 +138,7 @@
 %   \ExamenModeOn   → mise en avant visible
 %   \ExamenModeOff  → \examen{} transparent, examenbloc sans fond (défaut)
 % ---------------------------------------------------------------
-\usepackage[skins,breakable]{tcolorbox}
+\RequirePackage[skins,breakable]{tcolorbox}
 
 \definecolor{SableExamen}{RGB}{254,240,225}
 \definecolor{JauneExamen}{RGB}{230,184,0}
@@ -211,13 +211,13 @@
 
 % ---------------------------------------------------------------
 % ---------------------------------------------------------------
-\usepackage{makeidx}
+\RequirePackage{makeidx}
 \makeindex
 
 % ---------------------------------------------------------------
 % Liens
 % ---------------------------------------------------------------
-\usepackage{hyperref}
+\RequirePackage{hyperref}
 
 % ---------------------------------------------------------------
 % Table des matières : 2 niveaux
@@ -274,7 +274,7 @@
 % ---------------------------------------------------------------
 % En-têtes / pieds de page
 % ---------------------------------------------------------------
-\usepackage{fancyhdr}
+\RequirePackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[LE]{\CoursSigle\ -- \CoursNom} % Pages paires (Even)
